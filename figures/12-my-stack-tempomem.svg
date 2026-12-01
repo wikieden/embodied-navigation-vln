@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">TempoMem：观测进来，融合去重，存成 .smem 场景图，四种查询，序列化给 LLM</text>
+<text x="16.0" y="350.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">本机跑通的例子：同一个杯子看到两次 + 一把椅子，commit() 后 2 个节点，杯子中心 (1.202, 0.302, 0.90)；relate() 算出 4 条关系。</text>
+<rect x="20.0" y="80.0" width="150.0" height="64.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="95.0" y="108.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">Detection</text>
+<text x="95.0" y="125.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">标签、特征、3D 框</text>
+<rect x="220.0" y="80.0" width="170.0" height="64.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="305.0" y="109.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">commit()</text>
+<text x="305.0" y="126.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">融合仲裁：新建 / 合并 / 拒绝</text>
+<rect x="440.0" y="80.0" width="170.0" height="64.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="525.0" y="108.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">.smem 场景图</text>
+<text x="525.0" y="125.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">SQLite 单文件</text>
+<line x1="170.0" y1="112.0" x2="220.0" y2="112.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="220.0,112.0 212.1,116.2 212.1,107.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="390.0" y1="112.0" x2="440.0" y2="112.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="440.0,112.0 432.1,116.2 432.1,107.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="440.0" y="180.0" width="170.0" height="30.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="525.0" y="200.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">recent（时间）</text>
+<rect x="440.0" y="218.0" width="170.0" height="30.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="525.0" y="238.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">spatial（空间）</text>
+<rect x="440.0" y="256.0" width="170.0" height="30.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="525.0" y="276.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">semantic（语义）</text>
+<rect x="440.0" y="294.0" width="170.0" height="30.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.18"/>
+<text x="525.0" y="314.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">relate / query（关系）</text>
+<line x1="525.0" y1="146.0" x2="525.0" y2="178.0" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="525.0,178.0 520.8,170.1 529.2,170.1" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="670.0" y="80.0" width="200.0" height="64.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="770.0" y="108.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">serialize(prompt)</text>
+<text x="770.0" y="125.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">限定 token 数</text>
+<line x1="610.0" y1="112.0" x2="670.0" y2="112.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="670.0,112.0 662.1,116.2 662.1,107.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="670.0" y="200.0" width="200.0" height="64.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="770.0" y="229.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">任意 LLM</text>
+<text x="770.0" y="246.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#4b5563" text-anchor="middle" font-weight="normal">answer(&quot;where is the mug?&quot;)</text>
+<line x1="770.0" y1="144.0" x2="770.0" y2="200.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="770.0,200.0 765.8,192.1 774.2,192.1" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="200.0" y="220.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">维护：decay（半衰期 30 天）</text>
+<text x="200.0" y="244.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">forget · consolidate · merge</text>
+<text x="200.0" y="268.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal">moved · changes（东西被挪走了）</text>
+</svg>

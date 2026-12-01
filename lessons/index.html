@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>具身导航 · VLN 从任务定义到长期空间记忆 · 讲义目录 · 具身导航 · VLN</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身导航 · VLN</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身导航 · VLN</div><a href="index.html" class="cur">讲义目录</a><a href="01-task-spectrum.html"><span class="n">1</span>导航任务谱系：目标怎么给，任务就叫什么</a><a href="02-discrete-continuous.html"><span class="n">2</span>离散 vs 连续：选节点 vs 真走</a><a href="03-metrics.html"><span class="n">3</span>评测指标：SR、SPL、OSR、nDTW 各罚什么</a><a href="04-navid-io.html"><span class="n">4</span>视频 VLA 的输入输出：NaVid 怎么只看视频就走</a><a href="05-token-budget.html"><span class="n">5</span>长视频 token 预算：合并、池化、按预算采样</a><a href="06-action-interface.html"><span class="n">6</span>动作接口之争：离散动作 / 语言化中层动作 / 像素目标 / 连续轨迹</a><a href="07-dual-system.html"><span class="n">7</span>双系统：慢的想、快的走，中间传什么</a><a href="08-cross-embodiment.html"><span class="n">8</span>跨本体：一个模型怎么跑四足、无人机和车</a><a href="09-world-model.html"><span class="n">9</span>导航世界模型：先想象再走</a><a href="10-spatial-memory.html"><span class="n">10</span>长期空间记忆：LingBot-Map 建图，LingBot-Navi 记住场景</a><a href="11-sim2real.html"><span class="n">11</span>仿真到真机：掉点在哪、怎么诊断</a><a href="12-my-stack.html"><span class="n">12</span>我做的具身大脑与 TempoMem，以及可以直接用的后训练模型</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a><a href="appendix-landscape.html">附录 · VLN 与空间记忆开源全景</a></nav><main>
+<h1 id="vln">具身导航 · VLN 从任务定义到长期空间记忆 · 讲义目录</h1>
+<blockquote>
+<p>12 章 · 13 个动画（GIF + 可交互页面）· 24 张复习卡片 · 覆盖 R2R / VLN-CE 到 NaVid、Uni-NaVid、NavFoM、NaVILA、DualVLN、NWM、LingBot-Map / LingBot-Navi，以及 2026 年的真机评测综述</p>
+</blockquote>
+<h2 id="_1">这本书讲什么</h2>
+<p>从"导航任务怎么定义、怎么打分"讲起，经过视频 VLA（只看视频就出动作）、长视频的 token 预算、动作接口、双系统、跨本体、世界模型，一直走到长期空间记忆和上真机。最后一章讲我自己做的具身大脑 Chronotope 和空间记忆层 TempoMem，以及今天能直接下载来用的后训练模型。</p>
+<ul>
+<li><strong>适合谁</strong>：知道 Transformer 和 VLM 是什么；策略、行为克隆、双系统的基础见 <a href="https://wikieden.github.io/vla-from-scratch/lessons/index.html">vla-deep-dive 讲义</a>，世界模型的基础见 <a href="https://wikieden.github.io/world-models-wam/lessons/index.html">《世界模型与 WAM 流派》</a>；</li>
+<li><strong>读完能做什么</strong>：读懂 2025–2026 年导航论文的表格（SR、SPL、OSR、SSR 各罚什么），说清楚一个导航模型的输入、记忆、动作接口和部署结构，拿到真机失败的模型知道先查哪一环，知道去哪下载权重、怎么接进自己的系统；</li>
+<li><strong>怎么读</strong>：按章顺序读。每章先看讲解和动画，再自己做练习，最后用复习卡片隔几天考自己。</li>
+</ul>
+<h2 id="_2">讲解的特点</h2>
+<ul>
+<li><strong>一次一小步</strong>：每个概念按"白话类比 → 公式（每个符号说清楚怎么读）→ 小数字亲手算一遍 → 一句话"讲。</li>
+<li><strong>关键机制都有图和动画</strong>：token 怎么随帧数长、BATS 留哪些帧、像素目标怎么换成距离、双系统的时间轴、CEM 怎么收紧、体素记忆为什么不涨，都配了静态图（<code>notes/figures/</code>）和可以拖动的交互动画。</li>
+<li><strong>对照原文</strong>：讲到论文的地方标本地文本行号（如 L1515–L1522），没读全文、只看过摘要的工作明确标"摘要级"。</li>
+<li><strong>保留真实的学习过程</strong>：练习与作答记录里是学习时的原话、对错和点评。</li>
+<li><strong>术语不设门槛</strong>：缩写第一次出现就给英文全称并逐词解释，全书缩写见 <a href="../lessons/appendix-glossary.html">缩写与术语表</a>。</li>
+<li><strong>每章都有代码对照</strong>：<code>solutions/chapter-code/</code> 每章一个模块 + notebook，配测试核对和讲义一致；第 12 章调用真实的 TempoMem。只算讲过的例子，不提前给练习答案。</li>
+<li><strong>每章收尾有口诀</strong>：全部口诀汇总在本页末尾。</li>
+</ul>
+<h2 id="_3">示例动画</h2>
+<table>
+<tr>
+<td width="33%" valign="top"><img src="../animations/05-token-budget.gif" width="100%" alt="第 5 章 · 长视频 token 预算"><br><b>第 5 章 · 长视频 token 预算</b><br>全存、三级合并、按预算采样：token 怎么随帧数长<br><a href="../lessons/05-token-budget.html">讲义</a> · <a href="../animations/05-token-budget.html">▶ 交互</a></td>
+<td width="33%" valign="top"><img src="../animations/07-dual-system.gif" width="100%" alt="第 7 章 · 双系统"><br><b>第 7 章 · 双系统</b><br>慢系统 2 Hz 定目标，快系统 30 Hz 边走边绕障<br><a href="../lessons/07-dual-system.html">讲义</a> · <a href="../animations/07-dual-system.html">▶ 交互</a></td>
+<td width="33%" valign="top"><img src="../animations/09-world-model.gif" width="100%" alt="第 9 章 · 导航世界模型"><br><b>第 9 章 · 导航世界模型</b><br>CEM 撒 120 条候选，一轮轮收紧到目标<br><a href="../lessons/09-world-model.html">讲义</a> · <a href="../animations/09-world-model.html">▶ 交互</a></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="../animations/10-spatial-memory.gif" width="100%" alt="第 10 章 · 长期空间记忆"><br><b>第 10 章 · 长期空间记忆</b><br>来回走三趟：帧档案涨三倍，体素记忆不涨<br><a href="../lessons/10-spatial-memory.html">讲义</a> · <a href="../animations/10-spatial-memory.html">▶ 交互</a></td>
+<td width="33%" valign="top"><img src="../animations/11-sim2real.gif" width="100%" alt="第 11 章 · 仿真到真机"><br><b>第 11 章 · 仿真到真机</b><br>拖动四环能力，看 OSR / SR / SSR / CR 怎么分开<br><a href="../lessons/11-sim2real.html">讲义</a> · <a href="../animations/11-sim2real.html">▶ 交互</a></td>
+<td width="33%" valign="top"><img src="../animations/12-my-stack.gif" width="100%" alt="第 12 章 · TempoMem"><br><b>第 12 章 · TempoMem</b><br>观测 → 融合 → 关系 → 查询 → 交给 LLM<br><a href="../lessons/12-my-stack.html">讲义</a> · <a href="../animations/12-my-stack.html">▶ 交互</a></td>
+</tr>
+</table>
+
+<p>全部动画见 <a href="../animations/index.html">动画目录</a>。</p>
+<h2 id="_4">其他入口</h2>
+<ul>
+<li>复习卡片：<a href="../review.html">../review.md</a>（编号 N01 起）</li>
+<li>缩写与术语表：<a href="../lessons/appendix-glossary.html">appendix-glossary.md</a></li>
+<li>开源全景（仿真器、VLN 模型、空间记忆、流式 3D 重建、可下载的权重）：<a href="../lessons/appendix-landscape.html">appendix-landscape.md</a></li>
+<li>2026 年综述与路线：../00-survey-2026.md、../study-plan.md</li>
+<li>代码对照：../../solutions/chapter-code/</li>
+</ul>
+<h2 id="_5">全流程总览</h2>
+<pre><code> 任务与打分            看与记                    怎么动                    上真机
+┌──────────┐   ┌──────────────────┐   ┌──────────────────────┐   ┌──────────────┐
+│ 1 任务谱系 │   │ 4 NaVid 输入输出   │   │ 6 动作接口             │   │ 11 仿真到真机  │
+│ 2 离散/连续│──▶│ 5 token 预算（短期）│──▶│ 7 双系统：慢想快走      │──▶│   掉点与诊断   │
+│ 3 评测指标 │   │10 长期空间记忆      │   │ 8 跨本体  9 世界模型    │   │ 12 我的全栈    │
+└──────────┘   └──────────────────┘   └──────────────────────┘   └──────────────┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>做什么</th>
+<th>为什么</th>
+<th>章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定义任务</td>
+<td>目标怎么给：坐标、类别、图片、指令</td>
+<td>任务名只是目标给法不同，模型可以共用</td>
+<td>1</td>
+</tr>
+<tr>
+<td>定义环境</td>
+<td>离散导航图 vs 连续一步 0.25 米</td>
+<td>离散送了真机上没有的东西，数字不能直接比</td>
+<td>2</td>
+</tr>
+<tr>
+<td>打分</td>
+<td>SR、SPL、OSR、nDTW、SSR、CR</td>
+<td>每个指标罚的东西不同，差值就是诊断信号</td>
+<td>3、11</td>
+</tr>
+<tr>
+<td>看</td>
+<td>视频帧 → 视觉 token</td>
+<td>只用单目 RGB，不要地图和深度</td>
+<td>4</td>
+</tr>
+<tr>
+<td>短期记</td>
+<td>合并、池化、按预算采样</td>
+<td>帧越来越多，token 预算有限</td>
+<td>5</td>
+</tr>
+<tr>
+<td>长期记</td>
+<td>流式 3D 重建 + 每体素一个特征 token；或物体级场景图</td>
+<td>跨回合、跨天，按地方存而不是按时间存</td>
+<td>10、12</td>
+</tr>
+<tr>
+<td>说动作</td>
+<td>离散 / 中层 / 像素目标 / 轨迹</td>
+<td>决定能不能跨机器人、要不要下层翻译</td>
+<td>6、8</td>
+</tr>
+<tr>
+<td>分快慢</td>
+<td>慢系统定目标、快系统出轨迹</td>
+<td>大模型太慢，避障要快</td>
+<td>7</td>
+</tr>
+<tr>
+<td>想象</td>
+<td>世界模型给候选打分、造数据</td>
+<td>在线规划太慢，更多用来造训练数据</td>
+<td>9</td>
+</tr>
+<tr>
+<td>上真机</td>
+<td>看、停、撞、动四环分开查</td>
+<td>仿真成绩相近的模型真机能差一倍</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">目录</h2>
+<table>
+<thead>
+<tr>
+<th>章</th>
+<th>主题</th>
+<th>一句话精要</th>
+<th>动画</th>
+<th>卡片</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../lessons/01-task-spectrum.html">1</a></td>
+<td>导航任务谱系：目标怎么给，任务就叫什么</td>
+<td>PointNav / ObjectNav / ImageNav / VLN 只差目标的给法；2026 年都往一个模型里收</td>
+<td><a href="../animations/01-task-spectrum.html">▶</a> <a href="../animations/01b-vln-episode.html">▶</a></td>
+<td>N01–N02</td>
+<td>正文完成，练习待作答</td>
+</tr>
+<tr>
+<td><a href="../lessons/02-discrete-continuous.html">2</a></td>
+<td>离散 vs 连续：选节点 vs 真走</td>
+<td>R2R 送了导航图、瞬移司机和报站；VLN-CE 一步 0.25 米，平均 55.88 步</td>
+<td><a href="../animations/02-discrete-continuous.html">▶</a></td>
+<td>N03–N04</td>
+<td>正文完成，练习待作答</td>
+</tr>
+<tr>
+<td><a href="../lessons/03-metrics.html">3</a></td>
+<td>评测指标：SR、SPL、OSR、nDTW 各罚什么</td>
+<td>SR 看落点，SPL 扣绕远，OSR − SR 是"不会停"，nDTW 比路线</td>
+<td><a href="../animations/03-metrics.html">▶</a></td>
+<td>N05–N06</td>
+<td>正文完成，练习待作答</td>
+</tr>
+<tr>
+<td><a href="../lessons/04-navid-io.html">4</a></td>
+<td>视频 VLA 的输入输出：NaVid 怎么只看视频就走</td>
+<td>当前帧 64 + 1、历史每帧 4 + 1 个 token；文字动作用正则抠出来</td>
+<td><a href="../animations/04-navid-io.html">▶</a></td>
+<td>N07–N08</td>
+<td>正文完成，练习待作答</td>
+</tr>
+<tr>
+<td><a href="../lessons/05-token-budget.html">5</a></td>
+<td>长视频 token 预算：合并、池化、按预算采样</td>
+<td>Uni-NaVid 三级合并；NavFoM 的 BATS 按遗忘曲线在预算内挑帧</td>
+<td><a href="../animations/05-token-budget.html">▶</a></td>
+<td>N09–N10</td>
+<td>正文完成，练习待作答</td>
+</tr>
+<tr>
+<td><a href="../lessons/06-action-interface.html">6</a></td>
+<td>动作接口之争：离散动作 / 语言化中层动作 / 像素目标 / 连续轨迹</td>
+<td>越往高层越能跨机器人，但要有人翻译成动作</td>
+<td><a href="../animations/06-action-interface.html">▶</a></td>
+<td>N11–N12</td>
+<td>正文完成，练习待作答</td>
+</tr>
+<tr>
+<td><a href="../lessons/07-dual-system.html">7</a></td>
+<td>双系统：慢的想、快的走，中间传什么</td>
+<td>DualVLN：2 Hz VLM 给像素目标 + 潜向量，30 Hz DiT 出 32 个航点</td>
+<td><a href="../animations/07-dual-system.html">▶</a></td>
+<td>N13–N14</td>
+<td>正文完成，练习待作答</td>
+</tr>
+<tr>
+<td><a href="../lessons/08-cross-embodiment.html">8</a></td>
+<td>跨本体：一个模型怎么跑四足、无人机和车</td>
+<td>TVI token 标出时刻和视角；轨迹归一化后按本体缩放成米</td>
+<td><a href="../animations/08-cross-embodiment.html">▶</a></td>
+<td>N15–N16</td>
+<td>正文完成，练习待作答</td>
+</tr>
+<tr>
+<td><a href="../lessons/09-world-model.html">9</a></td>
+<td>导航世界模型：先想象再走</td>
+<td>NWM 给候选排序或用 CEM 自己规划；太慢，2026 年转去造数据</td>
+<td><a href="../animations/09-world-model.html">▶</a></td>
+<td>N17–N18</td>
+<td>正文完成，练习待作答</td>
+</tr>
+<tr>
+<td><a href="../lessons/10-spatial-memory.html">10</a></td>
+<td>长期空间记忆：LingBot-Map 建图，LingBot-Navi 记住场景</td>
+<td>三种上下文让 1 万帧也不爆；一个体素一个特征 token，跨请求记住场景</td>
+<td><a href="../animations/10-spatial-memory.html">▶</a></td>
+<td>N19–N20</td>
+<td>正文完成，练习待作答</td>
+</tr>
+<tr>
+<td><a href="../lessons/11-sim2real.html">11</a></td>
+<td>仿真到真机：掉点在哪、怎么诊断</td>
+<td>仿真 61% / 66%，真机 22% / 51%；先看 OSR，再用几个差定位</td>
+<td><a href="../animations/11-sim2real.html">▶</a></td>
+<td>N21–N22</td>
+<td>正文完成，练习待作答</td>
+</tr>
+<tr>
+<td><a href="../lessons/12-my-stack.html">12</a></td>
+<td>我做的具身大脑与 TempoMem，以及可以直接用的后训练模型</td>
+<td>TempoMem 是机器人的空间记忆层；Chronotope 把眼、记忆、脑、身体拆成可换的几层</td>
+<td><a href="../animations/12-my-stack.html">▶</a></td>
+<td>N23–N24</td>
+<td>正文完成，练习待作答</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">附录</h2>
+<ul>
+<li><a href="../lessons/appendix-glossary.html">appendix-glossary.md</a>：缩写与术语表</li>
+<li><a href="../lessons/appendix-landscape.html">appendix-landscape.md</a>：VLN 与空间记忆开源全景（GitHub 仓库、星数、Hugging Face 权重）</li>
+</ul>
+<h2 id="_8">口诀汇总</h2>
+<p><strong>第 1 章 · 导航任务谱系</strong></p>
+<blockquote>
+<p>司机都一样，问路分四样：报坐标、说类别、给照片、讲路线。</p>
+<p>VLN：指令听一遍，边走边对照，到没到自己喊。</p>
+</blockquote>
+<p><strong>第 2 章 · 离散 vs 连续</strong></p>
+<blockquote>
+<p>离散坐地铁，站点跳四五；连续自己走，一步零点二五。</p>
+<p>图、司机、报站，离散全白送；拿掉就是 CE，五十多步才到终。</p>
+</blockquote>
+<p><strong>第 3 章 · 评测指标</strong></p>
+<blockquote>
+<p>SR 看落点，SPL 再扣绕远钱；</p>
+<p>OSR 问路过没，差出来的是不会停；nDTW 描红比路线。</p>
+</blockquote>
+<p><strong>第 4 章 · 视频 VLA 的输入输出</strong></p>
+<blockquote>
+<p>一段视频一句话，不要地图和深度；</p>
+<p>当前六十五，历史每帧五；说句话出动作，正则来抠数。</p>
+</blockquote>
+<p><strong>第 5 章 · 长视频 token 预算</strong></p>
+<blockquote>
+<p>全存一帧两百五，百帧两万五；</p>
+<p>当前看清楚，短期记个大概，长期相似并成一个；</p>
+<p>预算先定好，近的多留老的少，挑对和多留一样要紧。</p>
+</blockquote>
+<p><strong>第 6 章 · 动作接口之争</strong></p>
+<blockquote>
+<p>低层一小步，绑死模拟器；中层说句话，小脑去迈腿；</p>
+<p>像素指一指，几何来换算；轨迹一串点，规划器跟着走。</p>
+</blockquote>
+<p><strong>第 7 章 · 双系统</strong></p>
+<blockquote>
+<p>大脑两赫兹定目标，小脑三十赫兹跟着跑；</p>
+<p>一个点加四个潜向量，先训大脑再冻牢；</p>
+<p>指示会变旧，新旧两帧对一对，再画三十二个点。</p>
+</blockquote>
+<p><strong>第 8 章 · 跨本体</strong></p>
+<blockquote>
+<p>相机、维度、尺度三处不同；</p>
+<p>每帧插张标签：第几帧、朝哪方，角度放到圆上量；</p>
+<p>输出先归一，按身换成米；要么一个模型全包，要么下层换着跑。</p>
+</blockquote>
+<p><strong>第 9 章 · 导航世界模型</strong></p>
+<blockquote>
+<p>给画面、给动作，想出下一眼；</p>
+<p>候选排排队，想象挑最像；CEM 撒点留精英，一轮就够快不了；</p>
+<p>在线太慢会想错，造数据、做辅助，部署时候不用跑。</p>
+</blockquote>
+<p><strong>第 10 章 · 长期空间记忆</strong></p>
+<blockquote>
+<p>第二次来要更快，记忆按地方存；</p>
+<p>锚点定尺度，窗口看细节，轨迹每帧只六个；</p>
+<p>一格一个特征点，检索定位画路线，找不到就去边界看；</p>
+<p>下层定了就不改，上层随时再巩固。</p>
+</blockquote>
+<p><strong>第 11 章 · 仿真到真机</strong></p>
+<blockquote>
+<p>仿真考满分，上路掉一半；看、停、撞、动，四环分开看；</p>
+<p>先看 OSR 到没到，再看停、看义、看撞；</p>
+<p>成功标准先定好，真机数字才能比。</p>
+</blockquote>
+<p><strong>第 12 章 · 我做的具身大脑与 TempoMem，以及可以直接用的后训练模型</strong></p>
+<blockquote>
+<p>文字记忆有 Mem0，空间记忆找 TempoMem；</p>
+<p>观测进来先融合，时间空间语义关系四种查，序列化了交 LLM；</p>
+<p>眼、记、脑、身、自学，层层可换；现成模型往里插。</p>
+</blockquote>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-navigation-vln">github.com/wikieden/embodied-navigation-vln</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

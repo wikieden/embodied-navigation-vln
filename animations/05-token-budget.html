@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>长视频 token 预算</title><link rel="stylesheet" href="anim.css">
+<style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:15px;font-weight:600}svg text.s{font-size:12px}</style></head>
+<body><main>
+<h1>第 5 章 · 三种压法：token 数怎么随帧数长</h1>
+<p class="sub">配套讲义：<a href="../lessons/05-token-budget.html">第 5 章 · 长视频 token 预算：合并、池化、按预算采样</a>。灰线：每帧 256 个 token 全存；蓝线：Uni-NaVid 三级记忆（当前 64、最近 64 帧各 4、更早各 1，同一地方的帧并成一个；编的场景每 5 帧换一个地方）；橙线：NavFoM BATS，预算 2048。下面一排格子是 BATS 这一次抽中的帧。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头开始</button></div>
+<div class="row"><label for="t">走到第几帧</label><input type="range" id="t" min="2" max="300" step="1" value="2"><span id="tv">2</span><label for="nc">相机数</label><select id="nc"><option value="1">1 路</option><option value="4">4 路</option><option value="6">6 路</option></select></div>
+<p class="note">看点：① 灰线一下子冲出画面；② 蓝线过了 65 帧以后几乎是平的，只在换地方时跳一下；③ 橙线贴着 2048 的预算线不再长；④ 格子里最近的帧几乎全亮、早期的稀稀拉拉；换成 6 路相机，亮的格子明显变少。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+function R(x,y,w,h,col,op){return el('rect',{x,y,width:Math.max(w,1),height:Math.max(h,1),rx:3,fill:col,opacity:op??.75},sv)}
+function T(s,x,y,a,c){return txt(s,{x,y,'text-anchor':a||'start',class:c||'m'},sv)}
+function C(x,y,r,col,op){return el('circle',{cx:x,cy:y,r,fill:col,opacity:op??.8},sv)}
+function L(x1,y1,x2,y2,col,w,dash){return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w||1.5,'stroke-dasharray':dash||''},sv)}
+function P(pts,col,w,dash){return el('polyline',{points:pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'','stroke-linejoin':'round'},sv)}
+function AR(x1,y1,x2,y2,col,w){L(x1,y1,x2,y2,col,w||1.8);const a=Math.atan2(y2-y1,x2-x1),h=7;el('polygon',{points:[[x2,y2],[x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)],[x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:col},sv)}
+function cap(s){T(s,340,24,'middle','cap')}
+function PM(x0,y0,w,h,xr,yr){return (x,y)=>[x0+(x-xr[0])/(xr[1]-xr[0])*w,y0+h-(y-yr[0])/(yr[1]-yr[0])*h]}
+function CL(m,x0,y0,w,h){return (a,b)=>{const q=m(a,b);return[Math.min(Math.max(q[0],x0),x0+w),Math.min(Math.max(q[1],y0),y0+h)]}}
+function frame(x0,y0,w,h){el('rect',{x:x0,y:y0,width:w,height:h,fill:'none',stroke:'var(--line)','stroke-width':1},sv)}
+const BETA=[],AB=[];{let a=1;for(let i=0;i<1000;i++){const b=1e-4+(0.02-1e-4)*i/999;BETA.push(b);a*=1-b;AB.push(a)}}
+const abar=t=>t<=0?1:AB[Math.min(Math.round(t),1000)-1];
+function spiral(n,s){seed(s||5);const p=[];for(let i=0;i<n;i++){const th=1.5*Math.PI*(1+2*rnd());p.push([th*Math.cos(th)/10,th*Math.sin(th)/10])}return p}
+function noise(n,s){seed(s||9);const p=[];for(let i=0;i<n;i++)p.push([gauss(),gauss()]);return p}
+const MEMO={};function memo(k,f){if(!(k in MEMO))MEMO[k]=f();return MEMO[k]}
+const GET=ids=>ids.map(i=>{const e=$(i);return e.type==='checkbox'?+e.checked:+e.value});
+function SET(ids,v){ids.forEach((i,k)=>{const e=$(i);if(e.type==='checkbox')e.checked=!!v[k];else e.value=v[k];const o=$(i+'v');if(o)o.textContent=(+v[k]).toString()})}
+const IDS=['t','nc'],F=[[2,1],[30,1],[65,1],[100,1],[200,1],[300,1],[300,4],[300,6]];
+const EPS=0.1;function emax(N){return (2048-65*N)/(5*N)}
+function expE(k,T){return (1-EPS)*(1-Math.exp(-k))/k*T+EPS*T}
+function kOf(T,E){let lo=1e-6,hi=200;for(let i=0;i<100;i++){const m=(lo+hi)/2;if(expE(m,T)>E)lo=m;else hi=m}return (lo+hi)/2}
+function uni(T){const h=T-1,sh=Math.min(h,64),lg=Math.max(0,h-64);return 64+4*sh+Math.ceil(lg/5)}
+function bats(T,N){const h=T-1,E=Math.min(h,emax(N));return Math.round((5*E+65)*N)}
+function render(t,nc){t=+t;nc=+nc;frame(60,50,560,200);const M=PM(60,50,560,200,[0,300],[0,3000]);
+ const g=M(0,2048),g2=M(300,2048);L(g[0],g[1],g2[0],g2[1],'var(--warm)',1,'5 4');T('预算 2048',g2[0]-4,g[1]-6,'end','s');
+ const full=[],u=[],b=[];for(let T=1;T<=t;T++){full.push(M(T,Math.min(256*T,3000)));u.push(M(T,uni(T)));b.push(M(T,bats(T,nc)))}
+ P(full,'var(--muted)',2);P(u,'var(--accent)',2.5);P(b,'var(--warm)',2.5);
+ [0,100,200,300].forEach(v=>T(String(v),M(v,0)[0],266,'middle','s'));[0,1000,2000,3000].forEach(v=>T(String(v),54,M(0,v)[1]+4,'end','s'));
+ const h=t-1,E=emax(nc);seed(7);const cw=560/Math.max(h,1);let kept=0;
+ if(h>0){const k=h>E?kOf(h,E):0;for(let i=1;i<=h;i++){const p=h>E?(1-EPS)*Math.exp(k*(i-h)/h)+EPS:1,on=rnd()<p;if(on)kept++;R(60+(i-1)*cw,290,Math.max(cw-0.5,0.6),18,on?'var(--warm)':'var(--line)',on?.85:.4)}}
+ T('BATS 抽中的历史帧（左早右近）',60,322,'start','s');
+ cap(`第 ${t} 帧：全存 ${256*t}，Uni-NaVid ${uni(t)}，BATS ${bats(t,nc)}（${nc} 路相机，这次抽中 ${kept} 帧）`)}
+let k=0,custom=null;
+function draw(){clear(sv);const v=custom||F[k];SET(IDS,v);render(...v)}
+function reset(){k=0;custom=null;draw()}
+function next(){if(custom!==null){custom=null;draw();return true}if(k>=F.length-1)return false;k++;draw();return true}
+IDS.forEach(i=>{const e=$(i);const f=()=>{ANIM.stop();custom=GET(IDS);draw()};e.oninput=f;e.onchange=f});
+setupPlayer({captureSeed:1,reset,next},1600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

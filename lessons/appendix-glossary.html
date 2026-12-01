@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>附录 · 缩写与术语表 · 具身导航 · VLN</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身导航 · VLN</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身导航 · VLN</div><a href="index.html">讲义目录</a><a href="01-task-spectrum.html"><span class="n">1</span>导航任务谱系：目标怎么给，任务就叫什么</a><a href="02-discrete-continuous.html"><span class="n">2</span>离散 vs 连续：选节点 vs 真走</a><a href="03-metrics.html"><span class="n">3</span>评测指标：SR、SPL、OSR、nDTW 各罚什么</a><a href="04-navid-io.html"><span class="n">4</span>视频 VLA 的输入输出：NaVid 怎么只看视频就走</a><a href="05-token-budget.html"><span class="n">5</span>长视频 token 预算：合并、池化、按预算采样</a><a href="06-action-interface.html"><span class="n">6</span>动作接口之争：离散动作 / 语言化中层动作 / 像素目标 / 连续轨迹</a><a href="07-dual-system.html"><span class="n">7</span>双系统：慢的想、快的走，中间传什么</a><a href="08-cross-embodiment.html"><span class="n">8</span>跨本体：一个模型怎么跑四足、无人机和车</a><a href="09-world-model.html"><span class="n">9</span>导航世界模型：先想象再走</a><a href="10-spatial-memory.html"><span class="n">10</span>长期空间记忆：LingBot-Map 建图，LingBot-Navi 记住场景</a><a href="11-sim2real.html"><span class="n">11</span>仿真到真机：掉点在哪、怎么诊断</a><a href="12-my-stack.html"><span class="n">12</span>我做的具身大脑与 TempoMem，以及可以直接用的后训练模型</a><a href="appendix-glossary.html" class="cur">附录 · 缩写与术语表</a><a href="appendix-landscape.html">附录 · VLN 与空间记忆开源全景</a></nav><main>
+<h1 id="_1">附录 · 缩写与术语表</h1>
+<blockquote>
+<p>用途：讲义里遇到缩写，先查这一页。每章开头的"本章缩写"只列这一章用到的。整理日期：2026-11-11，2026-12-01 补第 1–7 章。</p>
+</blockquote>
+<h2 id="_2">任务</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>全称</th>
+<th>意思</th>
+<th>第一次出现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PointNav</td>
+<td>Point-goal Navigation</td>
+<td>点 / 目标 / 导航：目标是一个相对坐标，比如"前 4 米、左 2 米"</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td>ObjectNav</td>
+<td>Object-goal Navigation</td>
+<td>物体 / 目标 / 导航：目标是一个类别词，比如"床"，哪张床都行</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td>ImageNav</td>
+<td>Image-goal Navigation</td>
+<td>图像 / 目标 / 导航：目标是一张照片，走到拍照的位置</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td>VLN</td>
+<td>Vision-and-Language Navigation</td>
+<td>视觉 / 和 / 语言 / 导航：目标是一段路线描述，边走边对照</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td>EQA</td>
+<td>Embodied Question Answering</td>
+<td>具身 / 问答：先在房子里走、看，再回答一个问题</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">概念</h2>
+<table>
+<thead>
+<tr>
+<th>词</th>
+<th>英文</th>
+<th>意思</th>
+<th>第一次出现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>回合</td>
+<td>episode</td>
+<td>一次从起点出发、到自己选 STOP 为止的完整导航</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td>STOP</td>
+<td>stop action</td>
+<td>停止动作：模型自己宣布"到了"，回合结束</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td>VLM</td>
+<td>Vision-Language Model</td>
+<td>视觉 / 语言 / 模型：能看图、能说话的大模型，NaVid 等用它直接出动作</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td>HIS / OBS / NAV</td>
+<td>history / observation / navigation</td>
+<td>NaVid 输入里的特殊标记：历史画面 / 当前画面 / 该出导航动作了</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td>NavFoM</td>
+<td>Navigation Foundation Model</td>
+<td>导航 / 基础 / 模型：北大 EPIC 的跨任务、跨本体导航模型</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td>nav-graph</td>
+<td>navigation graph</td>
+<td>导航 / 图：R2R 里站点和"能直接走过去"的边组成的图</td>
+<td><a href="../lessons/02-discrete-continuous.html">第 2 章</a></td>
+</tr>
+<tr>
+<td>viewpoint</td>
+<td>viewpoint</td>
+<td>视点 / 站点：拍过 360° 全景的位置，导航图上的点</td>
+<td><a href="../lessons/02-discrete-continuous.html">第 2 章</a></td>
+</tr>
+<tr>
+<td>oracle navigation</td>
+<td>oracle navigation</td>
+<td>神谕导航：相邻站点间的移动由"完美司机"完成，像瞬移</td>
+<td><a href="../lessons/02-discrete-continuous.html">第 2 章</a></td>
+</tr>
+<tr>
+<td>waypoint predictor</td>
+<td>waypoint predictor</td>
+<td>航点 / 预测器：在连续环境里现场预测几个候选落脚点，把问题变回"选点"</td>
+<td><a href="../lessons/02-discrete-continuous.html">第 2 章</a></td>
+</tr>
+<tr>
+<td>FoV</td>
+<td>Field of View</td>
+<td>视野 / 范围：相机能看到的角度</td>
+<td><a href="../lessons/02-discrete-continuous.html">第 2 章</a></td>
+</tr>
+<tr>
+<td>A*</td>
+<td>A-star</td>
+<td>一种最短路搜索算法：按"已走距离 + 到终点的估计距离"排序</td>
+<td><a href="../lessons/02-discrete-continuous.html">第 2 章</a></td>
+</tr>
+<tr>
+<td>VLA</td>
+<td>Vision-Language-Action model</td>
+<td>视觉 / 语言 / 动作模型：看图听指令，直接出动作</td>
+<td><a href="../lessons/04-navid-io.html">第 4 章</a></td>
+</tr>
+<tr>
+<td>POMDP</td>
+<td>Partially Observable Markov Decision Process</td>
+<td>部分 / 可观测 / 马尔可夫 / 决策过程：真实状态看不见，只看得到观测</td>
+<td><a href="../lessons/04-navid-io.html">第 4 章</a></td>
+</tr>
+<tr>
+<td>CLIP</td>
+<td>Contrastive Language-Image Pre-training</td>
+<td>对比 / 语言-图像 / 预训练：把图和文字映射到同一空间的模型</td>
+<td><a href="../lessons/04-navid-io.html">第 4 章</a></td>
+</tr>
+<tr>
+<td>EVA-CLIP</td>
+<td>EVA-CLIP</td>
+<td>一种放大训练的 CLIP 视觉编码器，NaVid 用它编码每帧</td>
+<td><a href="../lessons/04-navid-io.html">第 4 章</a></td>
+</tr>
+<tr>
+<td>Q-Former</td>
+<td>Querying Transformer</td>
+<td>查询 / Transformer：用一组可学习的查询去读图像特征</td>
+<td><a href="../lessons/04-navid-io.html">第 4 章</a></td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>Large Language Model</td>
+<td>大 / 语言 / 模型</td>
+<td><a href="../lessons/04-navid-io.html">第 4 章</a></td>
+</tr>
+<tr>
+<td>DAgger</td>
+<td>Dataset Aggregation</td>
+<td>数据集 / 聚合：让模型自己走，专家在每一步标正确动作，把纠偏数据加进训练</td>
+<td><a href="../lessons/04-navid-io.html">第 4 章</a></td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Graphics Processing Unit</td>
+<td>图形 / 处理 / 单元：训练和推理用的加速卡</td>
+<td><a href="../lessons/04-navid-io.html">第 4 章</a></td>
+</tr>
+<tr>
+<td>token</td>
+<td>token</td>
+<td>模型处理的最小单位：一个词片或一小块图像特征</td>
+<td><a href="../lessons/04-navid-io.html">第 4 章</a></td>
+</tr>
+<tr>
+<td>grid pooling</td>
+<td>grid pooling</td>
+<td>网格 / 池化：把特征网格按块取平均，压成更少的 token</td>
+<td><a href="../lessons/04-navid-io.html">第 4 章</a></td>
+</tr>
+<tr>
+<td>BATS</td>
+<td>Budget-Aware Temporal Sampling</td>
+<td>按预算的 / 时间 / 采样：NavFoM 按遗忘曲线挑历史帧，token 不超预算</td>
+<td><a href="../lessons/05-token-budget.html">第 5 章</a></td>
+</tr>
+<tr>
+<td>ToMe</td>
+<td>Token Merging</td>
+<td>token / 合并：相似的 token 求平均并成一个</td>
+<td><a href="../lessons/05-token-budget.html">第 5 章</a></td>
+</tr>
+<tr>
+<td>cos</td>
+<td>cosine similarity</td>
+<td>余弦 / 相似度：两个向量方向有多像，1 表示完全同向</td>
+<td><a href="../lessons/05-token-budget.html">第 5 章</a></td>
+</tr>
+<tr>
+<td>RL</td>
+<td>Reinforcement Learning</td>
+<td>强化 / 学习：靠奖励试出来的学习方法</td>
+<td><a href="../lessons/06-action-interface.html">第 6 章</a></td>
+</tr>
+<tr>
+<td>LiDAR</td>
+<td>Light Detection and Ranging</td>
+<td>激光 / 探测 / 测距：用激光测周围距离的传感器</td>
+<td><a href="../lessons/06-action-interface.html">第 6 章</a></td>
+</tr>
+<tr>
+<td>MLP</td>
+<td>Multi-Layer Perceptron</td>
+<td>多层 / 感知机：几层全连接网络</td>
+<td><a href="../lessons/06-action-interface.html">第 6 章</a></td>
+</tr>
+<tr>
+<td>MSE</td>
+<td>Mean Squared Error</td>
+<td>均方 / 误差：预测和真值差的平方再平均</td>
+<td><a href="../lessons/06-action-interface.html">第 6 章</a></td>
+</tr>
+<tr>
+<td>UAV</td>
+<td>Unmanned Aerial Vehicle</td>
+<td>无人 / 飞行器：无人机</td>
+<td><a href="../lessons/06-action-interface.html">第 6 章</a></td>
+</tr>
+<tr>
+<td>像素目标</td>
+<td>pixel goal</td>
+<td>在当前画面上点一个 2D 点，表示接下来要走到的位置</td>
+<td><a href="../lessons/06-action-interface.html">第 6 章</a></td>
+</tr>
+<tr>
+<td>中层动作</td>
+<td>mid-level action</td>
+<td>带数值的一句话动作，如"move forward 75 cm"，由下层策略执行</td>
+<td><a href="../lessons/06-action-interface.html">第 6 章</a></td>
+</tr>
+<tr>
+<td>DualVLN</td>
+<td>Dual-system VLN</td>
+<td>双系统 VLN：慢的 VLM 给目标、快的扩散策略出轨迹（InternVLA-N1）</td>
+<td><a href="../lessons/07-dual-system.html">第 7 章</a></td>
+</tr>
+<tr>
+<td>DiT</td>
+<td>Diffusion Transformer</td>
+<td>扩散 / Transformer：用 Transformer 做去噪网络</td>
+<td><a href="../lessons/07-dual-system.html">第 7 章</a></td>
+</tr>
+<tr>
+<td>ViT</td>
+<td>Vision Transformer</td>
+<td>视觉 / Transformer：把图切成小块当 token 的视觉编码器</td>
+<td><a href="../lessons/07-dual-system.html">第 7 章</a></td>
+</tr>
+<tr>
+<td>prompt tuning</td>
+<td>prompt tuning</td>
+<td>提示 / 微调：冻结大模型，只训几个可学习的输入向量</td>
+<td><a href="../lessons/07-dual-system.html">第 7 章</a></td>
+</tr>
+<tr>
+<td>flow matching</td>
+<td>flow matching</td>
+<td>流 / 匹配：训练网络预测从噪声走到数据的速度，再一步步生成</td>
+<td><a href="../lessons/07-dual-system.html">第 7 章</a></td>
+</tr>
+<tr>
+<td>TVI</td>
+<td>Temporal-Viewpoint Indicator</td>
+<td>时间 / 视角 / 指示：NavFoM 在每路相机每帧前插的标签 token，写着第几帧、朝哪个方向</td>
+<td><a href="../lessons/08-cross-embodiment.html">第 8 章</a></td>
+</tr>
+<tr>
+<td>PE</td>
+<td>Positional Encoding</td>
+<td>位置 / 编码：把"第几个""哪个方向"变成向量加给模型</td>
+<td><a href="../lessons/08-cross-embodiment.html">第 8 章</a></td>
+</tr>
+<tr>
+<td>HFoV</td>
+<td>Horizontal Field of View</td>
+<td>水平 / 视野：相机左右能看到的角度</td>
+<td><a href="../lessons/08-cross-embodiment.html">第 8 章</a></td>
+</tr>
+<tr>
+<td>SigLIP</td>
+<td>Sigmoid Loss for Language-Image Pre-training</td>
+<td>用 sigmoid 损失训练的 CLIP 式视觉编码器</td>
+<td><a href="../lessons/08-cross-embodiment.html">第 8 章</a></td>
+</tr>
+<tr>
+<td>DINOv2</td>
+<td>self-DIstillation with NO labels, v2</td>
+<td>自监督视觉编码器，LingBot-Map 等用它编码图像</td>
+<td><a href="../lessons/08-cross-embodiment.html">第 8 章</a></td>
+</tr>
+<tr>
+<td>NWM</td>
+<td>Navigation World Model</td>
+<td>导航 / 世界 / 模型：给画面和动作，生成接下来会看到的画面</td>
+<td><a href="../lessons/09-world-model.html">第 9 章</a></td>
+</tr>
+<tr>
+<td>CDiT</td>
+<td>Conditional Diffusion Transformer</td>
+<td>条件 / 扩散 / Transformer：只让当前帧做自注意力，过去帧走交叉注意力</td>
+<td><a href="../lessons/09-world-model.html">第 9 章</a></td>
+</tr>
+<tr>
+<td>CEM</td>
+<td>Cross-Entropy Method</td>
+<td>交叉熵方法：撒候选 → 打分 → 留精英 → 重估分布，反复迭代的优化</td>
+<td><a href="../lessons/09-world-model.html">第 9 章</a></td>
+</tr>
+<tr>
+<td>MPC</td>
+<td>Model Predictive Control</td>
+<td>模型 / 预测 / 控制：每步用模型往前规划一段，只执行第一步</td>
+<td><a href="../lessons/09-world-model.html">第 9 章</a></td>
+</tr>
+<tr>
+<td>VAE</td>
+<td>Variational AutoEncoder</td>
+<td>变分 / 自编码器：把图片压成潜变量再还原</td>
+<td><a href="../lessons/09-world-model.html">第 9 章</a></td>
+</tr>
+<tr>
+<td>FLOPs</td>
+<td>Floating-point Operations</td>
+<td>浮点 / 运算次数：衡量算力开销</td>
+<td><a href="../lessons/09-world-model.html">第 9 章</a></td>
+</tr>
+<tr>
+<td>模式坍缩</td>
+<td>mode collapse</td>
+<td>生成模型越来越只生成训练数据里常见的样子</td>
+<td><a href="../lessons/09-world-model.html">第 9 章</a></td>
+</tr>
+<tr>
+<td>SLAM</td>
+<td>Simultaneous Localization and Mapping</td>
+<td>同时 / 定位 / 与建图：边走边估计自己在哪、边画地图</td>
+<td><a href="../lessons/10-spatial-memory.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>GCA</td>
+<td>Geometric Context Attention</td>
+<td>几何 / 上下文 / 注意力：LingBot-Map 的锚点 + 窗口 + 轨迹记忆三块上下文</td>
+<td><a href="../lessons/10-spatial-memory.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>GCT</td>
+<td>Geometric Context Transformer</td>
+<td>几何上下文 Transformer：用 GCA 的流式 3D 重建网络</td>
+<td><a href="../lessons/10-spatial-memory.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>GCR</td>
+<td>Geometric Context Reconsolidation</td>
+<td>几何 / 上下文 / 再巩固：LingBot-Map 2.0 让上半部分层回头重算、改写 KV cache</td>
+<td><a href="../lessons/10-spatial-memory.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>KV cache</td>
+<td>Key-Value cache</td>
+<td>键值缓存：把算过的 K、V 存起来，新 token 来了不用重算</td>
+<td><a href="../lessons/10-spatial-memory.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>voxel</td>
+<td>volume pixel</td>
+<td>体素：三维空间里的小方格，LingBot-Navi 用 32 厘米</td>
+<td><a href="../lessons/10-spatial-memory.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>frontier</td>
+<td>frontier</td>
+<td>边界：已知空地和未知区域交界的地方，探索时往这里走</td>
+<td><a href="../lessons/10-spatial-memory.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td>Low-Rank Adaptation</td>
+<td>低秩 / 适配：只训两个小矩阵来微调大模型</td>
+<td><a href="../lessons/10-spatial-memory.html">第 10 章</a></td>
+</tr>
+<tr>
+<td>PID</td>
+<td>Proportional-Integral-Derivative</td>
+<td>比例 / 积分 / 微分控制器：按误差、误差累计、误差变化率出控制量</td>
+<td><a href="../lessons/11-sim2real.html">第 11 章</a></td>
+</tr>
+<tr>
+<td>Mem0</td>
+<td>Mem0</td>
+<td>一个开源的 LLM 文字长期记忆层</td>
+<td><a href="../lessons/12-my-stack.html">第 12 章</a></td>
+</tr>
+<tr>
+<td>TempoMem</td>
+<td>TempoMem</td>
+<td>我做的空间记忆层：观测 → 融合 → 持久化的 3D 场景图，能查询、能序列化给 LLM</td>
+<td><a href="../lessons/12-my-stack.html">第 12 章</a></td>
+</tr>
+<tr>
+<td>ENPIRE</td>
+<td>Environment / Policy Improvement / Rollout / Evolution</td>
+<td>环境 / 策略改进 / 试跑 / 进化：NVIDIA GEAR 的自学习闭环，skillforge 照它写</td>
+<td><a href="../lessons/12-my-stack.html">第 12 章</a></td>
+</tr>
+<tr>
+<td>NIM</td>
+<td>NVIDIA Inference Microservice</td>
+<td>英伟达 / 推理 / 微服务：打包好的模型推理服务</td>
+<td><a href="../lessons/12-my-stack.html">第 12 章</a></td>
+</tr>
+<tr>
+<td>AABB</td>
+<td>Axis-Aligned Bounding Box</td>
+<td>轴对齐 / 包围盒：边和坐标轴平行的长方体框</td>
+<td><a href="../lessons/12-my-stack.html">第 12 章</a></td>
+</tr>
+<tr>
+<td>ANN</td>
+<td>Approximate Nearest Neighbor</td>
+<td>近似 / 最近邻：在大量向量里快速找最像的几个</td>
+<td><a href="../lessons/12-my-stack.html">第 12 章</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">数据集与环境</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>全称</th>
+<th>意思</th>
+<th>第一次出现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R2R</td>
+<td>Room-to-Room</td>
+<td>房间 / 到 / 房间：2018 年第一个 VLN 数据集，在 Matterport3D 房屋扫描里标注</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td>VLN-CE</td>
+<td>VLN in Continuous Environments</td>
+<td>连续 / 环境里的 VLN：2020 年把 R2R 搬到 Habitat 里"真走"</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td>HM3D</td>
+<td>Habitat-Matterport 3D</td>
+<td>Habitat 模拟器 + Matterport 公司的 3D 房屋扫描，ObjectNav 常用场景</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td>MP3D</td>
+<td>Matterport3D</td>
+<td>Matterport 公司扫描的 90 栋真实建筑，R2R 和 VLN-CE 的场景来源</td>
+<td><a href="../lessons/02-discrete-continuous.html">第 2 章</a></td>
+</tr>
+<tr>
+<td>RxR</td>
+<td>Room-across-Room</td>
+<td>房间 / 跨 / 房间：多语言、路线更长、描述更细的 VLN 数据集</td>
+<td><a href="../lessons/03-metrics.html">第 3 章</a></td>
+</tr>
+<tr>
+<td>VLN-PE</td>
+<td>VLN with Physical Embodiment</td>
+<td>带物理本体的 VLN：加上腿式、轮式机器人真实动力学的测试集</td>
+<td><a href="../lessons/07-dual-system.html">第 7 章</a></td>
+</tr>
+<tr>
+<td>OVON</td>
+<td>Open-Vocabulary Object Navigation</td>
+<td>开放词汇 / 物体导航：目标类别可以是训练时没见过的词（HM3D-OVON）</td>
+<td><a href="../lessons/08-cross-embodiment.html">第 8 章</a></td>
+</tr>
+<tr>
+<td>GOAT</td>
+<td>Go to Any Thing</td>
+<td>走到任何东西：连续多目标导航，目标可以是类别、图片或描述（GOAT-Bench）</td>
+<td><a href="../lessons/10-spatial-memory.html">第 10 章</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">符号</h2>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>读法</th>
+<th>意思</th>
+<th>第一次出现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(g\)</span></td>
+<td>g</td>
+<td>goal，目标；四种任务的区别全在它长什么样</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\bar{x} = \langle x_1, \ldots, x_L \rangle\)</span></td>
+<td>x bar</td>
+<td>VLN 的整句指令，<span class="arithmatex">\(x_i\)</span> 是第 <span class="arithmatex">\(i\)</span> 个词，<span class="arithmatex">\(L\)</span> 是词数</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s_t = \langle v_t, \psi_t, \theta_t \rangle\)</span></td>
+<td>s；v；psi（普西）；theta（西塔）</td>
+<td>位姿 state：位置 viewpoint、朝向、仰角</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(v^*\)</span></td>
+<td>v star</td>
+<td>真正的目标位置，机器人看不见，只用来打分</td>
+<td><a href="../lessons/01-task-spectrum.html">第 1 章</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">指标</h2>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>全称</th>
+<th>意思</th>
+<th>第一次出现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SR</td>
+<td>Success Rate</td>
+<td>成功 / 率：停在目标 3 米内的比例</td>
+<td><a href="../lessons/03-metrics.html">第 3 章</a></td>
+</tr>
+<tr>
+<td>NE</td>
+<td>Navigation Error</td>
+<td>导航 / 误差：停下点到目标的平均距离</td>
+<td><a href="../lessons/03-metrics.html">第 3 章</a></td>
+</tr>
+<tr>
+<td>TL</td>
+<td>Trajectory Length</td>
+<td>轨迹 / 长度：平均走了多长</td>
+<td><a href="../lessons/03-metrics.html">第 3 章</a></td>
+</tr>
+<tr>
+<td>SPL</td>
+<td>Success weighted by Path Length</td>
+<td>按路径长度加权的成功率：成功 × 最短路 / 实际路</td>
+<td><a href="../lessons/03-metrics.html">第 3 章</a></td>
+</tr>
+<tr>
+<td>OSR</td>
+<td>Oracle Success Rate</td>
+<td>神谕 / 成功率：途中任何一刻进过 3 米圈的比例</td>
+<td><a href="../lessons/03-metrics.html">第 3 章</a></td>
+</tr>
+<tr>
+<td>DTW</td>
+<td>Dynamic Time Warping</td>
+<td>动态 / 时间 / 规整：两串点按顺序对齐后的最小距离和</td>
+<td><a href="../lessons/03-metrics.html">第 3 章</a></td>
+</tr>
+<tr>
+<td>nDTW</td>
+<td>normalized Dynamic Time Warping</td>
+<td>归一化的 DTW：轨迹和参考路线有多像，0 到 1</td>
+<td><a href="../lessons/03-metrics.html">第 3 章</a></td>
+</tr>
+<tr>
+<td>sDTW</td>
+<td>success-weighted Dynamic Time Warping</td>
+<td>按成功加权的 DTW：失败的回合记 0</td>
+<td><a href="../lessons/03-metrics.html">第 3 章</a></td>
+</tr>
+<tr>
+<td>SSR</td>
+<td>Strict Success Rate</td>
+<td>严格 / 成功率：停在 3 米内，并且停的位置在语义上也对</td>
+<td><a href="../lessons/03-metrics.html">第 3 章</a></td>
+</tr>
+<tr>
+<td>HCR</td>
+<td>Human Collision Rate</td>
+<td>撞人 / 率：Social-VLN 里撞到行人的回合比例</td>
+<td><a href="../lessons/07-dual-system.html">第 7 章</a></td>
+</tr>
+<tr>
+<td>LPIPS</td>
+<td>Learned Perceptual Image Patch Similarity</td>
+<td>学出来的 / 感知 / 图像块 / 相似度：越小越像</td>
+<td><a href="../lessons/09-world-model.html">第 9 章</a></td>
+</tr>
+<tr>
+<td>ATE</td>
+<td>Absolute Trajectory Error</td>
+<td>绝对 / 轨迹 / 误差：估计轨迹和真实轨迹对齐后的位置误差</td>
+<td><a href="../lessons/09-world-model.html">第 9 章</a></td>
+</tr>
+<tr>
+<td>RPE</td>
+<td>Relative Pose Error</td>
+<td>相对 / 位姿 / 误差：相邻一段的相对运动误差</td>
+<td><a href="../lessons/09-world-model.html">第 9 章</a></td>
+</tr>
+<tr>
+<td>CR</td>
+<td>Collision Rate</td>
+<td>碰撞 / 率：发生碰撞的回合比例</td>
+<td><a href="../lessons/11-sim2real.html">第 11 章</a></td>
+</tr>
+</tbody>
+</table>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-navigation-vln">github.com/wikieden/embodied-navigation-vln</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>embodied-navigation-vln · 复习卡片 · 具身导航 · VLN</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<a class="brand" href="index.html">具身导航 · VLN</a>
+<a href="lessons/index.html">讲义目录</a>
+<a href="animations/index.html">动画</a>
+<a href="review.html">复习卡片</a>
+<a href="lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<main>
+<h1 id="embodied-navigation-vln">embodied-navigation-vln · 复习卡片</h1>
+<p>讲解中卡住、追问、答错的地方，以及必须记住的公式和符号，都会自动追加到这里。每张卡片的"来源"链接到 <a href="lessons/index.html">lessons/</a> 里对应的讲义章节，忘了就回去重读那一章。</p>
+<h2 id="_1">怎么用</h2>
+<ol>
+<li>先只看<strong>问题</strong>，自己说出或写出答案；</li>
+<li>再点开"答案"核对；</li>
+<li>答对了，在"复习记录"里补一个日期；答错了就当天再看一遍。</li>
+</ol>
+<p><strong>复习间隔</strong>（按答对的次数）：第 1 次 → 隔 1 天 → 隔 3 天 → 隔 7 天 → 隔 14 天 → 隔 30 天。连续答对 5 次的卡片移到文末"已掌握"。</p>
+<p>想复习时说一声"复习"，我会挑到期的卡片来考你。</p>
+<hr />
+<h2 id="_2">任务与评测</h2>
+<h3 id="n01-vln-episodevln-ce">N01 · VLN 的一个回合（episode）是怎么跑的？VLN-CE 有哪几个动作？回合什么时候结束？</h3>
+<p>来源：<a href="lessons/01-task-spectrum.html#第-1b-步--vln-一个回合是怎么跑的追问">第 1 章 第 1b 步</a> · 加入 2026-11-11（追问"VLN 的工作方式"）· 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ol>
+<li>开局：给一次指令 <span class="arithmatex">\(\bar{x}\)</span>（整回合不变），看到起始画面 <span class="arithmatex">\(o_0\)</span>，起始位姿 <span class="arithmatex">\(s_0 = \langle v_0, \psi_0, \theta_0 \rangle\)</span>（位置、朝向、仰角）。</li>
+<li>循环：看当前画面（加历史）→ 选一个动作 <span class="arithmatex">\(a_t\)</span> → 位姿变成 <span class="arithmatex">\(s_{t+1}\)</span>、看到新画面 <span class="arithmatex">\(o_{t+1}\)</span> → 再选。</li>
+<li>VLN-CE 四个动作：FORWARD 0.25 米、TURN-LEFT 15°、TURN-RIGHT 15°、STOP。</li>
+<li>结束：模型<strong>自己</strong>选 STOP 时回合结束；停的位置离真正目标 <span class="arithmatex">\(v^*\)</span> 足够近（R2R 用 3 米）才算成功。<span class="arithmatex">\(v^*\)</span> 机器人看不见，只用来打分。</li>
+</ol>
+<p>NaVid 这类 VLM 模型：每一步把历史帧 + 当前帧 + 指令拼成一段输入，用文字回答"move forward 75 cm"，再用正则表达式抠出动作类型和数值。</p>
+<p>口诀：指令听一遍，边走边对照，到没到自己喊。</p>
+</details>
+<h3 id="n02-20252026">N02 · 2025–2026 的导航模型为什么都往"一个模型、多任务、多本体"走？举两个证据。</h3>
+<p>来源：<a href="lessons/01-task-spectrum.html">第 1 章 第 3 步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ol>
+<li>底层本事共享：不管目标是坐标、类别还是一段话，都要会认东西、避障、记进度、判断停；合起来训，每个任务都吃到全部数据。</li>
+<li>证据一：Uni-NaVid 用 3.6M 样本同时训 VLN、ObjectNav、EQA、跟人，对比单任务训练，四个任务都更好（VLN、ObjectNav、EQA 涨得多）。</li>
+<li>证据二：NavFoM 收了 8.02M 导航样本（VLN、ObjectNav、跟人、驾驶、网络视频五类，覆盖轮式、四足、无人机、车），另掺 4.76M 通用问答数据防遗忘。</li>
+</ol>
+<p>口诀：任务看似不同，底层本事相同。</p>
+</details>
+<h3 id="n03-vlnr2r">N03 · 离散 VLN（R2R 导航图）偷偷送给智能体哪三样真机上没有的东西？</h3>
+<p>来源：<a href="lessons/02-discrete-continuous.html">第 2 章 第二步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ol>
+<li><strong>已知拓扑</strong>：导航图本身告诉你哪里能走，连"没见过"的测试房子也有现成的图；</li>
+<li><strong>神谕导航</strong>：相邻站点之间的移动由"完美司机"完成，画面像瞬移一样换成新全景，不用自己避障；</li>
+<li><strong>完美定位</strong>：随时知道自己精确的位置和朝向。</li>
+</ol>
+<p>所以离散 VLN 只剩"选下一站"：一回合 4–6 次选择。出处：VLN-CE 论文 §1。</p>
+<p>口诀：图、司机、报站，离散全白送。</p>
+</details>
+<h3 id="n04-vln-ce-r2r-77">N04 · VLN-CE 的一个回合平均多少步？为什么 R2R 的路径只有 77% 能搬进连续环境？</h3>
+<p>来源：<a href="lessons/02-discrete-continuous.html">第 2 章 第三步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>平均 <strong>55.88 步</strong>（R2R 只要 4–6 次跳站），动作是 FORWARD 0.25 米、左右转 15°、STOP。</li>
+<li>迁移方法：把全景站点投到 3D 网格上最近的可走点（98.3% 能投上），再用 A* 在相邻站点间找路，每段都能走到下一站 0.5 米以内才算能走。</li>
+<li>走不通的原因：重建网格有洞、采集时家具被挪过、门关着；R2R 的边是人工连的，3D 重建里其实过不去。最后保留 4,475 条。</li>
+</ul>
+<p>口诀：连续自己走，一步零点二五，五十多步才到终。</p>
+</details>
+<h3 id="n05-spl-sr">N05 · SPL 的公式是什么？它比 SR 多罚了什么？</h3>
+<p>来源：<a href="lessons/03-metrics.html">第 3 章 第二步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<div class="arithmatex">\[\text{SPL} = \frac1N\sum_i S_i \cdot \frac{SL_i}{\max(TL_i, SL_i)}\]</div>
+<p><span class="arithmatex">\(S_i\)</span> 成功记 1；<span class="arithmatex">\(SL_i\)</span> 最短路长；<span class="arithmatex">\(TL_i\)</span> 实际走的长度。SR 只看停在不在 3 米圈里；SPL 还罚<strong>绕路</strong>：成功了但走了最短路 2.5 倍，这一项只剩 0.4。取 max 是防止走得比最短路短时超过 1。</p>
+<p>例子：最短 10 米、走了 12 米、成功 → 0.833；失败 → 0。</p>
+<p>口诀：SR 看落点，SPL 再扣绕远钱。</p>
+</details>
+<h3 id="n06-osr-sr-osr-sr">N06 · OSR 和 SR 差在哪？OSR 远高于 SR 说明什么？</h3>
+<p>来源：<a href="lessons/03-metrics.html">第 3 章 第三步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>SR：<strong>停下那一刻</strong>在 3 米圈里；OSR：<strong>途中任何一刻</strong>进过 3 米圈（假设有神谕替你在最佳时刻按 STOP）。</li>
+<li>OSR − SR = "路过了但没停对"，说明模型会走、不会停。</li>
+<li>真机数字（2026-07 综述，10 个场景）：分层框架 SR 51%、OSR 67%；再要求停的位置语义正确（SSR），只剩 37%。</li>
+</ul>
+<p>口诀：OSR 问路过没，差出来的是不会停。</p>
+</details>
+<h3 id="n07-navid-token">N07 · NaVid 每一步往大模型里塞了什么？视觉 token 数怎么随步数增长？</h3>
+<p>来源：<a href="lessons/04-navid-io.html">第 4 章 第二步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>输入：<code>&lt;HIS&gt; 历史帧 &lt;/HIS&gt; &lt;OBS&gt; 当前帧 &lt;/OBS&gt; &lt;NAV&gt; 指令</code>，只有单目 RGB 视频和指令，没有深度、地图、里程计。</li>
+<li>每帧两类 token：1 个<strong>指令查询 token</strong>（Q-Former 用指令去读这帧）+ 若干<strong>指令无关 token</strong>（网格池化，保留几何）；当前帧 64 个，历史帧每帧 4 个。</li>
+<li>第 <span class="arithmatex">\(t\)</span> 步（<span class="arithmatex">\(t\)</span> 个历史帧）：<span class="arithmatex">\(N = (1 + 64) + t(1 + 4) = 65 + 5t\)</span>，线性增长。骨架 EVA-CLIP + Vicuna-7B。</li>
+</ul>
+<p>口诀：当前六十五，历史每帧五。</p>
+</details>
+<h3 id="n08-navid">N08 · NaVid 的动作怎么输出？训练数据由哪三块组成？</h3>
+<p>来源：<a href="lessons/04-navid-io.html">第 4 章 第三、四步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>输出一句话，如 "The next action is move forward 75 cm."，用正则抠出"动作类型 + 数值"，再换成 25 cm / 15° 一步的低层动作。</li>
+<li>数据：专家轨迹 320k 步 + 模型自己走、专家标正确动作的非专家轨迹 180k 步（DAgger 思路）+ 指令推理、视频问答辅助任务。</li>
+<li>训练：24 张 A100 约 28 小时（672 GPU 时），R2R-CE val-unseen SR 37.4%、SPL 35.9%。</li>
+</ul>
+<p>口诀：说句话出动作，正则来抠数。</p>
+</details>
+<h3 id="n09-uni-navid-token-token">N09 · Uni-NaVid 的三级视觉记忆各是多少 token？长期 token 什么时候合并？</h3>
+<p>来源：<a href="lessons/05-token-budget.html">第 5 章 第二步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<p>每帧 EVA-CLIP 出 256 个 token，网格池化成 <span class="arithmatex">\(256/\alpha^2\)</span> 个：</p>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>哪些帧</th>
+<th><span class="arithmatex">\(\alpha\)</span></th>
+<th>每帧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前</td>
+<td>最新 1 帧</td>
+<td>2</td>
+<td>64</td>
+</tr>
+<tr>
+<td>短期</td>
+<td>往前 64 帧</td>
+<td>8</td>
+<td>4</td>
+</tr>
+<tr>
+<td>长期</td>
+<td>更早</td>
+<td>16</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>新进长期的 token 和最后一个长期 token 余弦相似度 &gt; 0.95 就求平均并进去（<span class="arithmatex">\(K\)</span> 帧平均 → <span class="arithmatex">\(K+1\)</span> 帧平均），否则另开一个。当前 + 短期最多 320 个，长期只在"换地方"时才长。</p>
+<p>口诀：当前看清楚，短期记个大概，长期相似并成一个。</p>
+</details>
+<h3 id="n10-navfom-bats">N10 · NavFoM 的 BATS 怎么决定留哪些历史帧？预算约束怎么写？</h3>
+<p>来源：<a href="lessons/05-token-budget.html">第 5 章 第三步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>采样概率（遗忘曲线）：<span class="arithmatex">\(P(t) = (1-\epsilon)e^{k(t-T)/T} + \epsilon\)</span>，<span class="arithmatex">\(\epsilon = 0.1\)</span>；最新一帧 <span class="arithmatex">\(P = 1\)</span>，越早越小，最低 0.1。</li>
+<li>期望帧数：<span class="arithmatex">\(E \approx (1-\epsilon)\frac{1-e^{-k}}{k}T + \epsilon T\)</span>。</li>
+<li>预算：<span class="arithmatex">\(((4+1)E + (64+1))N \le B_{token}\)</span>，<span class="arithmatex">\(N\)</span> 是相机数 → <span class="arithmatex">\(E \le (B - 65N)/(5N)\)</span>；给定 <span class="arithmatex">\(T\)</span> 解出 <span class="arithmatex">\(k\)</span>。</li>
+<li>例：1 路相机、2048 预算最多留 396.6 帧；4 路只剩 89.4 帧。所以相机加到 6 路反而掉点：挤掉了历史。</li>
+</ul>
+<p>口诀：预算先定好，近的多留老的少。</p>
+</details>
+<h3 id="n11-navila">N11 · NaVILA 的"语言化中层动作"是什么？一句话怎么变成机器人的运动？</h3>
+<p>来源：<a href="lessons/06-action-interface.html">第 6 章 第二步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>VLM 输出带数值的一句话，如 "move forward 75 cm"、"turn right 30 degrees"；下层是 RL 训的行走策略（本体感知 + LiDAR 高度图）。</li>
+<li>换算：前进 → 0.5 m/s，转弯 → <span class="arithmatex">\(\pi/6\)</span> rad/s（30°/s），执行时长 = 数值 / 速度。75 cm → 1.5 秒；30° → 1 秒。</li>
+<li>造数据时把连续同类动作合并（最多 3 个）。</li>
+<li>好处：换下层策略就能跑 Go2、H1、Booster T1；能用人类视频和问答数据；上下两层不同频率。真机 25 条指令 88%。</li>
+</ul>
+<p>口诀：中层说句话，小脑去迈腿。</p>
+</details>
+<h3 id="n12-2026">N12 · 为什么 2026 年的导航模型偏爱"像素目标"这种动作接口？</h3>
+<p>来源：<a href="lessons/06-action-interface.html">第 6 章 第三步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>像素目标 = 在当前画面上点一个 2D 点 <span class="arithmatex">\((u, v)\)</span>，表示"接下来要走到的、看得见的最远点"（DualVLN 的 farthest pixel goal）；标签由专家轨迹投影到画面、用深度剔除被挡的点得到。</li>
+<li>理由：文字动作太粗；让 VLM 直接出轨迹会破坏它的预训练本事；而"指一指"正是 VLM 最擅长的，又和相机几何绑定，跨任务、跨本体都能用。</li>
+<li>几何：水平相机离地 <span class="arithmatex">\(h\)</span>，第 <span class="arithmatex">\(v\)</span> 行对应地面距离 <span class="arithmatex">\(d = hf/(v - c_y)\)</span>。</li>
+</ul>
+<p>口诀：像素指一指，几何来换算。</p>
+</details>
+<h3 id="n13-dualvln">N13 · DualVLN 两个系统各跑多快？中间传什么？训练分哪两段？</h3>
+<p>来源：<a href="lessons/07-dual-system.html">第 7 章 第一、二步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>System 2：7B Qwen-VL-2.5，2 Hz，看历史和指令给目标；System 1：小 DiT 扩散策略，30 Hz，生成 32 个航点；控制器 200 Hz。</li>
+<li>中间传：像素目标（显式、可解释）+ 4 个可学习查询读出的潜目标（隐式、信息更丰富）。</li>
+<li>训练两段：先训 VLM 做像素目标；再冻结 VLM，只用 prompt tuning 训 4 个查询并和 System 1 一起训。</li>
+</ul>
+<p>口诀：大脑两赫兹定目标，小脑三十赫兹跟着跑。</p>
+</details>
+<h3 id="n14-dualvln">N14 · DualVLN 的快系统怎么处理"大脑的指示已经旧了"？</h3>
+<p>来源：<a href="lessons/07-dual-system.html">第 7 章 第三步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>大脑 2 Hz、小脑 30 Hz：同一个潜目标会被用 15 次，最旧的是 0.5 秒前的。</li>
+<li>小脑同时看"大脑发指示时那一帧"和"现在这一帧"：两帧过 ViT，自注意力融合，Q-Former 压成 32 个 token，自己估计已经走了多远。</li>
+<li>再和潜目标一起作为条件，DiT 用 flow matching 生成 32 个航点：<span class="arithmatex">\(X_u = \alpha_u X_0 + \sigma_u\epsilon\)</span>，预测速度 <span class="arithmatex">\(\dot X_u\)</span>，损失是均方误差。</li>
+</ul>
+<p>口诀：指示会变旧，新旧两帧对一对，再画三十二个点。</p>
+</details>
+<hr />
+<h2 id="_3">跨本体、世界模型与空间记忆</h2>
+<h3 id="n15-navfom-tvi-token-cossin">N15 · NavFoM 的 TVI token 怎么写？角度为什么要先取 cos、sin？</h3>
+<p>来源：<a href="lessons/08-cross-embodiment.html">第 8 章 第二步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><span class="arithmatex">\(E_{TVI} = E_{Base} + P_{time}(\text{TimePE}(t)) + P_{angle}(\text{AnglePE}(\phi))\)</span>：每路相机每帧的视觉 token 前插一个，写着"第几帧、朝哪个方向"。TVI = Temporal-Viewpoint Indicator（时间 / 视角 / 指示）。</li>
+<li>任务不同组合不同：导航三项全加，视频问答只加时间，图片问答只用 <span class="arithmatex">\(E_{Base}\)</span>。</li>
+<li>角度先放到单位圆上：359° 和 1° 直接相减差 358，在 <span class="arithmatex">\((\cos, \sin)\)</span> 平面上几乎重合；例：350° 和 10° 距离 0.347，10° 和 170° 距离 1.970。</li>
+<li>消融（RxR）：TVI 64.4 SR，比把位置编码直接加进视觉 token 的 52.3 高 12 个点——额外插 token 不打乱视觉编码器的 token 空间。</li>
+</ul>
+<p>口诀：每帧插张标签，第几帧、朝哪方，角度放到圆上量。</p>
+</details>
+<h3 id="n16-navfom">N16 · NavFoM 怎么让一个轨迹头同时服务室内机器人、无人机和汽车？</h3>
+<p>来源：<a href="lessons/08-cross-embodiment.html">第 8 章 第一、三步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>本体差三处：相机（数量、高度、视野）、动作维度（无人机多 <span class="arithmatex">\(z\)</span>）、尺度。</li>
+<li>训练时随机加 1–8 路环视相机，高 0.6–1.5 米、水平视野 75°–120°。</li>
+<li>网络输出归一化到 <span class="arithmatex">\([-1, 1]\)</span>，再乘按本体取的 <span class="arithmatex">\(\alpha_{task}\)</span>：<span class="arithmatex">\(x\)</span> 方向室内 1.0 米、无人机 7.93 米、汽车 50.8 米；系数取训练数据的第 99 百分位，不取最大值。</li>
+<li>例：归一化 0.5 → 室内 0.5 米、汽车 25.4 米。</li>
+</ul>
+<p>口诀：输出先归一，按身换成米。</p>
+</details>
+<h3 id="n17-nwm-cdit-dit">N17 · 导航世界模型 NWM 的公式是什么？CDiT 比 DiT 省在哪？</h3>
+<p>来源：<a href="lessons/09-world-model.html">第 9 章 第一步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li><span class="arithmatex">\(s_{\tau+1} \sim F_\theta(s_{\tau+1} \mid s_\tau, a_\tau, k)\)</span>：给当前画面（VAE 潜变量）、动作 <span class="arithmatex">\(a = (u, \phi)\)</span>（平移 + 偏航）、往后看多久 <span class="arithmatex">\(k\)</span>，生成下一帧；<span class="arithmatex">\(F_\theta\)</span> 是随机的。</li>
+<li>CDiT（Conditional Diffusion Transformer）：只有正在生成的帧做自注意力，过去的帧只走交叉注意力，算力随上下文帧数线性增长，FLOPs 比 DiT 少 4 倍；最大 10 亿参数。</li>
+<li>动作、<span class="arithmatex">\(k\)</span>、扩散步 <span class="arithmatex">\(t\)</span> 各编码成向量后相加作为条件。</li>
+</ul>
+<p>口诀：给画面、给动作，想出下一眼。</p>
+</details>
+<h3 id="n18-nwm-2026">N18 · NWM 的两种用法各怎么做？为什么 2026 年转向"造数据"？</h3>
+<p>来源：<a href="lessons/09-world-model.html">第 9 章 第二、三、四步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>排序：NoMaD 出 <span class="arithmatex">\(n\)</span> 条候选，NWM 逐条想象，终帧和目标图比 LPIPS，挑最像的；候选 16 → 32 条，ATE 1.83 → 1.78。</li>
+<li>自己规划（CEM，Cross-Entropy Method：交叉熵方法）：高斯分布撒 <span class="arithmatex">\(N = 120\)</span> 条 → 想象 → 留精英 → 重估均值方差；能量 = −相似度 + 非法动作罚分 + 不安全状态罚分；ATE 1.13，最好。</li>
+<li>代价：一次规划 120 × 8 = 960 步扩散采样（再乘 <span class="arithmatex">\(M\)</span>）；长程会模式坍缩、想象出不存在的路。</li>
+<li>2026 年的共识：世界模型更多当数据引擎和辅助训练目标，部署时不跑。</li>
+</ul>
+<p>口诀：候选排排队，想象挑最像；CEM 撒点留精英；在线太慢会想错。</p>
+</details>
+<h3 id="n19-lingbot-map-gca-1">N19 · LingBot-Map 的 GCA 把上下文拆成哪三块？1 万帧时上下文多大？</h3>
+<p>来源：<a href="lessons/10-spatial-memory.html">第 10 章 第二步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>GCA（Geometric Context Attention：几何 / 上下文 / 注意力）：锚点（最开始 <span class="arithmatex">\(n\)</span> 帧，全部 token，定坐标系和尺度）+ 位姿参考窗口（最近 <span class="arithmatex">\(k\)</span> 帧，全部 token）+ 轨迹记忆（其余帧每帧只留相机、锚点、寄存器共 6 个 token）。</li>
+<li>上下文 <span class="arithmatex">\((n+k)M + 6T\)</span> vs 普通因果 <span class="arithmatex">\(T(M+6)\)</span>；<span class="arithmatex">\(n=3\)</span>、<span class="arithmatex">\(k=16\)</span>、<span class="arithmatex">\(M≈500\)</span>、<span class="arithmatex">\(T=10^4\)</span>：约 <span class="arithmatex">\(7 \times 10^4\)</span> vs <span class="arithmatex">\(5 \times 10^6\)</span>。</li>
+<li>每多一帧只多 6 个 token，约 20 FPS 跑超过 1 万帧；Oxford Spires ATE 5.37（VGGT 24.78）。</li>
+</ul>
+<p>口诀：锚点定尺度，窗口看细节，轨迹每帧只六个。</p>
+</details>
+<h3 id="n20-lingbot-navi-20-gcr">N20 · LingBot-Navi 的记忆存成什么？一个模型做哪几件事？2.0 的 GCR 改了什么？</h3>
+<p>来源：<a href="lessons/10-spatial-memory.html">第 10 章 第三、四步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>记忆块：LingBot-Map 把 ≤250 帧重建成点云，每个点配 Qwen3.5-4B 视觉特征；每个 32 厘米体素只留一个 3D 视觉 token，同一个地方看多少遍 token 都不变。</li>
+<li>一个 4B 模型三个模块：空间记忆编码器、视觉-语言解码器（检索物体 + 观察位姿、图片定位）、轨迹解码器（直线起步，flow matching 推成可走路线）；局部规划器执行。</li>
+<li>第一次来先自主探索建记忆；之后检索 → 定位 → 规划，检索不到去 frontier 探索。记忆块按 0.25 米格子从新到旧挑，新覆盖 &gt; 2% 才留。</li>
+<li>跨请求记忆 vs 只记最近 5 米：SR 68.60 vs 61.73。</li>
+<li>2.0 的 GCR（Geometric Context Reconsolidation：几何上下文再巩固）：下 12 层已提交、只因果；上 12 层可修订，需要时对选中关键帧双向重算、改写 KV cache；换上 2.0 的地图，导航权重不动，SR +4.15 / +2.35。</li>
+</ul>
+<p>口诀：一格一个特征点，检索定位画路线；下层定了就不改，上层随时再巩固。</p>
+</details>
+<h2 id="_4">真机与我的全栈</h2>
+<h3 id="n21-2026">N21 · 2026 综述的真机测试里，单体和分层模型各掉了多少？掉点分在哪四环？</h3>
+<p>来源：<a href="lessons/11-sim2real.html">第 11 章 第一、二步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>单体 JanusVLN：仿真 SR 61% → 真机 22%（OSR 27、SSR 17、CR 51）；分层 CLASH：66% → 51%（OSR 67、SSR 37、CR 7）。10 个真实场景、每模型 100 回合。</li>
+<li>四环：看（模糊、眩光、场景多样）、停（停止条件更严）、撞（真机撞一次就危险）、动（真实动力学）。</li>
+<li>分层的优势里混着三种因素：全景相机、拓扑图记忆、LiDAR + SLAM，不全是架构的功劳。</li>
+</ul>
+<p>口诀：仿真考满分，上路掉一半；看、停、撞、动，四环分开看。</p>
+</details>
+<h3 id="n22">N22 · 真机掉点怎么用指标的差来诊断？</h3>
+<p>来源：<a href="lessons/11-sim2real.html">第 11 章 第三步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>先看 OSR：低 → 根本走不到，查感知、定位、动作执行。</li>
+<li>OSR − SR 大 → 路过没停，查停止判断。</li>
+<li>SR − SSR 大 → 停的位置语义不对，查指令理解。</li>
+<li>CR 高 → 查几何感知和局部避障。</li>
+<li>最后按指令类型拆开，找能力缺口。真机评测先定好成功标准（如 NaVid 真机用 1.5 米）。</li>
+</ul>
+<p>口诀：先看 OSR 到没到，再看停、看义、看撞。</p>
+</details>
+<h3 id="n23-tempomem-lingbot-navi">N23 · TempoMem 是什么？和 LingBot-Navi 的记忆有什么不同？</h3>
+<p>来源：<a href="lessons/12-my-stack.html">第 12 章 第一、二步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>"3D 空间里的 Mem0"：把感知结果变成持久保存（单文件 SQLite <code>.smem</code>）、能查询、LLM 能直接读的物体级 3D 场景图；核心只依赖 numpy。</li>
+<li>流程：<code>add_detections</code> → <code>commit()</code>（融合仲裁：新建 / 合并 / 拒绝）→ 查询（<code>recent</code> 时间、<code>spatial</code> 空间、<code>semantic</code> 语义、<code>relate</code> / <code>related</code> / <code>query</code> 关系）→ <code>serialize(format="prompt")</code> 交给 LLM；维护：<code>decay</code>、<code>forget</code>、<code>consolidate</code>、<code>merge</code>、<code>moved</code>、<code>changes</code>。</li>
+<li>衰减：<span class="arithmatex">\(c = c_0 \cdot 0.5^{\Delta t / T_{1/2}}\)</span>，默认半衰期 30 天，低于 0.1 删除。</li>
+<li>LingBot-Navi：每体素一个"位置 + 特征"token，和导航模型一起训，模型自己读；TempoMem：一层给任何 agent 用的、可解释可编辑的记忆。</li>
+</ul>
+<p>口诀：文字记忆有 Mem0，空间记忆找 TempoMem；先融合，四种查，序列化了交 LLM。</p>
+</details>
+<h3 id="n24-chronotope">N24 · Chronotope 具身大脑分哪几层？依赖方向有什么规定？</h3>
+<p>来源：<a href="lessons/12-my-stack.html">第 12 章 第三、四步</a> · 加入 2026-12-01 · 复习记录：</p>
+<details>
+<summary>答案</summary>
+<ul>
+<li>眼 worldsense（RGB-D → 世界坐标 Detection）→ 记忆 tempomem → 脑 mindloop（<code>Brain.ask</code> → 带引用节点 ID 的回答，可接 Cosmos Reason 2）→ 身体 bodylink（<code>MockBody</code>、G1-D 能力清单）；skillforge 做自学习闭环；SpatialRobot 是装它们的 uv workspace。</li>
+<li>依赖方向：记忆核心只依赖 numpy，永远不 import 感知和大脑；感知和大脑依赖核心。</li>
+<li>能直接插进来的后训练模型：DualVLN、NaVILA、StreamVLN、Uni-NaVid（身体）、LingBot-Map（眼）、LingBot-Navi（记忆 + 身体）、Cosmos-Reason2-8B（脑）、NWM（造数据）。</li>
+</ul>
+<p>口诀：眼、记、脑、身、自学，层层可换；现成模型往里插。</p>
+</details>
+<hr />
+<h2 id="_5">已掌握</h2>
+<p>（暂无）</p>
+</main>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-navigation-vln">github.com/wikieden/embodied-navigation-vln</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

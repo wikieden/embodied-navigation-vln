@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">LingBot-Map 的三种上下文：锚点、最近窗口留全部 token，其余每帧只留 6 个</text>
+<text x="16.0" y="350.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">M ≈ 500（一帧的图像 token）。n = 3、k = 16、T = 10,000：GCA (n + k)M + 6T ≈ 7 × 10⁴；普通因果注意力 T(M + 6) ≈ 5 × 10⁶。</text>
+<rect x="30.0" y="90.0" width="26.0" height="110.0" rx="3" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="60.0" y="90.0" width="26.0" height="110.0" rx="3" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="90.0" y="90.0" width="26.0" height="110.0" rx="3" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<text x="75.0" y="80.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#16a34a" text-anchor="middle" font-weight="bold">锚点 n 帧</text>
+<text x="75.0" y="220.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">M + 6 / 帧</text>
+<rect x="132.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="151.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="170.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="189.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="208.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="227.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="246.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="265.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="284.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="303.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="322.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="341.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="360.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="379.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="398.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="417.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="436.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="455.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="474.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="493.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="512.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="531.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="550.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<rect x="569.0" y="186.0" width="16.0" height="14.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.55"/>
+<text x="360.0" y="80.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="bold">轨迹记忆：中间所有帧</text>
+<text x="360.0" y="220.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">只留 6 个（相机、锚点、寄存器）</text>
+<text x="360.0" y="150.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="16" fill="#6b7280" text-anchor="middle" font-weight="normal">……</text>
+<rect x="600.0" y="90.0" width="26.0" height="110.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="630.0" y="90.0" width="26.0" height="110.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="660.0" y="90.0" width="26.0" height="110.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="690.0" y="90.0" width="26.0" height="110.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="720.0" y="90.0" width="26.0" height="110.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="750.0" y="90.0" width="26.0" height="110.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="780.0" y="90.0" width="26.0" height="110.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="810.0" y="90.0" width="26.0" height="110.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<text x="720.0" y="80.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="bold">窗口：最近 k 帧</text>
+<text x="720.0" y="220.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">M + 6 / 帧</text>
+<line x1="30.0" y1="245.0" x2="870.0" y2="245.0" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="870.0,245.0 862.1,249.2 862.1,240.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="450.0" y="265.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">时间 →</text>
+<text x="450.0" y="300.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">每多一帧：因果注意力多存 506 个 token，GCA 只多存 6 个 → 518 × 378 输入上约 20 FPS 跑超过 1 万帧</text>
+</svg>

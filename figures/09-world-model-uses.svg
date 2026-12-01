@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">NWM 的两种用法：给候选排序，或者自己用 CEM 规划</text>
+<text x="16.0" y="350.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">都是“想象 → 和目标图比 LPIPS → 挑最好的”。排序：NoMaD 出 16 / 32 条，ATE 1.83 / 1.78；自己规划：120 个候选，ATE 1.13（NoMaD 单条 1.93）。</text>
+<text x="220.0" y="60.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold">用法一：排序</text>
+<rect x="30.0" y="80.0" width="130.0" height="56.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="95.0" y="104.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">NoMaD</text>
+<text x="95.0" y="121.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">出 n 条候选</text>
+<rect x="200.0" y="80.0" width="150.0" height="56.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="275.0" y="104.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">NWM 逐条想象</text>
+<text x="275.0" y="121.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">每条 8 步</text>
+<rect x="200.0" y="180.0" width="150.0" height="56.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="275.0" y="204.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">终帧 vs 目标图</text>
+<text x="275.0" y="221.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">LPIPS 打分</text>
+<rect x="30.0" y="180.0" width="130.0" height="56.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="95.0" y="204.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">挑最像的</text>
+<text x="95.0" y="221.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">去执行</text>
+<line x1="160.0" y1="108.0" x2="200.0" y2="108.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="200.0,108.0 192.1,112.2 192.1,103.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="275.0" y1="136.0" x2="275.0" y2="180.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="275.0,180.0 270.8,172.1 279.2,172.1" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="200.0" y1="208.0" x2="160.0" y2="208.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="160.0,208.0 167.9,203.8 167.9,212.2" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="440.0" y1="60.0" x2="440.0" y2="300.0" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="670.0" y="60.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#ea580c" text-anchor="middle" font-weight="bold">用法二：CEM 自己规划</text>
+<rect x="480.0" y="80.0" width="170.0" height="56.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="565.0" y="104.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">高斯分布 (μ, Σ)</text>
+<text x="565.0" y="121.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">撒 N = 120 条</text>
+<rect x="700.0" y="80.0" width="170.0" height="56.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="785.0" y="104.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">NWM 想象</text>
+<text x="785.0" y="121.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">每条 8 步 × M 次</text>
+<rect x="700.0" y="180.0" width="170.0" height="56.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="785.0" y="204.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">能量 E</text>
+<text x="785.0" y="221.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">−相似度 + 罚分</text>
+<rect x="480.0" y="180.0" width="170.0" height="56.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="565.0" y="204.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">留精英</text>
+<text x="565.0" y="221.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">重估 μ、Σ</text>
+<line x1="650.0" y1="108.0" x2="700.0" y2="108.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="700.0,108.0 692.1,112.2 692.1,103.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="785.0" y1="136.0" x2="785.0" y2="180.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="785.0,180.0 780.8,172.1 789.2,172.1" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="700.0" y1="208.0" x2="650.0" y2="208.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="650.0,208.0 657.9,203.8 657.9,212.2" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="565.0" y1="180.0" x2="565.0" y2="138.0" stroke="#ea580c" stroke-width="1.6"/>
+<polygon points="565.0,138.0 569.2,145.9 560.8,145.9" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="538.0" y="142.5" width="54.0" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="565.0" y="154.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#ea580c" text-anchor="middle" font-weight="normal">再来一轮</text>
+<text x="670.0" y="275.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="normal">一次规划想象 120 × 8 = 960 步（再乘 M）</text>
+</svg>

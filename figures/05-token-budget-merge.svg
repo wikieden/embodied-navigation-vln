@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">Uni-NaVid 的三级记忆：越早压得越狠，相似的再合并</text>
+<text x="16.0" y="320.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">每帧 EVA-CLIP 出 256 个 token。当前帧池化成 64 个，最近 64 帧每帧 4 个，更早的每帧 1 个；长期里相邻帧余弦相似度 &gt; 0.95 就求平均并成一个。</text>
+<rect x="40.0" y="110.0" width="74.0" height="40.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.45"/>
+<text x="77.0" y="135.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">3 帧→1</text>
+<rect x="122.0" y="110.0" width="48.0" height="40.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.45"/>
+<text x="146.0" y="135.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">2 帧→1</text>
+<rect x="178.0" y="110.0" width="100.0" height="40.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.45"/>
+<text x="228.0" y="135.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#1f2937" text-anchor="middle" font-weight="normal">4 帧→1</text>
+<text x="163.0" y="98.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="bold">长期（更早）</text>
+<text x="163.0" y="172.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">每帧 1 个，相似的并</text>
+<rect x="306.0" y="110.0" width="26.0" height="40.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.35"/>
+<rect x="335.0" y="110.0" width="26.0" height="40.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.35"/>
+<rect x="364.0" y="110.0" width="26.0" height="40.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.35"/>
+<rect x="393.0" y="110.0" width="26.0" height="40.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.35"/>
+<rect x="422.0" y="110.0" width="26.0" height="40.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.35"/>
+<rect x="451.0" y="110.0" width="26.0" height="40.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.35"/>
+<rect x="480.0" y="110.0" width="26.0" height="40.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.35"/>
+<rect x="509.0" y="110.0" width="26.0" height="40.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.35"/>
+<rect x="538.0" y="110.0" width="26.0" height="40.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.35"/>
+<rect x="567.0" y="110.0" width="26.0" height="40.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.35"/>
+<text x="451.0" y="98.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="bold">短期（最近 64 帧）</text>
+<text x="451.0" y="172.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">每帧 4 个（只画了 10 帧）</text>
+<rect x="616.0" y="110.0" width="120.0" height="40.0" rx="3" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<text x="676.0" y="135.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">64</text>
+<text x="677.5" y="98.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#16a34a" text-anchor="middle" font-weight="bold">当前</text>
+<text x="677.5" y="172.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal">每帧 64 个</text>
+<line x1="40.0" y1="205.0" x2="860.0" y2="205.0" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="860.0,205.0 852.1,209.2 852.1,200.8" fill="#6b7280" stroke="#6b7280" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="450.0" y="225.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">时间 →（越往右越新）</text>
+<text x="450.0" y="262.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">第 100 帧（编的：前 35 帧在 7 个地方各待 5 帧）：64 + 64 × 4 + 7 = 327 个；全存是 25,600 个</text>
+</svg>

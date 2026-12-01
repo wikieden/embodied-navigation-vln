@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>长期空间记忆</title><link rel="stylesheet" href="anim.css">
+<style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:15px;font-weight:600}svg text.s{font-size:12px}</style></head>
+<body><main>
+<h1>第 10 章 · 同一个房间来回走三趟：帧档案涨三倍，体素记忆不涨</h1>
+<p class="sub">配套讲义：<a href="../lessons/10-spatial-memory.html">第 10 章 · 长期空间记忆：LingBot-Map 建图，LingBot-Navi 记住场景</a>。左边俯视：机器人在 A、B 两个房间之间来回走，灰点是重建出的表面点所在的 32 厘米格子。右边两根柱子：按帧存的档案一直变高；按体素存的记忆，走过的地方不再变高，只有去新房间时才长。下面：轨迹误差，关掉“再巩固”会越走越偏。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头开始</button></div>
+<div class="row"><label for="p">走了多远（趟）</label><input type="range" id="p" min="0" max="3" step="0.25" value="0"><span id="pv">0</span><label><input type="checkbox" id="gcr"> 打开再巩固（2.0）</label></div>
+<p class="note">看点：① 第一趟从 A 到 B：两根柱子一起长；② 第二、三趟回到走过的地方：帧档案继续涨，体素记忆不动；③ 关掉再巩固：蓝线和灰虚线越分越开；④ 打开：每隔一段被拉回来。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+function R(x,y,w,h,col,op){return el('rect',{x,y,width:Math.max(w,1),height:Math.max(h,1),rx:3,fill:col,opacity:op??.75},sv)}
+function T(s,x,y,a,c){return txt(s,{x,y,'text-anchor':a||'start',class:c||'m'},sv)}
+function C(x,y,r,col,op){return el('circle',{cx:x,cy:y,r,fill:col,opacity:op??.8},sv)}
+function L(x1,y1,x2,y2,col,w,dash){return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w||1.5,'stroke-dasharray':dash||''},sv)}
+function P(pts,col,w,dash){return el('polyline',{points:pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'','stroke-linejoin':'round'},sv)}
+function AR(x1,y1,x2,y2,col,w){L(x1,y1,x2,y2,col,w||1.8);const a=Math.atan2(y2-y1,x2-x1),h=7;el('polygon',{points:[[x2,y2],[x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)],[x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:col},sv)}
+function cap(s){T(s,340,24,'middle','cap')}
+function PM(x0,y0,w,h,xr,yr){return (x,y)=>[x0+(x-xr[0])/(xr[1]-xr[0])*w,y0+h-(y-yr[0])/(yr[1]-yr[0])*h]}
+function CL(m,x0,y0,w,h){return (a,b)=>{const q=m(a,b);return[Math.min(Math.max(q[0],x0),x0+w),Math.min(Math.max(q[1],y0),y0+h)]}}
+function frame(x0,y0,w,h){el('rect',{x:x0,y:y0,width:w,height:h,fill:'none',stroke:'var(--line)','stroke-width':1},sv)}
+const BETA=[],AB=[];{let a=1;for(let i=0;i<1000;i++){const b=1e-4+(0.02-1e-4)*i/999;BETA.push(b);a*=1-b;AB.push(a)}}
+const abar=t=>t<=0?1:AB[Math.min(Math.round(t),1000)-1];
+function spiral(n,s){seed(s||5);const p=[];for(let i=0;i<n;i++){const th=1.5*Math.PI*(1+2*rnd());p.push([th*Math.cos(th)/10,th*Math.sin(th)/10])}return p}
+function noise(n,s){seed(s||9);const p=[];for(let i=0;i<n;i++)p.push([gauss(),gauss()]);return p}
+const MEMO={};function memo(k,f){if(!(k in MEMO))MEMO[k]=f();return MEMO[k]}
+const GET=ids=>ids.map(i=>{const e=$(i);return e.type==='checkbox'?+e.checked:+e.value});
+function SET(ids,v){ids.forEach((i,k)=>{const e=$(i);if(e.type==='checkbox')e.checked=!!v[k];else e.value=v[k];const o=$(i+'v');if(o)o.textContent=(+v[k]).toString()})}
+const IDS=['p','gcr'],F=[[0,0],[0.5,0],[1,0],[1.5,0],[2,0],[3,0],[3,1]];
+function render(p,gcr){p=+p;gcr=+gcr;frame(20,50,400,200);R(30,60,180,180,'var(--line)',.25);R(230,60,180,180,'var(--line)',.25);T('A 房',120,78,'middle','s');T('B 房',320,78,'middle','s');
+ const pos=s=>{const k=Math.floor(s),f=s-k;const a=(k%2==0)?f:1-f;return 60+a*320};
+ const seen=new Set();for(let s=0;s<=p+1e-9;s+=0.02){const x=pos(Math.min(s,3));for(let dy=-1;dy<=2;dy++){const gx=Math.floor((x-30)/16),gy=Math.floor((150-60)/16)+dy*2;seen.add(gx+','+gy)}}
+ seen.forEach(k=>{const [gx,gy]=k.split(',').map(Number);R(30+gx*16+2,60+gy*16+2,12,12,'var(--muted)',.55)});
+ const rx=pos(Math.min(p,3));C(rx,150,8,'var(--accent)',1);
+ const frames=Math.round(p*400),vox=seen.size,H=170;frame(440,50,220,200);
+ const fh=Math.min(H,frames/1200*H),vh=Math.min(H,vox/120*H);R(470,240-fh,60,fh,'var(--warm)');R(570,240-vh,60,vh,'var(--accent)');T('帧档案',500,262,'middle','s');T('体素记忆',600,262,'middle','s');T(frames+' 帧',500,234-fh,'middle','num');T(vox+' 格',600,234-vh,'middle','num');
+ frame(20,280,640,70);T('轨迹误差（米）',30,296,'start','s');const pts=[];for(let s=0;s<=p+1e-9;s+=0.05){let e=0.15*s*s;if(gcr)e=0.15*((s%0.75)*(s%0.75))*4+0.03;pts.push([60+s/3*580,340-Math.min(e,1.4)*30])}if(pts.length>1)P(pts,'var(--accent)',2.2);L(60,340,640,340,'var(--muted)',1,'4 3');
+ cap(`走了 ${p} 趟：帧档案 ${frames} 帧，体素记忆 ${vox} 格；再巩固${gcr?'打开':'关闭'}`)}
+let k=0,custom=null;
+function draw(){clear(sv);const v=custom||F[k];SET(IDS,v);render(...v)}
+function reset(){k=0;custom=null;draw()}
+function next(){if(custom!==null){custom=null;draw();return true}if(k>=F.length-1)return false;k++;draw();return true}
+IDS.forEach(i=>{const e=$(i);const f=()=>{ANIM.stop();custom=GET(IDS);draw()};e.oninput=f;e.onchange=f});
+setupPlayer({captureSeed:1,reset,next},1600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

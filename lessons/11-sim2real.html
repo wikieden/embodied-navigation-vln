@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 11 章 · 仿真到真机：掉点在哪、怎么诊断 · 具身导航 · VLN</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身导航 · VLN</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身导航 · VLN</div><a href="index.html">讲义目录</a><a href="01-task-spectrum.html"><span class="n">1</span>导航任务谱系：目标怎么给，任务就叫什么</a><a href="02-discrete-continuous.html"><span class="n">2</span>离散 vs 连续：选节点 vs 真走</a><a href="03-metrics.html"><span class="n">3</span>评测指标：SR、SPL、OSR、nDTW 各罚什么</a><a href="04-navid-io.html"><span class="n">4</span>视频 VLA 的输入输出：NaVid 怎么只看视频就走</a><a href="05-token-budget.html"><span class="n">5</span>长视频 token 预算：合并、池化、按预算采样</a><a href="06-action-interface.html"><span class="n">6</span>动作接口之争：离散动作 / 语言化中层动作 / 像素目标 / 连续轨迹</a><a href="07-dual-system.html"><span class="n">7</span>双系统：慢的想、快的走，中间传什么</a><a href="08-cross-embodiment.html"><span class="n">8</span>跨本体：一个模型怎么跑四足、无人机和车</a><a href="09-world-model.html"><span class="n">9</span>导航世界模型：先想象再走</a><a href="10-spatial-memory.html"><span class="n">10</span>长期空间记忆：LingBot-Map 建图，LingBot-Navi 记住场景</a><a href="11-sim2real.html" class="cur"><span class="n">11</span>仿真到真机：掉点在哪、怎么诊断</a><a href="12-my-stack.html"><span class="n">12</span>我做的具身大脑与 TempoMem，以及可以直接用的后训练模型</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a><a href="appendix-landscape.html">附录 · VLN 与空间记忆开源全景</a></nav><main>
+<h1 id="11">第 11 章 · 仿真到真机：掉点在哪、怎么诊断</h1><div class="run"><a class="btn" href="../animations/11-sim2real.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/embodied-navigation-vln/blob/main/code/notebooks/ch11_sim2real.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch11_sim2real.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/embodied-navigation-vln
+cd embodied-navigation-vln/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch11_sim2real.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
+<blockquote>
+<p>本章回答：仿真里 SR 60% 的模型，搬到真实的办公室、咖啡馆、花园，为什么只剩 20% 多？掉的分到底掉在哪一环？拿到一个真机失败的模型，先查什么？<br />
+讲解日期：2026-12-01 · 上一章：<a href="../lessons/10-spatial-memory.html">第 10 章 长期空间记忆</a> · 下一章：<a href="../lessons/12-my-stack.html">第 12 章 我做的具身大脑与 TempoMem</a><br />
+对应原文：<code>materials/text/papers/vln-survey-real-world-eval-2607.09792.txt</code> 真机评测设置（L1380–L1420）、严格成功率 SSR 与碰撞率（L1406–L1420）、平均结果与原因分析（L1490–L1540）、意图与回溯指令（L1540–L1570）；<code>dualvln-internvla-n1-2512.08186.txt</code> 表 2 VLN-PE（L411–L438）；<code>navid-2402.15852.txt</code> 真机设置（L335–L356）<br />
+本章缩写：SSR = Strict Success Rate（严格 / 成功率）；CR = Collision Rate（碰撞 / 率）；PID = Proportional-Integral-Derivative（比例 / 积分 / 微分控制器）；VLN-PE = VLN with Physical Embodiment（带物理本体的 VLN）。全部缩写见 <a href="../lessons/appendix-glossary.html">附录 · 缩写与术语表</a></p>
+</blockquote>
+<p>本章分 4 小步讲：</p>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>掉点有多大：仿真 61%、66%，真机 22%、51%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>掉在哪：看得清、停得对、撞不撞、身体跟不跟得上</td>
+</tr>
+<tr>
+<td>3</td>
+<td>怎么诊断：几个指标的差，各指向哪一环</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2025–2026 的对策</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">讲解</h2>
+<h3 id="6166-22512026-12-01">第一步：掉点有多大：仿真 61%、66%，真机 22%、51%（2026-12-01）</h3>
+<p><strong>类比：驾校考第一名，上路就慌。</strong> 驾校的路干净、标线清楚、没有突然窜出来的电动车；真路上光线晃眼、路面坑洼、行人乱走。</p>
+<p>2026-07 的综述做了一次系统的真机测试（<code>vln-survey-real-world-eval-2607.09792.txt</code> L1380–L1420）：</p>
+<ul>
+<li><strong>两个代表</strong>：分层的 CLASH（仿真 VLN-CE test-unseen SR <strong>66%</strong>，用全景相机、现场生成航点、LiDAR + SLAM 走到航点）；单体的 JanusVLN（仿真 SR <strong>61%</strong>，只用一个前向 RGB 相机直接出动作）；</li>
+<li><strong>10 个真实场景</strong>：实验室、休息区、图书馆、咖啡馆、住宅、室外花园；每个场景 10 条任务，每个模型 100 个回合；</li>
+<li><strong>指令</strong>：70% 是 R2R 式的一步步指路，20% 是意图模糊的（"我想喝点东西"），10% 是要求原路返回的；</li>
+<li><strong>机器人事先完全没见过这些地方</strong>。</li>
+</ul>
+<p><strong>结果</strong>（L1515–L1522）：</p>
+<table>
+<thead>
+<tr>
+<th>结构</th>
+<th>仿真 SR</th>
+<th>真机 SR</th>
+<th>真机 OSR</th>
+<th>真机 SSR</th>
+<th>真机碰撞率 CR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单体（JanusVLN）</td>
+<td>61%</td>
+<td><strong>22%</strong></td>
+<td>27%</td>
+<td>17%</td>
+<td><strong>51%</strong></td>
+</tr>
+<tr>
+<td>分层（CLASH）</td>
+<td>66%</td>
+<td><strong>51%</strong></td>
+<td>67%</td>
+<td>37%</td>
+<td><strong>7%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>单体掉了将近 40 个点，分层掉了 15 个点；单体一半的回合撞了东西。</p>
+<p><strong>一句话</strong>：仿真成绩差不多的两个模型，上真机后一个 22%、一个 51%；单体模型掉得多、撞得也多。</p>
+<p><img alt="仿真到真机的掉点" src="../figures/11-sim2real-drop.png" />
+<em>图 11-1 · 两个仿真 SR 相近的模型，在 10 个真实场景里差了一倍多；单体模型一半回合发生碰撞</em></p>
+<h3 id="2026-12-01">第二步：掉在哪：看得清、停得对、撞不撞、身体跟不跟得上（2026-12-01）</h3>
+<p><strong>类比：体检。</strong> 同样是"跑不动"，可能是心肺、腿、还是视力，要分开查。</p>
+<p>把掉的分拆成四环：</p>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>仿真里</th>
+<th>真机上</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 看</td>
+<td>画面干净，多是住宅</td>
+<td>运动模糊、镜头眩光、场景五花八门（咖啡馆、花园）</td>
+<td>综述图 14（L1418–L1420）</td>
+</tr>
+<tr>
+<td>② 停</td>
+<td>3 米内就算成功</td>
+<td>指令说"出门就停"，停在门里不算</td>
+<td>分层 SR 51% → SSR 37%（L1544–L1560）</td>
+</tr>
+<tr>
+<td>③ 撞</td>
+<td>碰撞常常不罚</td>
+<td>撞一次就危险</td>
+<td>单体 CR 51% vs 分层 7%（L1523–L1530）</td>
+</tr>
+<tr>
+<td>④ 动</td>
+<td>一步 0.25 米说到做到</td>
+<td>腿式、轮式有真实动力学，动作执行不准</td>
+<td>VLN-PE：换成物理本体后多数模型大幅掉点（第 7 章）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>综述对"分层为什么好"的分析</strong>（L1530–L1540）：不能把差距全算到"架构"头上，至少有三个因素混在一起：</p>
+<ol>
+<li><strong>全景相机</strong>看得更全，单目只看前方；</li>
+<li><strong>拓扑图记忆</strong>能想起去过哪、发现走错了能回去（第 10 章的长期记忆）；</li>
+<li><strong>LiDAR + SLAM</strong> 的点目标导航大大降低碰撞，而纯 RGB 没有显式几何。</li>
+</ol>
+<p><strong>意图和回溯</strong>（L1544–L1570）：意图类指令上分层 35% vs 单体 25%；原路返回反而单体 20% vs 分层 0%。原因之一是这两类指令<strong>没有明确的停止信号</strong>，模型常常走过了目标还继续走。</p>
+<p><strong>一句话</strong>：真机掉点分散在看、停、撞、动四环；"分层更好"里混着传感器、记忆、几何三种因素，不全是架构的功劳。</p>
+<h3 id="2026-12-01_1">第三步：怎么诊断：几个指标的差，各指向哪一环（2026-12-01）</h3>
+<p><strong>类比：看化验单。</strong> 每一项偏高偏低，各指向一种毛病。</p>
+<p>第 3 章的几个指标，两两之间的<strong>差</strong>就是诊断信号：</p>
+<table>
+<thead>
+<tr>
+<th>看什么</th>
+<th>差大说明</th>
+<th>先查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OSR − SR</td>
+<td>路过了没停（"会走不会停"）</td>
+<td>停止判断：指令里的停止条件、STOP 的训练数据比例</td>
+</tr>
+<tr>
+<td>SR − SSR</td>
+<td>停在 3 米内但语义上不对</td>
+<td>指令理解："门外"和"门内"分得清吗</td>
+</tr>
+<tr>
+<td>CR 高</td>
+<td>撞东西</td>
+<td>几何感知：有没有深度 / LiDAR；局部避障</td>
+</tr>
+<tr>
+<td>仿真 SR − 真机 SR，而 OSR 也掉</td>
+<td>根本走不到附近</td>
+<td>感知（模糊、眩光）、定位漂移、动作执行</td>
+</tr>
+<tr>
+<td>某类指令特别差</td>
+<td>能力缺口</td>
+<td>意图推理？长程记忆？</td>
+</tr>
+</tbody>
+</table>
+<p><strong>算一遍</strong>（用第一步的数）：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>OSR − SR</th>
+<th>SR − SSR</th>
+<th>CR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单体</td>
+<td>27 − 22 = 5</td>
+<td>22 − 17 = 5</td>
+<td>51%</td>
+</tr>
+<tr>
+<td>分层</td>
+<td>67 − 51 = 16</td>
+<td>51 − 37 = 14</td>
+<td>7%</td>
+</tr>
+</tbody>
+</table>
+<p>读法：单体的主要问题<strong>不是停</strong>（OSR 也只有 27%，根本走不到），而是<strong>撞和走不到附近</strong>——先查感知和避障；分层已经能走到附近（OSR 67%），主要丢分在<strong>停不对</strong>——先查停止判断和语义理解。</p>
+<p><strong>诊断流程</strong>：</p>
+<ol>
+<li>先看 OSR：低 → 走不到，查感知、定位、动作；高 → 往下；</li>
+<li>看 OSR − SR：大 → 查停止；</li>
+<li>看 SR − SSR：大 → 查语义；</li>
+<li>单独看 CR：高 → 查几何和局部避障；</li>
+<li>按指令类型拆开看，找能力缺口。</li>
+</ol>
+<p><strong>一句话</strong>：先看 OSR 判断"走不走得到"，再用 OSR − SR、SR − SSR、CR 分别定位到停止、语义、避障。</p>
+<p><img alt="诊断流程" src="../figures/11-sim2real-diagnose.png" />
+<em>图 11-2 · 从 OSR 出发的诊断树：走不到 → 查感知和动作；走到了没停 → 查停止；停了不对 → 查语义；撞了 → 查几何</em></p>
+<h3 id="20252026-2026-12-01">第四步：2025–2026 的对策（2026-12-01）</h3>
+<p>（00-survey-2026.md 第 3.4、4、5、6 节；标"摘要级"的只看过摘要。）</p>
+<table>
+<thead>
+<tr>
+<th>掉点的环节</th>
+<th>对策</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看</td>
+<td>训练时用几何监督，推理时只要 RGB；或者加双目</td>
+<td>Spatial Forcing（对齐 VGGT 特征）、StereoNav（双目，R2R-CE SR 81.1）［摘要级］</td>
+</tr>
+<tr>
+<td>停</td>
+<td>过程奖励、进度估计；RL 后训练</td>
+<td>NavGRPO、VLN-R1、VLN-AIEP［摘要级］</td>
+</tr>
+<tr>
+<td>撞</td>
+<td>双系统：快的那层看画面避障（第 7 章）；或者显式几何 + 局部规划器</td>
+<td>DualVLN、LingBot-Navi 的局部规划器（第 10 章）</td>
+</tr>
+<tr>
+<td>动</td>
+<td>在带物理本体的仿真里评测和训练</td>
+<td>VLN-PE、VLNVerse［摘要级］</td>
+</tr>
+<tr>
+<td>记</td>
+<td>长期空间记忆，走错了能回去</td>
+<td>LingBot-Navi、拓扑图（第 10 章）</td>
+</tr>
+<tr>
+<td>数据</td>
+<td>真实视频、真机数据；网络行走视频</td>
+<td>NavFoM 的 YouTube 数据（第 1 章）、NaVid 的 DAgger 数据（第 4 章）</td>
+</tr>
+</tbody>
+</table>
+<p>NaVid 的真机实验（<code>navid-2402.15852.txt</code> L335–L356）还给了一个实际细节：真机成功阈值收紧到 <strong>1.5 米</strong>，模型跑在远程服务器上，机器人把画面传过去、把动作取回来。真机评测要先定好"什么算成功"，否则和仿真数字没法比。</p>
+<p><strong>全书回顾</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>章</th>
+<th>讲了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–3</td>
+<td>任务怎么定义、离散和连续、怎么打分</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>视频 VLA：输入输出、长视频怎么压</td>
+</tr>
+<tr>
+<td>6–8</td>
+<td>动作接口、双系统、跨本体</td>
+</tr>
+<tr>
+<td>9–10</td>
+<td>世界模型想象未来、长期空间记忆</td>
+</tr>
+<tr>
+<td>11</td>
+<td>上真机：掉在哪、怎么查</td>
+</tr>
+<tr>
+<td>12</td>
+<td>我自己做的具身大脑和空间记忆层</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：看、停、撞、动、记各有对策；真机评测先定成功标准，再用指标的差定位问题。</p>
+<h3 id="_2">动画演示：拖动四环的能力，看真机指标怎么变</h3>
+<p><img alt="调感知与动作、停止判断、语义理解、避障四个能力，看 OSR / SR / SSR / CR" src="../animations/11-sim2real.gif" /></p>
+<p>可交互版：<a href="../animations/11-sim2real.html">animations/11-sim2real.html</a>（四个滑块：感知、停止判断、语义理解、避障）</p>
+<p><strong>怎么看</strong>：</p>
+<ol>
+<li>四根柱子是 OSR、SR、SSR、CR；</li>
+<li>只拉低"停止判断"：OSR 不动，SR 掉，两根柱子拉开（第三步）；</li>
+<li>只拉低"感知"：OSR 和 SR 一起掉；</li>
+<li>只拉低"避障"：CR 升高，SR 也跟着掉一点（撞了就失败）。</li>
+</ol>
+<p>（动画里的关系是编的简化模型，只用来说明"哪个指标对哪一环敏感"。）</p>
+<h2 id="_3">练习与作答记录</h2>
+<p><strong>题 1</strong>（第三步）：一个模型真机上 OSR 70%、SR 60%、SSR 30%、CR 5%。按诊断流程，你先查哪一环？为什么？</p>
+<p><strong>题 2</strong>（第二步）：综述说分层和单体的差距"不能全算到架构头上"。如果要公平地只比较架构，实验该怎么改？</p>
+<p><strong>题 3</strong>（第一、四步）：你要把一个仿真里训好的单目 RGB 模型部署到商场里。列出你上真机前最先做的三件事，并说明各自针对哪一环。</p>
+<p><strong>题 4</strong>（第二步）：为什么"原路返回"类指令上单体反而比分层好？（提示：想想两者各自怎么记过去的路。）</p>
+<p><strong>作答</strong>：（待作答）</p>
+<h2 id="_4">口诀</h2>
+<blockquote>
+<p>仿真考满分，上路掉一半；看、停、撞、动，四环分开看；</p>
+<p>先看 OSR 到没到，再看停、看义、看撞；</p>
+<p>成功标准先定好，真机数字才能比。</p>
+</blockquote>
+<h2 id="_5">本章复习卡片</h2>
+<p>N21、N22（见 <a href="../review.html">review.md</a>）；练习作答后按答错、卡住的地方再补。</p>
+<h2 id="_6">附录 · 延伸阅读</h2>
+<blockquote>
+<p>留给以后深入学习用，不影响本章主线。★ 是建议先读的。</p>
+</blockquote>
+<h3 id="_7">推荐阅读</h3>
+<table>
+<thead>
+<tr>
+<th>读什么</th>
+<th>读哪里</th>
+<th>读它为了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★ 2026-07 VLN 综述的真机评测</td>
+<td><code>vln-survey-real-world-eval-2607.09792.txt</code> L1380–L1570</td>
+<td>10 个场景、两种结构、SSR 和 CR</td>
+</tr>
+<tr>
+<td>DualVLN 表 2</td>
+<td><code>dualvln-internvla-n1-2512.08186.txt</code> L411–L438</td>
+<td>换成物理本体后各模型掉多少</td>
+</tr>
+<tr>
+<td>VLN-PE</td>
+<td>arXiv 2507.13019</td>
+<td>带物理本体的 VLN 测试</td>
+</tr>
+<tr>
+<td>00-survey-2026.md 第 5、7 节</td>
+<td>—</td>
+<td>揭短型 benchmark、开放问题</td>
+</tr>
+<tr>
+<td><a href="https://wikieden.github.io/robot-motion-rl/lessons/index.html">《机器人运控与强化学习》</a></td>
+<td>仿真到真机一章</td>
+<td>操作和行走里同样的 sim2real 问题</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_8">数学原理</h3>
+<ul>
+<li><strong>严格成功率</strong>：<span class="arithmatex">\(\text{SSR} = \frac1N\sum \mathbb{1}[d(p_i, g_i) \le d_{th}] \cdot \mathbb{1}[sem_i = 1]\)</span>，在 SR 的基础上再乘一个"语义是否正确"的人工判断（综述式 21）。</li>
+<li><strong>混杂因素</strong>：两组实验同时改了几样东西（架构、传感器、记忆），差异就不能归给其中一样；要一次只改一样。</li>
+</ul>
+<h3 id="_9">公式清单</h3>
+<table>
+<thead>
+<tr>
+<th>公式</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OSR − SR</td>
+<td>路过没停</td>
+</tr>
+<tr>
+<td>SR − SSR</td>
+<td>停了但语义不对</td>
+</tr>
+<tr>
+<td>CR = 发生碰撞的回合比例</td>
+<td>避障能力</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_10">代码对照：把本章的数字用代码算一遍</h3>
+<blockquote>
+<p>用 Python 把讲义里讲过的数算一遍，不算练习题。代码在仓库本地 <code>embodied-navigation-vln/solutions/chapter-code/ch11_sim2real.py</code>，配套测试 <code>tests/test_ch08_12.py</code>，notebook 在 <code>notebooks/ch11_sim2real.ipynb</code>。Mac 上直接能跑，不需要 GPU：</p>
+<p><code>bash  
+cd embodied-navigation-vln/solutions/chapter-code  
+uv run python ch11_sim2real.py  
+uv run pytest tests/test_ch08_12.py</code></p>
+</blockquote>
+<p><strong>讲义 ↔ 代码</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>讲义</th>
+<th>公式</th>
+<th>写法</th>
+<th>跑出来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一步</td>
+<td>仿真 SR − 真机 SR</td>
+<td><code>gaps()["drop"]</code></td>
+<td>单体 39、分层 15</td>
+</tr>
+<tr>
+<td>第三步</td>
+<td>OSR − SR、SR − SSR、CR</td>
+<td><code>gaps()</code></td>
+<td>单体 5 / 5 / 51；分层 16 / 14 / 7</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键几行</strong>：</p>
+<pre><code class="language-python">def gaps(m):
+    return {
+        &quot;drop&quot;: m[&quot;sim_sr&quot;] - m[&quot;sr&quot;],     # 仿真到真机掉了多少
+        &quot;osr_sr&quot;: m[&quot;osr&quot;] - m[&quot;sr&quot;],      # 会走不会停
+        &quot;sr_ssr&quot;: m[&quot;sr&quot;] - m[&quot;ssr&quot;],      # 停了但语义不对
+        &quot;cr&quot;: m[&quot;cr&quot;],                     # 撞没撞
+    }
+</code></pre>
+<p><strong>代码里才看得到的 2 件事</strong>：</p>
+<ul>
+<li>代码只算差，<strong>不</strong>自动给结论："差多大算大"原文没给阈值，要结合 OSR 本身的高低一起读（第三步的读法）；</li>
+<li>单体的两个差都只有 5，看起来"很健康"，但它 OSR 只有 27——这正是诊断流程要<strong>先看 OSR</strong> 的原因。</li>
+</ul>
+<p><strong>自己改一改</strong>（不影响练习答案）：</p>
+<ul>
+<li>给 <code>REAL</code> 加一行你自己编的模型（OSR 很高、SR 很低），看哪个差会跳出来。</li>
+<li>把分层 CLASH 的 SSR 改成和 SR 一样，诊断信号里哪一项变成 0？它对应哪一环没问题？</li>
+</ul><nav class="pager"><a href="10-spatial-memory.html">← 第 10 章 · 长期空间记忆：LingBot-Map 建图，LingBot-Navi 记住场景</a><a href="12-my-stack.html">第 12 章 · 我做的具身大脑与 TempoMem，以及可以直接用的后训练模型 →</a></nav>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-navigation-vln">github.com/wikieden/embodied-navigation-vln</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

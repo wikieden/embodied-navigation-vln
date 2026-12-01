@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 10 章 · 长期空间记忆：LingBot-Map 建图，LingBot-Navi 记住场景 · 具身导航 · VLN</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身导航 · VLN</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身导航 · VLN</div><a href="index.html">讲义目录</a><a href="01-task-spectrum.html"><span class="n">1</span>导航任务谱系：目标怎么给，任务就叫什么</a><a href="02-discrete-continuous.html"><span class="n">2</span>离散 vs 连续：选节点 vs 真走</a><a href="03-metrics.html"><span class="n">3</span>评测指标：SR、SPL、OSR、nDTW 各罚什么</a><a href="04-navid-io.html"><span class="n">4</span>视频 VLA 的输入输出：NaVid 怎么只看视频就走</a><a href="05-token-budget.html"><span class="n">5</span>长视频 token 预算：合并、池化、按预算采样</a><a href="06-action-interface.html"><span class="n">6</span>动作接口之争：离散动作 / 语言化中层动作 / 像素目标 / 连续轨迹</a><a href="07-dual-system.html"><span class="n">7</span>双系统：慢的想、快的走，中间传什么</a><a href="08-cross-embodiment.html"><span class="n">8</span>跨本体：一个模型怎么跑四足、无人机和车</a><a href="09-world-model.html"><span class="n">9</span>导航世界模型：先想象再走</a><a href="10-spatial-memory.html" class="cur"><span class="n">10</span>长期空间记忆：LingBot-Map 建图，LingBot-Navi 记住场景</a><a href="11-sim2real.html"><span class="n">11</span>仿真到真机：掉点在哪、怎么诊断</a><a href="12-my-stack.html"><span class="n">12</span>我做的具身大脑与 TempoMem，以及可以直接用的后训练模型</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a><a href="appendix-landscape.html">附录 · VLN 与空间记忆开源全景</a></nav><main>
+<h1 id="10-lingbot-map-lingbot-navi">第 10 章 · 长期空间记忆：LingBot-Map 建图，LingBot-Navi 记住场景</h1><div class="run"><a class="btn" href="../animations/10-spatial-memory.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/embodied-navigation-vln/blob/main/code/notebooks/ch10_spatial_memory.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch10_spatial_memory.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/embodied-navigation-vln
+cd embodied-navigation-vln/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch10_spatial_memory.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
+<blockquote>
+<p>本章回答：机器人在同一栋楼里干了一个月的活，第二次去拿东西还要从头找一遍吗？第 5 章的"压缩视频 token"只能记几分钟，跨任务、跨天的记忆该存成什么样？<br />
+讲解日期：2026-12-01 · 上一章：<a href="../lessons/09-world-model.html">第 9 章 导航世界模型</a> · 下一章：<a href="../lessons/11-sim2real.html">第 11 章 仿真到真机</a><br />
+对应原文：<code>materials/text/papers/lingbot-navi-2611.35914.txt</code> 摘要与引言（L13–L110）、相关工作（L150–L200）、§3.1 三个模块（L245–L262）、记忆块（L376–L392）、§3.3 跨请求使用记忆（L440–L500）、表 3（L627–L660）、表 5（L800–L830）、表 6（L859–L890）；<code>lingbot-map-2604.14141.txt</code> 摘要（L13–L25）、§3.2 三种上下文与复杂度（L195–L252）、Oxford Spires（L569–L582）；<code>lingbot-map-v2-2611.36099.txt</code> 摘要（L13–L27）、已提交 / 可修订层（L215–L260）<br />
+本章缩写：SLAM = Simultaneous Localization and Mapping（同时 / 定位 / 与建图）；GCA = Geometric Context Attention（几何 / 上下文 / 注意力）；GCT = Geometric Context Transformer（几何上下文 Transformer）；GCR = Geometric Context Reconsolidation（几何 / 上下文 / 再巩固）；KV cache = Key-Value cache（键值缓存）；voxel = volume pixel（体素：三维的小方格）；GOAT = Go to Any Thing（走到任何东西：连续多目标导航任务）；LoRA = Low-Rank Adaptation（低秩 / 适配）。全部缩写见 <a href="../lessons/appendix-glossary.html">附录 · 缩写与术语表</a></p>
+</blockquote>
+<p>本章分 4 小步讲：</p>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>为什么要长期记忆，记忆有哪几种存法</td>
+</tr>
+<tr>
+<td>2</td>
+<td>LingBot-Map：边看边建 3D 图，三种上下文让 1 万帧也不爆</td>
+</tr>
+<tr>
+<td>3</td>
+<td>LingBot-Navi：把场景存成"带特征的 3D 点"，一个模型做检索、定位、规划</td>
+</tr>
+<tr>
+<td>4</td>
+<td>记忆到底帮了多少；2.0 的"再巩固"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">讲解</h2>
+<h3 id="2026-12-01">第一步：为什么要长期记忆，记忆有哪几种存法（2026-12-01）</h3>
+<p><strong>类比：在公司工作一个月的新员工。</strong> 第一天要到处问"打印机在哪"；一个月后，你说"帮我拿份打印的文件"，他直接走过去。他脑子里有一张<strong>办公室的地图</strong>，还记得<strong>东西放在哪</strong>。</p>
+<p>LingBot-Navi 的出发点就是这句话（<code>lingbot-navi-2611.35914.txt</code> L13–L17）：机器人在同一个环境里<strong>反复</strong>工作时，第二次应该比第一次快得多。原文引了 1948 年 Tolman 的"认知地图"实验：老鼠先在不饿不渴时把迷宫两边都走过，后来饿了就直接去有食物的那边（L40–L44）——<strong>先前看到的东西，服务于后来才出现的需要</strong>。</p>
+<p>第 5 章的做法（压缩视频 token）只够记<strong>一个回合</strong>里的几分钟；而且记的是"按时间排的帧"，在一个房间待得越久帧越多，早先去过的房间反而会被挤掉（L62–L64）。跨回合、跨天，需要别的存法。</p>
+<p><strong>记忆的几种存法</strong>（LingBot-Navi 相关工作 L150–L200 + 00-survey-2026.md 第 3.3 节）：</p>
+<table>
+<thead>
+<tr>
+<th>存成什么</th>
+<th>代表</th>
+<th>好处</th>
+<th>难处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>压缩的视频 token</td>
+<td>Uni-NaVid、StreamVLN、AstraNav-Memory（第 5 章）</td>
+<td>端到端，和策略一起训</td>
+<td>记不长；按时间存，不按地方存</td>
+</tr>
+<tr>
+<td>选几张关键视角</td>
+<td>3D-Mem、RAVEN</td>
+<td>人能看懂；VLM 直接读图</td>
+<td>选哪几张是个问题</td>
+</tr>
+<tr>
+<td>地图上贴特征</td>
+<td>VLMaps、ConceptFusion</td>
+<td>能用语言查"沙发在哪"，顺便得到障碍图</td>
+<td>地图要先建好、对齐</td>
+</tr>
+<tr>
+<td>物体级 3D 场景图</td>
+<td>ConceptGraphs、HOV-SG、MSGNav、Hydra</td>
+<td>物体和关系清清楚楚，好推理</td>
+<td>没被识别成"物体"的细节就丢了</td>
+</tr>
+<tr>
+<td>文字 / 向量库检索</td>
+<td>ReMEmbR（NVIDIA）</td>
+<td>能问"什么时候见过什么"</td>
+<td>几何信息弱</td>
+</tr>
+<tr>
+<td><strong>带特征的 3D 点</strong></td>
+<td><strong>LingBot-Navi</strong></td>
+<td>细节和位置都保留；按地方去重</td>
+<td>要靠一个好的 3D 重建</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：长期记忆要按<strong>地方</strong>存、跨回合保留；存法从压缩 token、关键视角、语义地图、场景图到带特征的 3D 点，各有取舍。</p>
+<p><strong>补基础</strong>：第 12 章讲我自己做的空间记忆层 TempoMem，它走的是"物体级场景图 + 可查询"这一路。</p>
+<h3 id="lingbot-map-3d-1-2026-12-01">第二步：LingBot-Map：边看边建 3D 图，三种上下文让 1 万帧也不爆（2026-12-01）</h3>
+<p><strong>类比：边走边画地图的探险家。</strong> 他心里有三样东西：出发点（所有位置都相对它量）、刚走过的几步（看得最细）、一路走来的<strong>简笔路线</strong>（每一段只记个大概，用来发现"我好像绕回来了"）。</p>
+<p>LingBot-Map 是一个<strong>前馈</strong>的流式 3D 重建模型：一帧一帧喂 RGB 视频，每来一帧就输出这一帧的相机位姿和深度，不做传统 SLAM 的迭代优化（<code>lingbot-map-2604.14141.txt</code> L13–L25）。它借了 SLAM 的思路，把注意力的上下文拆成三块（§3.2，L195–L228）：</p>
+<table>
+<thead>
+<tr>
+<th>上下文</th>
+<th>存什么</th>
+<th>每帧多少 token</th>
+<th>解决什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>锚点（anchor）</td>
+<td>最开始 <span class="arithmatex">\(n\)</span> 帧，全部 token</td>
+<td><span class="arithmatex">\(M + 6\)</span></td>
+<td>定坐标系和尺度</td>
+</tr>
+<tr>
+<td>位姿参考窗口</td>
+<td>最近 <span class="arithmatex">\(k\)</span> 帧，全部 token</td>
+<td><span class="arithmatex">\(M + 6\)</span></td>
+<td>精确估计相邻帧之间怎么动</td>
+</tr>
+<tr>
+<td>轨迹记忆</td>
+<td>其余所有帧，只留相机、锚点、寄存器 token</td>
+<td><strong>6</strong></td>
+<td>记住整条路线，纠正长期漂移</td>
+</tr>
+</tbody>
+</table>
+<p><span class="arithmatex">\(M\)</span> 是一帧的图像 token 数（约 500，DINOv2-Large 编码）。</p>
+<p><strong>算一遍</strong>（原文的例子，L244–L252）：<span class="arithmatex">\(n = 3\)</span>、<span class="arithmatex">\(k = 16\)</span>、<span class="arithmatex">\(T = 10{,}000\)</span> 帧：</p>
+<div class="arithmatex">\[\text{GCA 的上下文} = (n + k)M + 6T \approx 19 \times 500 + 60{,}000 \approx 7 \times 10^4\]</div>
+<div class="arithmatex">\[\text{普通因果注意力} = T(M + 6) \approx 10{,}000 \times 506 \approx 5 \times 10^6\]</div>
+<p>每来一帧，因果注意力要多存 <span class="arithmatex">\(M + 6 \approx 506\)</span> 个 token，GCA 只多存 6 个，增长速度慢了约 <strong>70 倍</strong>。所以它能在 518 × 378 的输入上以约 <strong>20 FPS</strong> 跑<strong>超过 1 万帧</strong>的长视频。</p>
+<p>在 Oxford Spires（牛津校园，室内外混合的大场景）上，轨迹误差 ATE 从 VGGT 的 24.78、DA3 的 12.87 降到 <strong>5.37</strong>（L569–L582）。</p>
+<p><strong>一句话</strong>：LingBot-Map 用"锚点 + 最近窗口 + 每帧 6 个 token 的轨迹记忆"三块上下文做流式重建，记忆随帧数增长很慢，1 万帧也跑得动。</p>
+<p><img alt="LingBot-Map 的三种上下文" src="../figures/10-spatial-memory-gca.png" />
+<em>图 10-1 · 锚点帧和最近窗口留全部 token，更早的帧只留 6 个；1 万帧时上下文约 7 万 token，普通因果注意力约 500 万</em></p>
+<h3 id="lingbot-navi-3d-2026-12-01">第三步：LingBot-Navi：把场景存成"带特征的 3D 点"，一个模型做检索、定位、规划（2026-12-01）</h3>
+<p><strong>类比：一张会说话的 3D 地图。</strong> 地图上每一小块表面都贴着一张小标签，写着"这里长什么样"。你说"去拿蓝色的杯子"，地图自己亮出杯子在哪、从哪看得见它，还画好路线。</p>
+<p><strong>记忆长什么样</strong>（L56–L64、L376–L392）：</p>
+<ol>
+<li>LingBot-Map 把一小段视频（每段最多 250 帧）重建成局部一致的 3D 点云，叫一个<strong>记忆块</strong>；</li>
+<li>每个表面点配上 Qwen3.5-4B 视觉编码器的特征，组成一个 <strong>3D 视觉 token</strong>；</li>
+<li>每个被占据的<strong>体素只留一个 token</strong>（体素边长 32 厘米，L860）：同一块地方看多少遍，token 数都不变。</li>
+</ol>
+<p><strong>为什么不用物体级场景图</strong>（L58–L64）：场景图只记"被识别成物体的东西"；带特征的表面点还保留了当时没人标注的细节，用户可以用任意说法描述目标。</p>
+<p><strong>一个模型、三个模块</strong>（图 2，L245–L262；基于 Qwen3.5-4B）：</p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>读什么</th>
+<th>做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) 空间记忆编码器</td>
+<td>各记忆块的 3D 视觉 token</td>
+<td>编码表面的外观和 3D 布局</td>
+</tr>
+<tr>
+<td>(b) 视觉-语言解码器</td>
+<td>用户的请求、当前画面 + 记忆</td>
+<td><strong>检索</strong>符合描述的物体，并给出一个"能看见它的观察位姿"；或者把一张图<strong>定位</strong>到记忆里；多个匹配时<strong>描述差别</strong>让用户选</td>
+</tr>
+<tr>
+<td>(c) 轨迹解码器</td>
+<td>起点、终点 + 记忆</td>
+<td>从起点到终点先连一条直线，再用 flow matching 把中间航点一起推到能走的地方（L74–L77、L346–L352）</td>
+</tr>
+</tbody>
+</table>
+<p>然后一个快的<strong>局部规划器</strong>沿着这条路线、看着最新画面走，绕开眼前的障碍（L520–L542）。又是第 7 章的"慢系统规划、快系统执行"。</p>
+<p><strong>两种工作方式</strong>（摘要 L18–L24、§3.3 L440–L500）：</p>
+<ol>
+<li><strong>第一次来</strong>：还没有记忆，用占据栅格地图做<strong>自主初始探索</strong>，边走边建记忆块；</li>
+<li><strong>记忆建好以后</strong>：每来一个请求就<strong>检索 → 定位 → 规划</strong>直接走过去；检索不到时，在"已知空地和未知区域的边界"（frontier）上挑一个地方去<strong>带目标地探索</strong>，新看到的东西加进记忆再试。</li>
+</ol>
+<p><strong>记忆多了怎么挑</strong>（L453–L460）：把每个记忆块投到 0.25 米的平面格子上，从新到旧看，一个块新覆盖的格子超过整个档案面积的 2% 才留下。<strong>同一个地方优先用最新的一次</strong>，别的房间的旧块也不丢。</p>
+<p><strong>一句话</strong>：LingBot-Navi 把场景存成每个体素一个"位置 + 特征"的 3D token；一个 4B 模型同时做物体检索、图片定位、整条路线规划，找不到就去边界探索。</p>
+<p><img alt="LingBot-Navi 的流程" src="../figures/10-spatial-memory-navi.png" />
+<em>图 10-2 · 第一次来先探索建记忆；之后每个请求：检索（或定位）→ 观察位姿 → 整条路线 → 局部规划器执行；检索不到就去 frontier 探索，新画面回写记忆</em></p>
+<p><strong>场景代码</strong>（"一个体素一个 token"的去重；体素边长按原文 32 厘米，特征取平均是本书的简化写法，原文保留的是该体素里的一对点和特征）：</p>
+<pre><code class="language-python">import numpy as np
+
+def voxelize(points, feats, voxel=0.32):
+    keys = np.floor(points / voxel).astype(np.int64)            # 每个点落在哪个 32 cm 小方格
+    uniq, inv = np.unique(keys, axis=0, return_inverse=True)    # 同一格的点归到一起
+    tok_feat = np.zeros((len(uniq), feats.shape[1]))
+    np.add.at(tok_feat, inv, feats)                              # 同一格的特征加起来……
+    tok_feat /= np.bincount(inv)[:, None]                       # ……再平均：一格一个 3D 视觉 token
+    return (uniq + 0.5) * voxel, tok_feat                        # token 的位置取格子中心
+</code></pre>
+<h3 id="20-2026-12-01">第四步：记忆到底帮了多少；2.0 的"再巩固"（2026-12-01）</h3>
+<p><strong>记忆帮了多少</strong>（表 5a，GOAT-Bench 子集，同一批 36 个回合，L814–L824）：</p>
+<table>
+<thead>
+<tr>
+<th>记忆条件</th>
+<th>子任务 SR</th>
+<th>SPL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只留最近约 5 米的路</td>
+<td>61.73</td>
+<td>31.32</td>
+</tr>
+<tr>
+<td><strong>跨请求保留记忆</strong></td>
+<td><strong>68.60</strong></td>
+<td><strong>38.04</strong></td>
+</tr>
+<tr>
+<td>直接给一份预先建好的、覆盖更全的记忆</td>
+<td>75.04</td>
+<td>44.67</td>
+</tr>
+</tbody>
+</table>
+<p>记得越多越全，越好。原文也提醒：这三组跑在不同的软件版本上，设置不完全一致（L810–L813）。</p>
+<p><strong>和别人比</strong>（表 3，L627–L660）：让模拟器负责走、只比"选对目的地"时，LingBot-Navi 在 GOAT-Bench 子集上 SR 68.60，用 GPT-4o 的 MSGNav 是 58.24，3D-Mem + GPT-4o 是 28.01。LingBot-Navi 是一个<strong>本地跑的 4B 模型</strong>；原文对比的托管大模型 agent，在 GOAT-Bench 上每次判断"到了没有"平均要 16.7 秒（L103–L106）。</p>
+<p><strong>自己的数据集</strong>（摘要、引言 L24–L28、L88–L95）：511 个实拍场景、7 类场所（商店、图书馆、健身房、工厂……）、建图面积超过 10.3 万平方米；留出 36 个场所做测试。所有模型在它上面的分数都比 GOAT-Bench 低——更难。</p>
+<p><strong>LingBot-Map 2.0：记忆可以回头改</strong>（<code>lingbot-map-v2-2611.36099.txt</code> L13–L27、L215–L260）。</p>
+<p><strong>类比：回忆会被新经历改写。</strong> 心理学里叫"记忆再巩固"：想起一段旧记忆时，它会被新信息更新。</p>
+<p>1.0 里每一帧进了上下文就再也不变，早期看错的地方会一直错下去，形成漂移。2.0 把 24 层分成两半：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>叫什么</th>
+<th>怎么算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>下面 12 层</td>
+<td>已提交（committed）</td>
+<td>一直是因果注意力，只管单帧几何；算过就不再改</td>
+</tr>
+<tr>
+<td>上面 12 层</td>
+<td>可修订（revisable）</td>
+<td>平时因果地流式算；需要时切成<strong>双向</strong>注意力，把选中的关键帧<strong>一起重算</strong>，再改写 KV cache</td>
+</tr>
+</tbody>
+</table>
+<p>这叫 <strong>GCR（几何上下文再巩固）</strong>，随时可以触发，不需要外挂的回环检测、位姿图优化或离线后处理。项目页的图里，VBR 数据集上 ATE 从 1.0 的 31.12 降到 2.0 再巩固后的 <strong>4.72</strong>（2.0 只流式不再巩固时是 17.01；数字读自项目页图表）。</p>
+<p>把 LingBot-Navi 的记忆换成 2.0 重建，<strong>导航权重不动</strong>（还是用 1.0 的重建训的），自己控制行走时 SR 在 GOAT-Bench 全集上到 40.76%、在 LingBot-Navi 全集上到 26.28%，分别比用 1.0 高 4.15 和 2.35 个百分点（L108–L111）。<strong>地图越准，导航越好。</strong></p>
+<p><strong>一句话</strong>：跨请求保留记忆比只记最近 5 米高 7 个点；2.0 让记忆能"回头改"，地图准了，导航不重训也跟着涨。</p>
+<p><strong>开源</strong>：LingBot-Map（Apache 2.0）、LingBot-Map 2.0、LingBot-Navi 的代码、权重和数据集都在 GitHub <code>Robbyant/</code> 和 Hugging Face <code>robbyant/</code> 下；2.0 的商用许可有报道说是非商用，用之前看仓库的 LICENSE。更多空间记忆项目见 <a href="../lessons/appendix-landscape.html">附录 · VLN 与空间记忆开源全景</a>。</p>
+<h3 id="_2">动画演示：同一个房间来回走三趟，帧档案涨三倍，体素记忆不涨</h3>
+<p><img alt="帧档案 vs 体素记忆；再巩固把漂移拉回来" src="../animations/10-spatial-memory.gif" /></p>
+<p>可交互版：<a href="../animations/10-spatial-memory.html">animations/10-spatial-memory.html</a>（滑块：走了几趟；开关：再巩固）</p>
+<p><strong>怎么看</strong>：</p>
+<ol>
+<li>左边是俯视图：机器人在两个房间之间来回走，灰点是重建出的表面点（第三步）；</li>
+<li>右边两根柱子：按帧存的档案每走一趟就变高；按 32 厘米体素存的记忆，走过的地方不再变高，只有去新房间时才长；</li>
+<li>关掉"再巩固"：走得越久，蓝色估计轨迹和真实轨迹（灰虚线）差得越远；打开后，每隔一段就被拉回来（第四步）。</li>
+</ol>
+<h2 id="_3">练习与作答记录</h2>
+<p><strong>题 1</strong>（第二步）：LingBot-Map 取 <span class="arithmatex">\(n = 2\)</span>、<span class="arithmatex">\(k = 8\)</span>、<span class="arithmatex">\(M = 500\)</span>，走到 <span class="arithmatex">\(T = 4{,}000\)</span> 帧。GCA 和普通因果注意力的上下文各多少 token？差多少倍？</p>
+<p><strong>题 2</strong>（第三步）：一个 8 米 × 5 米、高 2.5 米的房间，只看地面、四面墙和天花板，按 32 厘米的体素大约有多少个被占据的表面体素？（估算即可，忽略家具。）走三趟以后，体素记忆和帧档案各会怎么变？</p>
+<p><strong>题 3</strong>（第三步）：用户说"去拿那把椅子"，记忆里有两把椅子都匹配。LingBot-Navi 会怎么办？为什么不直接挑离得近的那把？</p>
+<p><strong>题 4</strong>（第四步）：2.0 为什么只让上面 12 层"回头改"，而下面 12 层算过就不动？如果 24 层全部重算，会多花什么代价？</p>
+<p><strong>题 5</strong>（第一步）：给第一步表格里每种记忆存法各举一个它<strong>最擅长</strong>的请求例子。</p>
+<p><strong>作答</strong>：（待作答）</p>
+<h2 id="_4">口诀</h2>
+<blockquote>
+<p>第二次来要更快，记忆按地方存；</p>
+<p>锚点定尺度，窗口看细节，轨迹每帧只六个；</p>
+<p>一格一个特征点，检索定位画路线，找不到就去边界看；</p>
+<p>下层定了就不改，上层随时再巩固。</p>
+</blockquote>
+<h2 id="_5">本章复习卡片</h2>
+<p>N19、N20（见 <a href="../review.html">review.md</a>）；练习作答后按答错、卡住的地方再补。</p>
+<h2 id="_6">附录 · 延伸阅读</h2>
+<blockquote>
+<p>留给以后深入学习用，不影响本章主线。★ 是建议先读的。</p>
+</blockquote>
+<h3 id="_7">推荐阅读</h3>
+<table>
+<thead>
+<tr>
+<th>读什么</th>
+<th>读哪里</th>
+<th>读它为了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★ LingBot-Navi</td>
+<td><code>lingbot-navi-2611.35914.txt</code> §1–§3.3（L37–L500）、表 3、5（L627–L830）</td>
+<td>带特征 3D 点的记忆、三个模块、跨请求使用</td>
+</tr>
+<tr>
+<td>★ LingBot-Map</td>
+<td><code>lingbot-map-2604.14141.txt</code> §3.2（L195–L252）</td>
+<td>三种上下文和复杂度分析</td>
+</tr>
+<tr>
+<td>LingBot-Map 2.0</td>
+<td><code>lingbot-map-v2-2611.36099.txt</code> §1、§3（L13–L260）</td>
+<td>已提交 / 可修订层、再巩固</td>
+</tr>
+<tr>
+<td>GOAT-Bench</td>
+<td>arXiv 2404.06609</td>
+<td>连续多个目标的导航测试</td>
+</tr>
+<tr>
+<td>ConceptGraphs / HOV-SG</td>
+<td>arXiv 2309.16650 / 2403.17846</td>
+<td>物体级 3D 场景图这一路</td>
+</tr>
+<tr>
+<td>ReMEmbR</td>
+<td>arXiv 2409.13682</td>
+<td>长时程时空记忆 + LLM 检索</td>
+</tr>
+<tr>
+<td><a href="../lessons/appendix-landscape.html">附录 · VLN 与空间记忆开源全景</a></td>
+<td>—</td>
+<td>有一定知名度的模型和开源项目清单</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_8">数学原理</h3>
+<ul>
+<li><strong>体素化</strong>：把坐标除以边长再取整，<span class="arithmatex">\(\lfloor p / v \rfloor\)</span> 相同的点落在同一格；去重后 token 数只和"占了多少格"有关，和看了多少遍无关。</li>
+<li><strong>因果 vs 双向注意力</strong>：因果注意力里第 <span class="arithmatex">\(k\)</span> 帧只能看它之前的帧，所以已经算出的结果不会因为后来的帧而改变；双向注意力里所有帧互相看，适合"回头重算"。</li>
+</ul>
+<h3 id="_9">公式清单</h3>
+<table>
+<thead>
+<tr>
+<th>公式</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GCA 上下文 <span class="arithmatex">\(= (n + k)M + 6T\)</span>；因果 <span class="arithmatex">\(= T(M + 6)\)</span></td>
+<td>LingBot-Map 的上下文大小</td>
+</tr>
+<tr>
+<td>token 数 = 被占据的体素数（每格一个）</td>
+<td>LingBot-Navi 的记忆大小</td>
+</tr>
+<tr>
+<td>留下记忆块：新覆盖格子 &gt; 档案面积的 2%</td>
+<td>覆盖式选块（0.25 米格子）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_10">代码对照：把本章的数字用代码算一遍</h3>
+<blockquote>
+<p>用 Python 把讲义里讲过的数算一遍，不算练习题。代码在仓库本地 <code>embodied-navigation-vln/solutions/chapter-code/ch10_spatial_memory.py</code>，配套测试 <code>tests/test_ch08_12.py</code>，notebook 在 <code>notebooks/ch10_spatial_memory.ipynb</code>。Mac 上直接能跑，不需要 GPU：</p>
+<p><code>bash  
+cd embodied-navigation-vln/solutions/chapter-code  
+uv run python ch10_spatial_memory.py  
+uv run pytest tests/test_ch08_12.py</code></p>
+</blockquote>
+<p><strong>讲义 ↔ 代码</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>讲义</th>
+<th>公式</th>
+<th>写法</th>
+<th>跑出来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第二步</td>
+<td>GCA = <span class="arithmatex">\((n+k)M + 6T\)</span></td>
+<td><code>gca_context</code></td>
+<td><span class="arithmatex">\(n=3, k=16, T=10^4\)</span>：69,500 ≈ <span class="arithmatex">\(7 \times 10^4\)</span></td>
+</tr>
+<tr>
+<td>第二步</td>
+<td>因果 = <span class="arithmatex">\(T(M+6)\)</span></td>
+<td><code>causal_context</code></td>
+<td>5,060,000 ≈ <span class="arithmatex">\(5 \times 10^6\)</span></td>
+</tr>
+<tr>
+<td>第三步</td>
+<td>一个体素一个 token</td>
+<td><code>voxelize</code></td>
+<td>同一个 4 × 3 米地面看三遍：原始点 4,000 → 12,000，token 一直是 130</td>
+</tr>
+<tr>
+<td>第三步</td>
+<td>记忆块选择：0.25 米格子、新覆盖 &gt; 2%</td>
+<td><code>select_blocks</code></td>
+<td>A 房、B 房、又回 A 房：留下后两块</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键几行</strong>：</p>
+<pre><code class="language-python">def gca_context(n, k, T, M=M_TOKENS):
+    return (n + k) * M + EXTRA * T          # 锚点 + 窗口留全部，其余每帧 6 个
+
+def causal_context(T, M=M_TOKENS):
+    return T * (M + EXTRA)                   # 每帧全部 token 都留着
+
+keys = np.floor(points / voxel).astype(np.int64)            # 落在哪个 32 cm 格子
+uniq, inv = np.unique(keys, axis=0, return_inverse=True)    # 同一格合成一个 token
+</code></pre>
+<p><strong>代码里才看得到的 3 件事</strong>：</p>
+<ul>
+<li><code>gca_context</code> 用的是原文的近似：锚点和窗口里的帧也被算进了 <span class="arithmatex">\(6T\)</span>，多算了 <span class="arithmatex">\((n+k) \times 6\)</span> 个，对数量级没影响；</li>
+<li><code>select_blocks</code> 从<strong>最新</strong>的块往旧的看，所以回到 A 房时留的是最新那次，旧的 A 房块因为没有新覆盖被丢掉——正对应原文"同一个地方优先用最新的一次"；</li>
+<li><code>voxelize</code> 里特征取平均是简化：原文每个体素保留的是一个点和它的特征。</li>
+</ul>
+<p><strong>自己改一改</strong>（不影响练习答案）：</p>
+<ul>
+<li>把 <code>VOXEL</code> 改成 0.64，同一个地面的 token 变成多少？大约是原来的几分之一？</li>
+<li>把 <code>KEEP</code> 从 0.02 改成 0.5，三个记忆块还留得下几个？</li>
+</ul><nav class="pager"><a href="09-world-model.html">← 第 9 章 · 导航世界模型：先想象再走</a><a href="11-sim2real.html">第 11 章 · 仿真到真机：掉点在哪、怎么诊断 →</a></nav>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-navigation-vln">github.com/wikieden/embodied-navigation-vln</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TempoMem 数据流</title><link rel="stylesheet" href="anim.css">
+<style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:15px;font-weight:600}svg text.s{font-size:12px}</style></head>
+<body><main>
+<h1>第 12 章 · TempoMem：观测进来、融合、查、交给 LLM</h1>
+<p class="sub">配套讲义：<a href="../lessons/12-my-stack.html">第 12 章 · 我做的具身大脑与 TempoMem，以及可以直接用的后训练模型</a>。俯视一间小厨房：桌子、桌上的杯子、旁边的椅子。一步步看：感知送来几条观测（Detection），commit() 把重复看到的并成一个节点，relate() 算出关系，query() 回答“桌上有什么”，serialize() 把场景图写成一段给 LLM 的文字。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头开始</button></div>
+<div class="row"><label for="s">步骤</label><input type="range" id="s" min="0" max="5" step="1" value="0"><span id="sv">0</span></div>
+<p class="note">看点：① 第 1 步：杯子被看到两次，是两条观测；② commit 后并成一个节点，中心落在两次之间；③ relate 画出“on / near”关系；④ query 走关系路线，高亮杯子；⑤ 序列化成几行文字，LLM 直接能读。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+function R(x,y,w,h,col,op){return el('rect',{x,y,width:Math.max(w,1),height:Math.max(h,1),rx:3,fill:col,opacity:op??.75},sv)}
+function T(s,x,y,a,c){return txt(s,{x,y,'text-anchor':a||'start',class:c||'m'},sv)}
+function C(x,y,r,col,op){return el('circle',{cx:x,cy:y,r,fill:col,opacity:op??.8},sv)}
+function L(x1,y1,x2,y2,col,w,dash){return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w||1.5,'stroke-dasharray':dash||''},sv)}
+function P(pts,col,w,dash){return el('polyline',{points:pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'','stroke-linejoin':'round'},sv)}
+function AR(x1,y1,x2,y2,col,w){L(x1,y1,x2,y2,col,w||1.8);const a=Math.atan2(y2-y1,x2-x1),h=7;el('polygon',{points:[[x2,y2],[x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)],[x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:col},sv)}
+function cap(s){T(s,340,24,'middle','cap')}
+function PM(x0,y0,w,h,xr,yr){return (x,y)=>[x0+(x-xr[0])/(xr[1]-xr[0])*w,y0+h-(y-yr[0])/(yr[1]-yr[0])*h]}
+function CL(m,x0,y0,w,h){return (a,b)=>{const q=m(a,b);return[Math.min(Math.max(q[0],x0),x0+w),Math.min(Math.max(q[1],y0),y0+h)]}}
+function frame(x0,y0,w,h){el('rect',{x:x0,y:y0,width:w,height:h,fill:'none',stroke:'var(--line)','stroke-width':1},sv)}
+const BETA=[],AB=[];{let a=1;for(let i=0;i<1000;i++){const b=1e-4+(0.02-1e-4)*i/999;BETA.push(b);a*=1-b;AB.push(a)}}
+const abar=t=>t<=0?1:AB[Math.min(Math.round(t),1000)-1];
+function spiral(n,s){seed(s||5);const p=[];for(let i=0;i<n;i++){const th=1.5*Math.PI*(1+2*rnd());p.push([th*Math.cos(th)/10,th*Math.sin(th)/10])}return p}
+function noise(n,s){seed(s||9);const p=[];for(let i=0;i<n;i++)p.push([gauss(),gauss()]);return p}
+const MEMO={};function memo(k,f){if(!(k in MEMO))MEMO[k]=f();return MEMO[k]}
+const GET=ids=>ids.map(i=>{const e=$(i);return e.type==='checkbox'?+e.checked:+e.value});
+function SET(ids,v){ids.forEach((i,k)=>{const e=$(i);if(e.type==='checkbox')e.checked=!!v[k];else e.value=v[k];const o=$(i+'v');if(o)o.textContent=(+v[k]).toString()})}
+const IDS=['s'],F=[[0],[1],[2],[3],[4],[5]];
+const NAMES=['空的记忆','add_detections：4 条观测','commit()：融合成 3 个节点','relate()：算出关系','query("what\'s on the table") → mug','serialize(format="prompt")'];
+function render(s){s=+s;frame(20,50,340,280);const m=(x,y)=>[50+x*90,320-y*85];
+ const tb=[150,210],ch=[295,210],mg=[150,185];
+ if(s>=1){R(tb[0]-65,tb[1]-50,130,100,'var(--line)',s>=2?.8:.35);R(ch[0]-25,ch[1]-25,50,50,'var(--line)',s>=2?.8:.35)}
+ if(s==1){C(mg[0]-3,mg[1],6,'var(--warm)',.8);C(mg[0]+4,mg[1]-3,6,'var(--warm)',.8);T('mug ×2',mg[0]+12,mg[1]-10,'start','s')}
+ if(s>=2){C(mg[0],mg[1]-1,7,s==4?'var(--bad)':'var(--warm)',1);T('mug',mg[0]+12,mg[1]-10,'start','s');T('table',tb[0],tb[1]+68,'middle','s');T('chair',ch[0],ch[1]+42,'middle','s')}
+ if(s>=3){AR(mg[0],mg[1]+8,tb[0],tb[1]+10,'var(--accent)',1.8);T('on',mg[0]-12,mg[1]+26,'end','s');L(tb[0]+65,tb[1]+25,ch[0]-25,ch[1]+10,'var(--teal)',2,'4 3');T('near',(tb[0]+65+ch[0]-25)/2,tb[1]+45,'middle','s')}
+ frame(380,50,280,280);T('.smem（SQLite）',520,72,'middle','s');
+ const nodes=s<1?[]:s==1?['obs mug','obs mug','obs table','obs chair']:['#1 table','#2 mug','#3 chair'];
+ nodes.forEach((n,i)=>{R(395,86+i*34,250,26,s==4&&n.includes('mug')?'var(--bad)':'var(--line)',.45);T(n,405,104+i*34,'start','m')});
+ if(s==5){const L5=['SCENE','#3 "chair" @[2.80, 2.00, 0.45]','#2 "mug" @[2.00, 2.00, 0.85]','   | near table#1, on table#1','#1 "table" @[2.00, 2.00, 0.40]'];L5.forEach((l,i)=>T(l,395,206+i*22,'start','s'))}
+ cap(`第 ${s} 步 · ${NAMES[s]}`)}
+let k=0,custom=null;
+function draw(){clear(sv);const v=custom||F[k];SET(IDS,v);render(...v)}
+function reset(){k=0;custom=null;draw()}
+function next(){if(custom!==null){custom=null;draw();return true}if(k>=F.length-1)return false;k++;draw();return true}
+IDS.forEach(i=>{const e=$(i);const f=()=>{ANIM.stop();custom=GET(IDS);draw()};e.oninput=f;e.onchange=f});
+setupPlayer({captureSeed:1,reset,next},1600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

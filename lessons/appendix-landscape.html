@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>附录 · VLN 与空间记忆开源全景 · 具身导航 · VLN</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身导航 · VLN</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身导航 · VLN</div><a href="index.html">讲义目录</a><a href="01-task-spectrum.html"><span class="n">1</span>导航任务谱系：目标怎么给，任务就叫什么</a><a href="02-discrete-continuous.html"><span class="n">2</span>离散 vs 连续：选节点 vs 真走</a><a href="03-metrics.html"><span class="n">3</span>评测指标：SR、SPL、OSR、nDTW 各罚什么</a><a href="04-navid-io.html"><span class="n">4</span>视频 VLA 的输入输出：NaVid 怎么只看视频就走</a><a href="05-token-budget.html"><span class="n">5</span>长视频 token 预算：合并、池化、按预算采样</a><a href="06-action-interface.html"><span class="n">6</span>动作接口之争：离散动作 / 语言化中层动作 / 像素目标 / 连续轨迹</a><a href="07-dual-system.html"><span class="n">7</span>双系统：慢的想、快的走，中间传什么</a><a href="08-cross-embodiment.html"><span class="n">8</span>跨本体：一个模型怎么跑四足、无人机和车</a><a href="09-world-model.html"><span class="n">9</span>导航世界模型：先想象再走</a><a href="10-spatial-memory.html"><span class="n">10</span>长期空间记忆：LingBot-Map 建图，LingBot-Navi 记住场景</a><a href="11-sim2real.html"><span class="n">11</span>仿真到真机：掉点在哪、怎么诊断</a><a href="12-my-stack.html"><span class="n">12</span>我做的具身大脑与 TempoMem，以及可以直接用的后训练模型</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a><a href="appendix-landscape.html" class="cur">附录 · VLN 与空间记忆开源全景</a></nav><main>
+<h1 id="vln">附录 · VLN 与空间记忆开源全景</h1>
+<blockquote>
+<p>用途：想动手时去哪找代码和权重。只收<strong>有一定知名度</strong>的项目；GitHub 星数是 2026-12-01 用 <code>gh api</code> 查的，只用来粗看热度，不代表好坏。仓库都核对过存在；论文没在 <code>materials/</code> 里的，没有逐行核对过内容。整理日期：2026-12-01。</p>
+</blockquote>
+<h2 id="_1">一、仿真器、数据集与评测</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>仓库</th>
+<th>星数</th>
+<th>是什么</th>
+<th>本书</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Habitat-Lab</td>
+<td><a href="https://github.com/facebookresearch/habitat-lab">facebookresearch/habitat-lab</a></td>
+<td>3,196</td>
+<td>连续导航的主力仿真框架，VLN-CE、ObjectNav 都跑在它上面</td>
+<td>第 2、3 章</td>
+</tr>
+<tr>
+<td>VLN-CE</td>
+<td><a href="https://github.com/jacobkrantz/VLN-CE">jacobkrantz/VLN-CE</a></td>
+<td>908</td>
+<td>把 R2R / RxR 搬进 Habitat 的连续 VLN</td>
+<td>第 2 章</td>
+</tr>
+<tr>
+<td>Matterport3D Simulator</td>
+<td><a href="https://github.com/peteanderson80/Matterport3DSimulator">peteanderson80/Matterport3DSimulator</a></td>
+<td>721</td>
+<td>R2R 的离散导航图仿真器</td>
+<td>第 2 章</td>
+</tr>
+<tr>
+<td>GOAT-Bench</td>
+<td><a href="https://github.com/Ram81/goat-bench">Ram81/goat-bench</a></td>
+<td>174</td>
+<td>连续多目标导航，测"上一个请求的观察能不能帮下一个"</td>
+<td>第 10 章</td>
+</tr>
+</tbody>
+</table>
+<h2 id="vln_1">二、VLN 模型（按本书的五代分）</h2>
+<table>
+<thead>
+<tr>
+<th>代</th>
+<th>项目</th>
+<th>仓库</th>
+<th>星数</th>
+<th>一句话</th>
+<th>本书</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预训练 + 拓扑图</td>
+<td>DUET</td>
+<td><a href="https://github.com/cshizhe/VLN-DUET">cshizhe/VLN-DUET</a></td>
+<td>294</td>
+<td>在线拓扑图做全局规划 + 局部精细决策</td>
+<td>第 2 章</td>
+</tr>
+<tr>
+<td>预训练 + 拓扑图</td>
+<td>HAMT</td>
+<td><a href="https://github.com/cshizhe/VLN-HAMT">cshizhe/VLN-HAMT</a></td>
+<td>155</td>
+<td>把完整历史编进 Transformer</td>
+<td>—</td>
+</tr>
+<tr>
+<td>预训练 + 拓扑图</td>
+<td>ETPNav</td>
+<td><a href="https://github.com/MarSaKi/ETPNav">MarSaKi/ETPNav</a></td>
+<td>502</td>
+<td>航点预测器 + 拓扑图，连续环境</td>
+<td>第 2 章</td>
+</tr>
+<tr>
+<td>LLM 零样本</td>
+<td>NavGPT</td>
+<td><a href="https://github.com/GengzeZhou/NavGPT">GengzeZhou/NavGPT</a></td>
+<td>357</td>
+<td>把感知写成文字交给 GPT 推理</td>
+<td>—</td>
+</tr>
+<tr>
+<td>零样本 ObjectNav</td>
+<td>VLFM</td>
+<td><a href="https://github.com/bdaiinstitute/vlfm">bdaiinstitute/vlfm</a></td>
+<td>840</td>
+<td>视觉-语言给探索边界打分</td>
+<td>第 10 章</td>
+</tr>
+<tr>
+<td>零样本 ObjectNav</td>
+<td>SG-Nav</td>
+<td><a href="https://github.com/bagh2178/SG-Nav">bagh2178/SG-Nav</a></td>
+<td>358</td>
+<td>在线 3D 场景图提示 LLM</td>
+<td>第 10 章</td>
+</tr>
+<tr>
+<td>通用视觉导航</td>
+<td>ViNT / NoMaD / GNM</td>
+<td><a href="https://github.com/robodhruv/visualnav-transformer">robodhruv/visualnav-transformer</a></td>
+<td>1,354</td>
+<td>跨本体视觉导航的前身；NoMaD 是 NWM 用的候选来源</td>
+<td>第 8、9 章</td>
+</tr>
+<tr>
+<td>视频 VLA</td>
+<td>NaVid</td>
+<td><a href="https://github.com/jzhzhang/NaVid-VLN-CE">jzhzhang/NaVid-VLN-CE</a></td>
+<td>463</td>
+<td>只用单目 RGB 视频的 VLN</td>
+<td>第 4 章</td>
+</tr>
+<tr>
+<td>视频 VLA</td>
+<td>Uni-NaVid</td>
+<td><a href="https://github.com/jzhzhang/Uni-NaVid">jzhzhang/Uni-NaVid</a></td>
+<td>371</td>
+<td>四类导航任务一个模型，在线 token 合并</td>
+<td>第 1、5 章</td>
+</tr>
+<tr>
+<td>视频 VLA</td>
+<td>NaVILA</td>
+<td><a href="https://github.com/AnjieCheng/NaVILA">AnjieCheng/NaVILA</a></td>
+<td>741</td>
+<td>语言化中层动作 + 腿式行走策略</td>
+<td>第 6 章</td>
+</tr>
+<tr>
+<td>视频 VLA</td>
+<td>StreamVLN</td>
+<td><a href="https://github.com/InternRobotics/StreamVLN">InternRobotics/StreamVLN</a></td>
+<td>652</td>
+<td>慢-快上下文的流式 VLN</td>
+<td>第 5 章</td>
+</tr>
+<tr>
+<td>导航基础模型</td>
+<td>InternNav（含 DualVLN / InternVLA-N1）</td>
+<td><a href="https://github.com/InternRobotics/InternNav">InternRobotics/InternNav</a></td>
+<td>1,198</td>
+<td>上海 AI Lab 的导航工具箱；双系统</td>
+<td>第 7 章</td>
+</tr>
+<tr>
+<td>导航基础模型</td>
+<td>NavFoM</td>
+<td>项目页 <a href="https://pku-epic.github.io/NavFoM-Web/">pku-epic.github.io/NavFoM-Web</a></td>
+<td>—</td>
+<td>跨任务、跨本体；TVI token、BATS</td>
+<td>第 5、8 章</td>
+</tr>
+<tr>
+<td>世界模型</td>
+<td>NWM</td>
+<td><a href="https://github.com/facebookresearch/nwm">facebookresearch/nwm</a></td>
+<td>707</td>
+<td>导航世界模型，想象 + 规划</td>
+<td>第 9 章</td>
+</tr>
+<tr>
+<td>空间记忆导航</td>
+<td>LingBot-Navi</td>
+<td><a href="https://github.com/Robbyant/lingbot-navi">Robbyant/lingbot-navi</a></td>
+<td>155</td>
+<td>带特征的 3D 点记忆，跨请求导航</td>
+<td>第 10 章</td>
+</tr>
+</tbody>
+</table>
+<p>2026 年还有几个引用较多、但本书只看过摘要的：ABot-N0 / N1、Qwen-RobotNav、LightNav-0、SWAM、FutureNav、WorldMAP（见 00-survey-2026.md 第 4 节）。</p>
+<h2 id="3d">三、空间记忆与 3D 场景表示</h2>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>项目</th>
+<th>仓库</th>
+<th>星数</th>
+<th>一句话</th>
+<th>本书</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语义地图</td>
+<td>VLMaps</td>
+<td><a href="https://github.com/vlmaps/vlmaps">vlmaps/vlmaps</a></td>
+<td>739</td>
+<td>把视觉-语言特征贴到地图上，用语言查位置</td>
+<td>第 10 章</td>
+</tr>
+<tr>
+<td>物体级场景图</td>
+<td>ConceptGraphs</td>
+<td><a href="https://github.com/concept-graphs/concept-graphs">concept-graphs/concept-graphs</a></td>
+<td>1,001</td>
+<td>开放词汇 3D 场景图：物体 + 关系</td>
+<td>第 10、12 章</td>
+</tr>
+<tr>
+<td>物体级场景图</td>
+<td>HOV-SG</td>
+<td><a href="https://github.com/hovsg/HOV-SG">hovsg/HOV-SG</a></td>
+<td>572</td>
+<td>按楼层 / 房间 / 物体分层的场景图</td>
+<td>第 10 章</td>
+</tr>
+<tr>
+<td>物体级场景图</td>
+<td>Hydra</td>
+<td><a href="https://github.com/MIT-SPARK/Hydra">MIT-SPARK/Hydra</a></td>
+<td>1,211</td>
+<td>实时构建 3D 场景图（MIT SPARK）</td>
+<td>第 12 章</td>
+</tr>
+<tr>
+<td>关键视角记忆</td>
+<td>3D-Mem</td>
+<td><a href="https://github.com/UMass-Embodied-AGI/3D-Mem">UMass-Embodied-AGI/3D-Mem</a></td>
+<td>288</td>
+<td>选几张不同视角的快照当记忆</td>
+<td>第 10 章</td>
+</tr>
+<tr>
+<td>时空检索记忆</td>
+<td>ReMEmbR</td>
+<td><a href="https://github.com/NVIDIA-AI-IOT/remembr">NVIDIA-AI-IOT/remembr</a></td>
+<td>364</td>
+<td>视频片段配文字描述存进向量库，LLM 检索作答</td>
+<td>第 10 章</td>
+</tr>
+<tr>
+<td>文字记忆层（类比）</td>
+<td>Mem0</td>
+<td><a href="https://github.com/mem0ai/mem0">mem0ai/mem0</a></td>
+<td>69,861</td>
+<td>LLM 的长期文字记忆</td>
+<td>第 12 章</td>
+</tr>
+<tr>
+<td>空间记忆层</td>
+<td>TempoMem（我做的）</td>
+<td><a href="https://github.com/wikieden/tempomem">wikieden/tempomem</a></td>
+<td>3</td>
+<td>3D 空间里的 Mem0：可持久、可查询、LLM 能读的场景图</td>
+<td>第 12 章</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3d_1">四、流式 3D 重建（空间记忆的"眼睛"）</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>仓库</th>
+<th>星数</th>
+<th>一句话</th>
+<th>本书</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VGGT</td>
+<td><a href="https://github.com/facebookresearch/vggt">facebookresearch/vggt</a></td>
+<td>14,706</td>
+<td>前馈多视图几何 Transformer，很多工作的底座</td>
+<td>第 10 章</td>
+</tr>
+<tr>
+<td>LingBot-Map</td>
+<td><a href="https://github.com/Robbyant/lingbot-map">Robbyant/lingbot-map</a></td>
+<td>19,400</td>
+<td>流式 3D 重建，三种上下文，1 万帧约 20 FPS</td>
+<td>第 10 章</td>
+</tr>
+<tr>
+<td>LingBot-Map 2.0</td>
+<td><a href="https://github.com/Robbyant/lingbot-map-v2">Robbyant/lingbot-map-v2</a></td>
+<td>601</td>
+<td>可修订层 + 几何上下文再巩固</td>
+<td>第 10 章</td>
+</tr>
+<tr>
+<td>MASt3R-SLAM</td>
+<td><a href="https://github.com/rmurai0610/MASt3R-SLAM">rmurai0610/MASt3R-SLAM</a></td>
+<td>3,265</td>
+<td>基于 MASt3R 的稠密 SLAM</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CUT3R</td>
+<td><a href="https://github.com/CUT3R/CUT3R">CUT3R/CUT3R</a></td>
+<td>1,526</td>
+<td>固定大小循环状态的流式重建</td>
+<td>—</td>
+</tr>
+<tr>
+<td>StreamVGGT</td>
+<td><a href="https://github.com/wzzheng/StreamVGGT">wzzheng/StreamVGGT</a></td>
+<td>1,001</td>
+<td>因果 Transformer + KV cache 的流式 VGGT</td>
+<td>—</td>
+</tr>
+<tr>
+<td>VGGT-Long</td>
+<td><a href="https://github.com/DengKaiCQ/VGGT-Long">DengKaiCQ/VGGT-Long</a></td>
+<td>913</td>
+<td>分块 + 回环，公里级长序列</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">五、可以直接下载的后训练权重</h2>
+<p>见<a href="../lessons/12-my-stack.html">第 12 章第四步</a>的表：InternVLA-N1-DualVLN、NaVILA、StreamVLN、Uni-NaVid、LingBot-Navi、LingBot-Map、Cosmos-Reason2-8B、NWM，Hugging Face ID 都核对过。</p>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-navigation-vln">github.com/wikieden/embodied-navigation-vln</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>

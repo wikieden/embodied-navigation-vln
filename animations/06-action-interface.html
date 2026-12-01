@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动作接口</title><link rel="stylesheet" href="anim.css">
+<style>svg text.cap{font-size:15px;font-weight:500}svg text.num{font-size:15px;font-weight:600}svg text.s{font-size:12px}</style></head>
+<body><main>
+<h1>第 6 章 · 同一步路，四种接口怎么说</h1>
+<p class="sub">配套讲义：<a href="../lessons/06-action-interface.html">第 6 章 · 动作接口之争：离散动作 / 语言化中层动作 / 像素目标 / 连续轨迹</a>。目标在前方 3 米、往右偏一点。左边是俯视图，右边是机器人第一视角画面（相机离地 1 米、焦距 300 像素、镜头水平）。切换接口，看大模型分别说出什么、下游怎么接。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 360"></svg></div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 从头开始</button></div>
+<div class="row"><label for="md">接口</label><select id="md"><option value="0">离散低层动作</option><option value="1">语言化中层动作</option><option value="2">像素目标</option><option value="3">连续轨迹</option></select><label for="dx">目标往右偏（米）</label><input type="range" id="dx" min="-1.5" max="1.5" step="0.25" value="0.75"><span id="dxv">0.75</span></div>
+<p class="note">看点：① 离散：先转几个 15°，再走十几个 0.25 米；② 中层：一句“turn right … / move forward …”，下面换算成速度和时长；③ 像素：右边画面上一个红点，左边是它对应的地面位置，点得越靠下越近；④ 轨迹：8 个航点连成一条线，交给局部规划器。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+function R(x,y,w,h,col,op){return el('rect',{x,y,width:Math.max(w,1),height:Math.max(h,1),rx:3,fill:col,opacity:op??.75},sv)}
+function T(s,x,y,a,c){return txt(s,{x,y,'text-anchor':a||'start',class:c||'m'},sv)}
+function C(x,y,r,col,op){return el('circle',{cx:x,cy:y,r,fill:col,opacity:op??.8},sv)}
+function L(x1,y1,x2,y2,col,w,dash){return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w||1.5,'stroke-dasharray':dash||''},sv)}
+function P(pts,col,w,dash){return el('polyline',{points:pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:col,'stroke-width':w||2,'stroke-dasharray':dash||'','stroke-linejoin':'round'},sv)}
+function AR(x1,y1,x2,y2,col,w){L(x1,y1,x2,y2,col,w||1.8);const a=Math.atan2(y2-y1,x2-x1),h=7;el('polygon',{points:[[x2,y2],[x2-h*Math.cos(a-0.45),y2-h*Math.sin(a-0.45)],[x2-h*Math.cos(a+0.45),y2-h*Math.sin(a+0.45)]].map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:col},sv)}
+function cap(s){T(s,340,24,'middle','cap')}
+function PM(x0,y0,w,h,xr,yr){return (x,y)=>[x0+(x-xr[0])/(xr[1]-xr[0])*w,y0+h-(y-yr[0])/(yr[1]-yr[0])*h]}
+function CL(m,x0,y0,w,h){return (a,b)=>{const q=m(a,b);return[Math.min(Math.max(q[0],x0),x0+w),Math.min(Math.max(q[1],y0),y0+h)]}}
+function frame(x0,y0,w,h){el('rect',{x:x0,y:y0,width:w,height:h,fill:'none',stroke:'var(--line)','stroke-width':1},sv)}
+const BETA=[],AB=[];{let a=1;for(let i=0;i<1000;i++){const b=1e-4+(0.02-1e-4)*i/999;BETA.push(b);a*=1-b;AB.push(a)}}
+const abar=t=>t<=0?1:AB[Math.min(Math.round(t),1000)-1];
+function spiral(n,s){seed(s||5);const p=[];for(let i=0;i<n;i++){const th=1.5*Math.PI*(1+2*rnd());p.push([th*Math.cos(th)/10,th*Math.sin(th)/10])}return p}
+function noise(n,s){seed(s||9);const p=[];for(let i=0;i<n;i++)p.push([gauss(),gauss()]);return p}
+const MEMO={};function memo(k,f){if(!(k in MEMO))MEMO[k]=f();return MEMO[k]}
+const GET=ids=>ids.map(i=>{const e=$(i);return e.type==='checkbox'?+e.checked:+e.value});
+function SET(ids,v){ids.forEach((i,k)=>{const e=$(i);if(e.type==='checkbox')e.checked=!!v[k];else e.value=v[k];const o=$(i+'v');if(o)o.textContent=(+v[k]).toString()})}
+const IDS=['md','dx'],F=[[0,0.75],[1,0.75],[2,0.75],[3,0.75],[2,-1],[3,-1]];
+function render(md,dx){md=+md;dx=+dx;const d=Math.hypot(dx,3),ang=Math.atan2(dx,3)*180/Math.PI;
+ const M=(x,y)=>[180+x*60,300-y*70];frame(40,50,280,270);const r=M(0,0),g=M(dx,3);C(r[0],r[1],8,'var(--accent)',1);T('机器人',r[0],r[1]+20,'middle','s');C(g[0],g[1],7,'var(--warm)',1);T('目标',g[0]+10,g[1]-8,'start','s');
+ frame(360,50,280,200);L(360,150,640,150,'var(--line)',1,'4 3');T('第一视角（地平线在中间）',500,70,'middle','s');
+ const u=500+300*dx/3*0.45,v=150+300*1.0/3*0.6;
+ if(md==0){const nt=Math.round(Math.abs(ang)/15),nf=Math.round(d/0.25);T(`${nt} × TURN-${ang>=0?'RIGHT':'LEFT'}`,360,280,'start','m');T(`${nf} × FORWARD`,360,305,'start','m');P([r,g],'var(--muted)',1.5,'3 3')}
+ if(md==1){const a=Math.round(Math.abs(ang)),cm=Math.round(d*100);T(`“turn ${ang>=0?'right':'left'} ${a} degrees”→ ${a/30>0?(a/30).toFixed(2):'0'} 秒 × 30°/秒`,360,280,'start','s');T(`“move forward ${cm} cm”→ ${(cm/100/0.5).toFixed(1)} 秒 × 0.5 米/秒`,360,305,'start','s');P([r,g],'var(--muted)',1.5,'3 3')}
+ if(md==2){C(u,v,7,'var(--bad)',1);T('(u, v)',u+10,v,'start','s');T('d = h·f / (v − c_y)：越靠下越近',360,280,'start','s');C(g[0],g[1],12,'var(--bad)',.3)}
+ if(md==3){const pts=[];for(let i=0;i<=8;i++){const s=i/8;pts.push(M(dx*s*s*0.6+dx*s*0.4,3*s))}P(pts,'var(--accent)',2.5);pts.slice(1).forEach(p=>C(p[0],p[1],3.5,'var(--accent)',1));T('8 个航点 (x, y, θ) → 局部规划器',360,280,'start','s')}
+ cap(['离散低层动作','语言化中层动作','像素目标','连续轨迹'][md]+`：目标在前方 3 米、右偏 ${dx} 米（距离 ${d.toFixed(2)} 米、${ang.toFixed(0)}°）`)}
+let k=0,custom=null;
+function draw(){clear(sv);const v=custom||F[k];SET(IDS,v);render(...v)}
+function reset(){k=0;custom=null;draw()}
+function next(){if(custom!==null){custom=null;draw();return true}if(k>=F.length-1)return false;k++;draw();return true}
+IDS.forEach(i=>{const e=$(i);const f=()=>{ANIM.stop();custom=GET(IDS);draw()};e.oninput=f;e.onchange=f});
+setupPlayer({captureSeed:1,reset,next},1600);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

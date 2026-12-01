@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VLN 回合动画</title><link rel="stylesheet" href="anim.css"></head>
+<body><main>
+<h1>第 1 章 · VLN 一个回合：看 → 选动作 → 动 → 再看</h1>
+<p class="sub">配套讲义：<a href="../lessons/01-task-spectrum.html">第 1 章 · 导航任务谱系：目标怎么给，任务就叫什么</a> 第 1b 步。动作只有四个（VLN-CE）：FORWARD 0.25 米、TURN-LEFT 15°、TURN-RIGHT 15°、STOP。回合直到模型自己选 STOP 才结束。</p>
+<div class="panel"><svg id="sv" viewBox="0 0 680 380"></svg></div>
+<div class="stats">
+<div class="stat"><div class="l">第几步 t</div><div class="v" id="sT">0</div></div>
+<div class="stat"><div class="l">位姿 s<sub>t</sub>（位置 米，朝向）</div><div class="v" id="sS" style="font-size:16px">—</div></div>
+<div class="stat"><div class="l">动作计数</div><div class="v" id="sC" style="font-size:15px">—</div></div>
+</div>
+<div class="row"><button id="play">▶ 播放</button><button id="step">→ 单步</button><button id="reset">↺ 重来</button></div>
+<p class="note">看点：亮着的那句指令是模型<b>自己估计</b>的进度，环境不会告诉它；橙色圈是目标位置 v*，机器人看不见，只在结束时用来打分。</p>
+</main>
+<script src="anim.js"></script>
+<script>
+const sv=$('sv');
+const U=30, STEP=0.25*U, SX=60, SY=200, GOAL=[305,105];
+const room=(x,y,w,h,name)=>{el('rect',{x,y,width:w,height:h,fill:'var(--bg)',stroke:'var(--line)','stroke-width':2},sv);txt(name,{x:x+8,y:y+18,class:'m'},sv)};
+room(20,20,170,150,'客厅');room(210,20,180,150,'卧室');room(20,230,370,130,'厨房');
+el('rect',{x:20,y:170,width:370,height:60,fill:'var(--card)',stroke:'var(--line)','stroke-width':2},sv);
+txt('走廊',{x:340,y:220,class:'m'},sv);
+[[90,168,30,4],[285,168,30,4],[185,228,30,4]].forEach(([x,y,w,h])=>el('rect',{x,y,width:w,height:h,fill:'var(--card)'},sv));
+el('rect',{x:45,y:50,width:90,height:30,rx:6,fill:'var(--amber)',opacity:.55},sv);txt('沙发',{x:90,y:70,'text-anchor':'middle'},sv);
+el('rect',{x:320,y:45,width:55,height:75,rx:6,fill:'var(--purple)',opacity:.45},sv);txt('床',{x:347,y:88,'text-anchor':'middle'},sv);
+el('rect',{x:330,y:280,width:40,height:60,rx:4,fill:'var(--teal)',opacity:.55},sv);txt('冰箱',{x:350,y:315,'text-anchor':'middle'},sv);
+const goal=el('circle',{cx:GOAL[0],cy:GOAL[1],r:12,fill:'none',stroke:'var(--warm)','stroke-width':2,'stroke-dasharray':'3 3'},sv);
+const goalT=txt('v*（看不见）',{x:GOAL[0]-70,y:GOAL[1]-16,class:'m'},sv);
+const trail=el('polyline',{points:'',fill:'none',stroke:'var(--accent)','stroke-width':2,'stroke-dasharray':'4 3'},sv);
+const bot=el('g',{},sv);
+el('circle',{cx:0,cy:0,r:10,fill:'var(--accent)'},bot);el('path',{d:'M5 -5 L13 0 L5 5 Z',fill:'var(--bg)'},bot);
+// 右侧
+el('rect',{x:420,y:20,width:245,height:340,rx:10,fill:'var(--bg)',stroke:'var(--line)'},sv);
+txt('指令（只给一次，整回合不变）',{x:434,y:42,class:'m'},sv);
+const CL=['① 沿走廊往右走','② 经过厨房门','③ 左手边进卧室','④ 在床边停下'];
+const clR=CL.map((s,j)=>{const r=el('rect',{x:434,y:52+j*34,width:218,height:28,rx:6,fill:'var(--card)',stroke:'var(--line)'},sv);const t=txt(s,{x:444,y:71+j*34},sv);return{r,t}});
+txt('看到（这一步画面里的关键内容）',{x:434,y:206,class:'m'},sv);
+const seeT=txt('',{x:434,y:228},sv);
+txt('这一步输出',{x:434,y:262,class:'m'},sv);
+const actR=el('rect',{x:434,y:270,width:218,height:40,rx:8,fill:'var(--accent-bg)',stroke:'var(--accent)'},sv);
+const actT=txt('',{x:543,y:296,'text-anchor':'middle',style:'font-size:17px;font-weight:500',fill:'var(--accent)'},sv);
+const endT=txt('',{x:434,y:338,style:'font-size:13px'},sv);
+// 动作序列：32 次前进 → 6 次左转 → 12 次前进 → STOP
+const PLAN=[...Array(32).fill('F'),...Array(6).fill('L'),...Array(12).fill('F'),'S'];
+let t,x,y,h,pts,last,cnt,ended;
+function see(){
+  if(ended)return'床就在右手边，很近';
+  if(h!==0&&h!==90)return'正在转向卧室门';
+  if(h===90)return y>150?'前方：卧室门，里面有床':'床就在右前方';
+  if(x<175)return'前方：长走廊';
+  if(x<230)return'右手边：厨房门（正在经过）';
+  if(x<292)return'左前方：卧室门';
+  return'左手边：卧室门';
+}
+function progress(){if(h!==0||x>=292)return y<150?3:2;return x<185?0:(x<230?1:2)}
+function draw(){
+  bot.setAttribute('transform',`translate(${x},${y}) rotate(${-h})`);
+  trail.setAttribute('points',pts.map(p=>p.join(',')).join(' '));
+  const pr=progress();
+  clR.forEach((c,j)=>{const on=j===pr&&t>0;c.r.setAttribute('fill',on?'var(--accent-bg)':(j<pr?'var(--bg)':'var(--card)'));c.r.setAttribute('stroke',on?'var(--accent)':'var(--line)');c.t.setAttribute('fill',j<pr?'var(--muted)':(on?'var(--accent)':'var(--text)'))});
+  seeT.textContent=t?see():'起始画面 o₀：前方是走廊';
+  actT.textContent=last||'（还没开始）';
+  actR.setAttribute('fill',last==='STOP'?'var(--card)':'var(--accent-bg)');
+  goal.setAttribute('stroke-width',ended?3:2);
+  if(ended){const d=Math.hypot(x-GOAL[0],y-GOAL[1])/U;endT.textContent=`回合结束。离 v* ${d.toFixed(1)} 米 < 3 米 → 成功`;endT.setAttribute('fill','var(--good)');goalT.textContent='v*（打分用）'}
+  else{endT.textContent='';goalT.textContent='v*（看不见）'}
+  $('sT').textContent=t;
+  $('sS').textContent=`(${((x-SX)/U).toFixed(2)}, ${((SY-y)/U).toFixed(2)})，${h}°`;
+  $('sC').textContent=`前进 ${cnt.F} · 左转 ${cnt.L}${ended?' · STOP 1':''}`;
+}
+const A={captureSeed:1,
+  reset(){t=0;x=SX;y=SY;h=0;pts=[[x,y]];last='';cnt={F:0,L:0};ended=false;draw()},
+  next(){
+    if(t>=PLAN.length)return false;
+    const a=PLAN[t];t++;
+    if(a==='F'){x+=STEP*Math.cos(h*Math.PI/180);y-=STEP*Math.sin(h*Math.PI/180);x=Math.round(x*100)/100;y=Math.round(y*100)/100;pts.push([x,y]);cnt.F++;last='FORWARD 0.25 m'}
+    else if(a==='L'){h+=15;cnt.L++;last='TURN-LEFT 15°'}
+    else{ended=true;last='STOP'}
+    draw();return true}
+};
+setupPlayer(A,180);
+</script><a href="https://wikieden.github.io/ai-books/" style="position:fixed;right:12px;bottom:12px;z-index:99;padding:4px 10px;border-radius:14px;background:rgba(127,127,127,.18);color:inherit;font:13px/1.6 system-ui,sans-serif;text-decoration:none">← 全部讲义书</a>
+</body></html>

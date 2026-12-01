@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 1 章 · 导航任务谱系：目标怎么给，任务就叫什么 · 具身导航 · VLN</title>
+<script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
+<style>:root{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa;--fs:16px}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}}
+:root[data-theme="light"]{--bg:#fbfbfa;--fg:#1f2328;--mute:#5d6470;--line:#e3e5e8;--card:#fff;--acc:#2f6fdf;--code:#f2f3f5;--quote:#f4f6fa}
+:root[data-theme="dark"]{--bg:#15181d;--fg:#e4e7ec;--mute:#9aa3b2;--line:#2c323b;--card:#1c2026;--acc:#7aa7ff;--code:#22272f;--quote:#1b2029}
+:root[data-theme="sepia"]{--bg:#f6efe1;--fg:#3b3127;--mute:#7a6a58;--line:#e2d6bf;--card:#fbf6ec;--acc:#a0522d;--code:#ece2cd;--quote:#efe5d2}
+:root[data-theme="green"]{--bg:#e3eddf;--fg:#22301f;--mute:#566650;--line:#c9d8c3;--card:#eef5eb;--acc:#2e7d4f;--code:#d6e4d0;--quote:#dae7d5}
+:root[data-theme="navy"]{--bg:#0f1a2b;--fg:#dde6f3;--mute:#93a4bd;--line:#23324a;--card:#15233a;--acc:#6cc4ff;--code:#1a2a44;--quote:#16243b}
+:root[data-fs="s"]{--fs:15px}
+:root[data-fs="m"]{--fs:16px}
+:root[data-fs="l"]{--fs:18px}
+:root[data-fs="xl"]{--fs:20px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--fs)/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif}
+a{color:var(--acc)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top .brand{font-weight:600;color:var(--fg);text-decoration:none;margin-right:auto}
+header.top a{text-decoration:none}
+.prefs{display:inline-flex;gap:4px;align-items:center}
+.prefs button,.prefs select,#nav-toggle{font:inherit;font-size:13px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:24px 16px 72px;overflow-wrap:anywhere}
+h1{font-size:1.75em;line-height:1.35;margin:8px 0 16px} h2{font-size:1.375em;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)} h3{font-size:1.125em;margin:28px 0 8px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+.layout main{margin:0;max-width:880px}
+nav.side{position:sticky;top:49px;align-self:start;max-height:calc(100vh - 49px);overflow-y:auto;padding:20px 8px 40px 16px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav.side .h{font-weight:600;color:var(--mute);margin:4px 8px 8px;font-size:13px}
+nav.side a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.side a:hover{background:var(--code)} nav.side a.cur{background:var(--quote);color:var(--acc);font-weight:600}
+nav.side a .n{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
+#nav-toggle{display:none}
+@media (max-width:960px){.layout{display:block} nav.side{display:none;position:fixed;z-index:6;top:49px;left:0;bottom:0;width:min(300px,85vw);max-height:none;background:var(--bg);box-shadow:2px 0 12px rgba(0,0,0,.2)} nav.side.open{display:block} #nav-toggle{display:inline-block}}
+.run{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;margin:4px 0 12px}
+.run details{flex-basis:100%;margin:6px 0 0;font-size:.94em}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+blockquote{margin:16px 0;padding:10px 16px;background:var(--quote);border-left:3px solid var(--acc);border-radius:4px;color:var(--mute)}
+blockquote p{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto} pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:12px 0;font-size:.94em}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top} th{background:var(--code)}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;background:var(--card)}
+details[open]{padding-bottom:10px} summary{cursor:pointer;color:var(--acc);font-weight:500}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.btn{display:inline-block;margin:4px 8px 4px 0;padding:6px 14px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;font-size:14px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)} .card img{border:0;border-bottom:1px solid var(--line);border-radius:0;aspect-ratio:16/10;object-fit:contain;width:100%}
+.card .no{color:var(--mute);font-size:13px;padding:8px 12px 0} .card .t{padding:0 12px 12px;font-weight:500;line-height:1.5}
+.lead{font-size:1.06em;color:var(--mute)}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"],["$$","$$"]],processEscapes:true,processEnvironments:true}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+</head><body>
+<header class="top"><div class="in">
+<button type="button" id="nav-toggle" aria-label="打开章节列表">☰ 章节</button><a class="brand" href="../index.html">具身导航 · VLN</a>
+<a href="../lessons/index.html">讲义目录</a>
+<a href="../animations/index.html">动画</a>
+<a href="../review.html">复习卡片</a>
+<a href="../lessons/appendix-glossary.html">缩写表</a>
+<a href="https://wikieden.github.io/ai-books/glossary.html">全局词汇</a>
+<a href="https://wikieden.github.io/ai-books/">← 全部讲义书</a>
+<span class="prefs" title="字号与主题"><button type="button" data-fs-step="-1" aria-label="字号变小">A−</button><button type="button" data-fs-step="1" aria-label="字号变大">A+</button><select id="ab-theme" aria-label="主题色"><option value="">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option><option value="sepia">米黄护眼</option><option value="green">豆沙绿护眼</option><option value="navy">夜蓝</option></select></span>
+</div></header>
+<div class="layout"><nav class="side" aria-label="章节"><div class="h">具身导航 · VLN</div><a href="index.html">讲义目录</a><a href="01-task-spectrum.html" class="cur"><span class="n">1</span>导航任务谱系：目标怎么给，任务就叫什么</a><a href="02-discrete-continuous.html"><span class="n">2</span>离散 vs 连续：选节点 vs 真走</a><a href="03-metrics.html"><span class="n">3</span>评测指标：SR、SPL、OSR、nDTW 各罚什么</a><a href="04-navid-io.html"><span class="n">4</span>视频 VLA 的输入输出：NaVid 怎么只看视频就走</a><a href="05-token-budget.html"><span class="n">5</span>长视频 token 预算：合并、池化、按预算采样</a><a href="06-action-interface.html"><span class="n">6</span>动作接口之争：离散动作 / 语言化中层动作 / 像素目标 / 连续轨迹</a><a href="07-dual-system.html"><span class="n">7</span>双系统：慢的想、快的走，中间传什么</a><a href="08-cross-embodiment.html"><span class="n">8</span>跨本体：一个模型怎么跑四足、无人机和车</a><a href="09-world-model.html"><span class="n">9</span>导航世界模型：先想象再走</a><a href="10-spatial-memory.html"><span class="n">10</span>长期空间记忆：LingBot-Map 建图，LingBot-Navi 记住场景</a><a href="11-sim2real.html"><span class="n">11</span>仿真到真机：掉点在哪、怎么诊断</a><a href="12-my-stack.html"><span class="n">12</span>我做的具身大脑与 TempoMem，以及可以直接用的后训练模型</a><a href="appendix-glossary.html">附录 · 缩写与术语表</a><a href="appendix-landscape.html">附录 · VLN 与空间记忆开源全景</a></nav><main>
+<h1 id="1">第 1 章 · 导航任务谱系：目标怎么给，任务就叫什么</h1><div class="run"><a class="btn" href="../animations/01-task-spectrum.html">▶ 打开本章可交互动画</a><a class="btn" href="https://colab.research.google.com/github/wikieden/embodied-navigation-vln/blob/main/code/notebooks/ch01_task_spectrum.ipynb" target="_blank" rel="noopener">在 Colab 运行本章代码</a><a class="btn" href="../code/notebooks/ch01_task_spectrum.ipynb" download>下载 notebook</a><details><summary>本地运行</summary><pre><code>git clone https://github.com/wikieden/embodied-navigation-vln
+cd embodied-navigation-vln/code/notebooks
+pip install jupyterlab torch numpy
+jupyter lab ch01_task_spectrum.ipynb</code></pre><p>也可以下载后直接用 VS Code 打开 .ipynb 运行。需要 GPU 的章节在 Colab 里选「代码执行程序 → 更改运行时类型 → GPU」。</p></details></div>
+<blockquote>
+<p>本章回答：PointNav、ObjectNav、ImageNav、VLN 这些名字到底差在哪？为什么说它们是"同一个问题"？<br />
+讲解日期：2026-11-11（第 2、3 步 2026-12-01）· 上一章：— · 下一章：<a href="../lessons/02-discrete-continuous.html">第 2 章 离散 vs 连续</a><br />
+本章缩写：PointNav = Point-goal Navigation（点 / 目标 / 导航）；ObjectNav = Object-goal Navigation（物体 / 目标 / 导航）；ImageNav = Image-goal Navigation（图像 / 目标 / 导航）；VLN = Vision-and-Language Navigation（视觉 / 和 / 语言 / 导航）；R2R = Room-to-Room（房间 / 到 / 房间，第一个 VLN 数据集）；VLN-CE = VLN in Continuous Environments（连续 / 环境里的 VLN）；HM3D = Habitat-Matterport 3D（Habitat 模拟器 + Matterport 公司的 3D 房屋扫描）；EQA = Embodied Question Answering（具身 / 问答）；NavFoM = Navigation Foundation Model（导航 / 基础 / 模型，北大 EPIC 的模型名）；episode = 回合（一次从起点走到停下）；STOP = 停止动作；VLM = Vision-Language Model（视觉 / 语言 / 模型）。全表见 <a href="../lessons/appendix-glossary.html">appendix-glossary.md</a></p>
+</blockquote>
+<p>本章分 3 小步讲：</p>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>内容</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>四种基本任务：坐标、类别、照片、路线描述</td>
+<td>已讲，待作答</td>
+</tr>
+<tr>
+<td>1b</td>
+<td>补充（追问）：VLN 一个回合是怎么跑的</td>
+<td>已讲，待作答</td>
+</tr>
+<tr>
+<td>2</td>
+<td>扩展任务：跟人、边走边答题、开车、无人机</td>
+<td>已讲，待作答</td>
+</tr>
+<tr>
+<td>3</td>
+<td>为什么 2025–2026 要"一个模型通吃所有任务"</td>
+<td>已讲，待作答</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">讲解</h2>
+<h3 id="1_1">第 1 步 · 四种基本任务</h3>
+<h4 id="_2">白话类比：坐出租车</h4>
+<p>你上了出租车，司机每一刻做的事都一样：<strong>看路 → 决定怎么打方向盘 → 开一小段</strong>，然后再看路。</p>
+<p>不同的是<strong>你怎么告诉司机去哪</strong>。常见的有四种说法：</p>
+<table>
+<thead>
+<tr>
+<th>你对司机说</th>
+<th>司机拿到的信息</th>
+<th>对应的机器人任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"往前 4 公里、往左 2 公里"</td>
+<td>一个<strong>坐标</strong></td>
+<td><strong>PointNav</strong>（点目标导航）</td>
+</tr>
+<tr>
+<td>"随便找个加油站"</td>
+<td>一个<strong>类别名</strong>，哪个加油站都行</td>
+<td><strong>ObjectNav</strong>（物体目标导航）</td>
+</tr>
+<tr>
+<td>递一张照片："去拍这张照片的地方"</td>
+<td>一<strong>张图</strong></td>
+<td><strong>ImageNav</strong>（图像目标导航）</td>
+</tr>
+<tr>
+<td>"出小区左转，过两个红绿灯右转，看到银行停"</td>
+<td>一<strong>段路线描述</strong></td>
+<td><strong>VLN</strong>（视觉-语言导航）</td>
+</tr>
+</tbody>
+</table>
+<p>所以这些任务名字听着很多，其实是<strong>同一个司机，换了四种问路方式</strong>。</p>
+<h4 id="g">公式：只换了目标 g</h4>
+<p>回忆 VLA 第 1 章的策略公式 <span class="arithmatex">\(a_t = \pi(o_t, \ell)\)</span>。导航把指令 <span class="arithmatex">\(\ell\)</span> 换成更一般的<strong>目标 <span class="arithmatex">\(g\)</span></strong>（goal）：</p>
+<div class="arithmatex">\[a_t = \pi(o_t,\ g)\]</div>
+<ul>
+<li><span class="arithmatex">\(t\)</span>：第几个时刻（下标）</li>
+<li><span class="arithmatex">\(o_t\)</span>：时刻 <span class="arithmatex">\(t\)</span> 的观测（observation），就是相机画面，有时还有深度图</li>
+<li><span class="arithmatex">\(g\)</span>：目标（goal）。<strong>整个任务里给一次</strong>，四种任务的区别全在 <span class="arithmatex">\(g\)</span> 长什么样</li>
+<li><span class="arithmatex">\(\pi\)</span>：策略（policy），就是模型</li>
+<li><span class="arithmatex">\(a_t\)</span>：时刻 <span class="arithmatex">\(t\)</span> 的动作，比如"前进 0.25 米""左转 15°"</li>
+</ul>
+<p>四种任务的 <span class="arithmatex">\(g\)</span>：</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th><span class="arithmatex">\(g\)</span> 是什么</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PointNav</td>
+<td>两个数：相对机器人的坐标 <span class="arithmatex">\((\text{前}, \text{左})\)</span>，单位米</td>
+<td><span class="arithmatex">\(g = (4, 2)\)</span></td>
+</tr>
+<tr>
+<td>ObjectNav</td>
+<td>一个类别词</td>
+<td>$g = $ "床"</td>
+</tr>
+<tr>
+<td>ImageNav</td>
+<td>一张图</td>
+<td>$g = $ 一张卧室照片</td>
+</tr>
+<tr>
+<td>VLN</td>
+<td>一串词 <span class="arithmatex">\(\bar{x} = \langle x_1, x_2, \ldots, x_L \rangle\)</span></td>
+<td>"出门右转，经过沙发，在床边停下"</td>
+</tr>
+</tbody>
+</table>
+<p>VLN 那行的符号读法：<span class="arithmatex">\(\bar{x}\)</span> 读作"x bar"，表示整句指令；尖括号 <span class="arithmatex">\(\langle \ldots \rangle\)</span> 表示"按顺序排好的一串"；<span class="arithmatex">\(x_i\)</span> 是第 <span class="arithmatex">\(i\)</span> 个词；<span class="arithmatex">\(L\)</span> 是句子长度（多少个词）。这是 R2R 论文的原始写法（<code>materials/text/papers/r2r-1711.07280.txt</code> §4.1，第 223 行起：agent 拿到指令 <span class="arithmatex">\(\bar{x}\)</span>，看到初始画面 <span class="arithmatex">\(o_0\)</span>，要从起点走到目标位置）。</p>
+<h4 id="_3">用数字看清"难在哪"：目标会不会随着走动更新</h4>
+<p><strong>PointNav：目标自己会更新。</strong> 设 <span class="arithmatex">\(g = (4, 2)\)</span>：目标在前方 4 米、左边 2 米。机器人直着往前走 1 米后，目标变成 <span class="arithmatex">\((4-1, 2) = (3, 2)\)</span>。机器人每走一步都能自己算出"还差多少、在哪个方向"，所以它主要的难点只是<strong>别撞墙</strong>。VLN-CE 论文把它定义为"走到一个用相对坐标给出的位置"（<code>vln-ce-2004.02857.txt</code> 第 444–445 行）。这个任务在仿真里已经几乎解决了，现在通常只当作底层能力。</p>
+<p><strong>ObjectNav：目标不给方向。</strong> $g = $ "床"，走多远这个词都不会变，它从来不告诉你床在哪。机器人得靠<strong>常识</strong>（床一般在卧室）去<strong>探索</strong>，看到床才停。NavFoM 论文的原话是：机器人要"探索一个没见过的环境，找出描述的目标"，HM3D ObjectNav 的目标是固定的一组类别，比如沙发、椅子、床（<code>navfom-2509.12129.txt</code> 第 567–572 行）。</p>
+<p><strong>ImageNav：要做"看图找地方"。</strong> 机器人得把眼前的画面和目标照片对上，而且照片往往是从别的角度拍的。</p>
+<p><strong>VLN：既要找对，还要跟对路。</strong> 指令描述的是<strong>一路上会看到什么</strong>（"经过沙发"）。所以机器人要做三件事：</p>
+<ol>
+<li>把词和画面对上：画面里哪个是"沙发"？</li>
+<li>记住进度：现在说到第几句了？</li>
+<li>判断什么时候停：哪里才算"床边"？</li>
+</ol>
+<p>NavFoM 对 VLN 的定义正是这三件：理解指令和第一人称画面、把指令和画面对齐、规划下一步走到描述的地标（<code>navfom-2509.12129.txt</code> 第 549–551 行）。</p>
+<p><strong>一句话总结</strong>：<span class="arithmatex">\(g\)</span> 给的信息越"模糊"，机器人要自己补的就越多。坐标最精确，类别词次之，路线描述要边走边对照。</p>
+<h3 id="_4">动画演示</h3>
+<p><img alt="四种导航任务：同一个机器人，四种目标" src="../animations/01-task-spectrum.gif" /></p>
+<p>可交互版：<a href="../animations/01-task-spectrum.html">animations/01-task-spectrum.html</a>（用浏览器打开，可播放、单步、切换任务）。</p>
+<p><strong>怎么看</strong>：</p>
+<ol>
+<li>左边是同一套房子（客厅有沙发、卧室有床、还有厨房），机器人每次都从走廊同一个点出发。</li>
+<li>右上角的卡片显示这一轮的<strong>目标 <span class="arithmatex">\(g\)</span> 长什么样</strong>，四轮依次是：坐标、类别词"床"、一张照片、一段路线描述。</li>
+<li><strong>PointNav</strong> 轮里，卡片上的坐标每走一步都会更新：从 (8, 3) 开始，往前走一格变 (7, 3)，……走到 (0, 3) 后再往左走，变 (0, 2)、(0, 1)、(0, 0)。</li>
+<li><strong>ObjectNav</strong> 轮里，"床"这个词一直不变，机器人要先去客厅看一眼，没有床，再去卧室，绕了远路。</li>
+<li><strong>VLN</strong> 轮里，指令里的每一小句会依次亮起：现在执行到哪一句，就是"记住进度"。</li>
+</ol>
+<h3 id="1b-vln">第 1b 步 · VLN 一个回合是怎么跑的（追问）</h3>
+<blockquote>
+<p>2026-11-11 追问："VLN 的工作方式讲解下"。</p>
+</blockquote>
+<h4 id="_5">白话类比：照着朋友发的语音找路</h4>
+<p>朋友发来一条语音："沿走廊往右走，经过厨房门，左手边进卧室，在床边停下。"你听完一遍就开始走：</p>
+<ul>
+<li>每走几步看一眼周围，心里对一下"我现在到第几句了"；</li>
+<li>拿不准时往回想想刚才经过了什么；</li>
+<li>觉得到了，<strong>你自己</strong>说一声"到了"，这一趟就结束。朋友不会提醒你"到了"。</li>
+</ul>
+<p>VLN 的一个<strong>回合</strong>（episode：从起点出发，到宣布停下为止）就是这样。</p>
+<h4 id="r2r">四个阶段（对照 R2R 原文）</h4>
+<p>R2R §4.1 把一个回合写得很清楚（<code>r2r-1711.07280.txt</code> 第 223–285 行）：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>原文</th>
+<th>白话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 开局</td>
+<td>给 agent 一句指令 <span class="arithmatex">\(\bar{x}\)</span>，它看到起始画面 <span class="arithmatex">\(o_0\)</span>；起始位姿 <span class="arithmatex">\(s_0 = \langle v_0, \psi_0, \theta_0 \rangle\)</span></td>
+<td>听完指令，看第一眼</td>
+</tr>
+<tr>
+<td>② 走一步</td>
+<td>每个动作 <span class="arithmatex">\(a_t\)</span> 把它带到新位姿 <span class="arithmatex">\(s_{t+1}\)</span>，生成新画面 <span class="arithmatex">\(o_{t+1}\)</span>（第 280–281 行）</td>
+<td>动一下，眼前的画面就变了</td>
+</tr>
+<tr>
+<td>③ 重复</td>
+<td>一直循环 ②</td>
+<td>看 → 选动作 → 动 → 再看</td>
+</tr>
+<tr>
+<td>④ 结束</td>
+<td>"当 agent 选择特殊的 stop 动作时，回合结束"（第 282 行）；停的位置离目标位置 <span class="arithmatex">\(v^*\)</span> 足够近就算成功</td>
+<td>自己喊"到了"</td>
+</tr>
+</tbody>
+</table>
+<p>位姿符号的读法：<span class="arithmatex">\(s\)</span> = state（状态），<span class="arithmatex">\(v\)</span> = 三维位置（viewpoint，站在哪），<span class="arithmatex">\(\psi\)</span> 读作"普西"= 朝向（脸朝哪个方向），<span class="arithmatex">\(\theta\)</span> 读作"西塔"= 仰角（抬头还是低头）。<span class="arithmatex">\(v^*\)</span> 读作"v star"，是<strong>真正的目标位置</strong>，机器人自己看不到它，只用来打分。</p>
+<p><strong>关键点</strong>：</p>
+<ol>
+<li><strong>指令只给一次，整个回合不变</strong>。变的只有画面 <span class="arithmatex">\(o_t\)</span> 和位姿 <span class="arithmatex">\(s_t\)</span>。</li>
+<li><strong>"走到第几句了"没有人告诉它</strong>。环境只给画面，进度要模型从<strong>看过的历史画面</strong>里自己推断。这就是 VLN 模型几乎都要输入历史帧的原因（第 5 章会讲历史太长怎么办）。</li>
+<li><strong>停不停由它自己决定</strong>。STOP 也是一个动作，选错时机（早停、过头）就失败。R2R 判成功的距离是 3 米以内（第 416 行附近，标注员奖金也按这个算；评测细节在第 3 章讲）。</li>
+</ol>
+<h4 id="vln-ce">动作长什么样（VLN-CE）</h4>
+<p>VLN-CE 只有四个低层动作（<code>vln-ce-2004.02857.txt</code> 第 259–262 行）：</p>
+<table>
+<thead>
+<tr>
+<th>动作</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FORWARD</td>
+<td>往前走 0.25 米</td>
+</tr>
+<tr>
+<td>TURN-LEFT</td>
+<td>原地左转 15°</td>
+</tr>
+<tr>
+<td>TURN-RIGHT</td>
+<td>原地右转 15°</td>
+</tr>
+<tr>
+<td>STOP</td>
+<td>宣布"到了"，回合结束</td>
+</tr>
+</tbody>
+</table>
+<p>用数字算一遍：要往前走 2 米，就是 <span class="arithmatex">\(2 \div 0.25 = 8\)</span> 次 FORWARD；要左转 90°，就是 <span class="arithmatex">\(90 \div 15 = 6\)</span> 次 TURN-LEFT。一条 R2R 路径平均约 10 米（第 2 章细讲），光前进就要四十来步，再加上转弯，一个回合常常要几十步决策。</p>
+<h4 id="navid">现在的模型怎么"选动作"：NaVid 的例子</h4>
+<p>2024 年起，模型本身换成了 VLM（Vision-Language Model：能看图、能说话的大模型，VLA 第 5 章讲过）。NaVid 每一步把下面这些拼成一段输入（<code>navid-2402.15852.txt</code> 第 268–281 行）：</p>
+<pre><code>&lt;HIS&gt; 历史帧 &lt;/HIS&gt;  &lt;OBS&gt; 当前帧 &lt;/OBS&gt;  &lt;NAV&gt; 指令文字
+</code></pre>
+<ul>
+<li><code>&lt;HIS&gt;</code>：history，历史画面开始；<code>&lt;OBS&gt;</code>：observation，当前画面开始；<code>&lt;NAV&gt;</code>：navigation，提示模型"该出导航动作了"；带 <code>/</code> 的是结束标记。</li>
+</ul>
+<p>模型直接<strong>用文字回答</strong>下一步动作，比如原文图 3 的例子："The next action is move forward 75 cm."（下一步是前进 75 厘米）。程序再用正则表达式把"动作类型 + 数值"抠出来交给机器人执行（第 293–301 行）。动作类型就是上面那四个，只是 FORWARD 可以带距离、转弯可以带角度：75 厘米 = 3 次 0.25 米。</p>
+<p>所以一个回合在 NaVid 里就是：<strong>每一步问一次大模型"看了这些画面，按这条指令，下一步怎么走？"，直到它回答 STOP。</strong></p>
+<h4 id="_6">有多难：一组数字</h4>
+<p>R2R 测试集上（<code>r2r-1711.07280.txt</code> 第 420–425 行）：随机乱走的 agent 成功率 13.2%，人类标注员 86.4%。人也不是 100%：原文提到人偶尔会把左右搞混。</p>
+<h3 id="vln">动画演示 · VLN 一个回合</h3>
+<p><img alt="VLN 一个回合：看 → 选动作 → 动 → 再看，直到自己选 STOP" src="../animations/01b-vln-episode.gif" /></p>
+<p>可交互版：<a href="../animations/01b-vln-episode.html">animations/01b-vln-episode.html</a></p>
+<p><strong>怎么看</strong>：</p>
+<ol>
+<li>右边"指令"卡片里亮着的那句，是模型<strong>自己估计</strong>的进度，环境不告诉它。</li>
+<li>"这一步输出"是模型每步选的动作：一格 FORWARD 只走 0.25 米，所以走廊要走很多步；到卧室门口连续 6 次 TURN-LEFT 才转过 90°。</li>
+<li>"看到"一栏是这一步画面里的关键内容：经过厨房门时，模型就把进度从 ① 推到 ②。</li>
+<li>地图上的橙色圈是目标位置 <span class="arithmatex">\(v^*\)</span>，<strong>机器人看不见</strong>，只用来打分。最后一步选 STOP，回合结束，再按距离判成功。</li>
+</ol>
+<h3 id="2-2026-12-01">第 2 步 · 扩展任务：跟人、边走边答题、开车、无人机（2026-12-01）</h3>
+<h4 id="_7">白话类比：同一个司机，接到的活越来越杂</h4>
+<p>还是那个出租车司机。除了"去某个地方"，乘客还会提别的要求：</p>
+<ul>
+<li>"跟着前面那辆蓝色的车"：目标<strong>自己会动</strong>；</li>
+<li>"开到小区里看看，告诉我停车场还有几个空位"：要<strong>走完再回答一句话</strong>；</li>
+<li>换成开大巴、开无人机：车变了，能做的动作也变了。</li>
+</ul>
+<p>这些都还是"看路 → 决定 → 走一小段"，变的只是<strong>目标 <span class="arithmatex">\(g\)</span> 长什么样</strong>和<strong>最后交出什么</strong>。</p>
+<h4 id="_8">公式：目标、输出两头都在变</h4>
+<p>第 1 步的 <span class="arithmatex">\(a_t = \pi(o_t, g)\)</span> 里，<span class="arithmatex">\(g\)</span> 换了四种样子。扩展任务再改两处：</p>
+<ol>
+<li><span class="arithmatex">\(g\)</span> 可以<strong>随时间变</strong>：跟人时目标是"穿蓝 T 恤的男人"，他走到哪，目标就在哪；</li>
+<li>输出不只是动作：EQA（Embodied Question Answering：具身 / 问答）走完要回答一句话，写成 <span class="arithmatex">\((a_{1:T},\ \hat{y}) = \pi(o_{1:T},\ q)\)</span>，<span class="arithmatex">\(q\)</span> 是问题，<span class="arithmatex">\(\hat{y}\)</span> 是答案（hat 读作"帽"，表示模型猜的）。</li>
+</ol>
+<p>NavFoM 收的训练数据正好覆盖这几类（<code>navfom-2509.12129.txt</code> §3.2，L527–L599）：</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>目标 <span class="arithmatex">\(g\)</span></th>
+<th>输出</th>
+<th>NavFoM 的样本数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VLN（室内 R2R / RxR + 室外无人机 OpenUAV）</td>
+<td>路线描述</td>
+<td>航点</td>
+<td>3.37M（室内 2.94M、无人机 429K）</td>
+</tr>
+<tr>
+<td>ObjectNav</td>
+<td>类别词</td>
+<td>航点</td>
+<td>1.02M</td>
+</tr>
+<tr>
+<td>主动跟踪（跟人）</td>
+<td>"跟着穿蓝 T 恤的男人"</td>
+<td>航点，还要保持距离</td>
+<td>897K</td>
+</tr>
+<tr>
+<td>自动驾驶</td>
+<td>目的地 + 场景</td>
+<td>安全、舒适、可行驶的轨迹</td>
+<td>681K</td>
+</tr>
+<tr>
+<td>网络视频导航</td>
+<td>YouTube 行走视频 + VLM 写的指令</td>
+<td>航点（SLAM 算出来的）</td>
+<td>2.03M</td>
+</tr>
+</tbody>
+</table>
+<p>（M = million，百万；K = 千。）原文对跟人的要求是：认出指令描述的那个人，跟对人，保持合适距离，同时避开障碍物（L577–L581）。</p>
+<p><strong>动作也跟着本体变</strong>：轮式机器人和车的航点是 <span class="arithmatex">\((x, y, \theta)\)</span>，无人机多一个高度，是 <span class="arithmatex">\((x, y, z, \theta)\)</span>（L520–L521）。<span class="arithmatex">\(\theta\)</span> 读作"西塔"，这里是朝向角。</p>
+<p><strong>一句话</strong>：扩展任务改的是两头：目标可能会动、会变成问题，输出可能是答案或轨迹，中间"看路 → 走"不变。</p>
+<h3 id="3-20252026-2026-12-01">第 3 步 · 为什么 2025–2026 要"一个模型通吃所有任务"（2026-12-01）</h3>
+<h4 id="_9">白话类比：一个司机学会所有活，比请五个专职司机划算</h4>
+<p>专门送快递的司机、专门开校车的司机，都要先学会<strong>看路、避让、认路标</strong>。这部分本事是共用的：送快递练出来的认路能力，开校车也用得上。</p>
+<h4 id="_10">两个理由</h4>
+<p><strong>理由一：底层本事是共享的。</strong> 不管 <span class="arithmatex">\(g\)</span> 是坐标、类别还是一段话，模型都要会：从画面里认出东西、别撞墙、记住走过哪、判断该不该停。分开训练，每个任务只能吃到自己那一小份数据；合在一起，每个任务都吃到全部数据练出来的"看路"能力。</p>
+<p><strong>理由二：实验里确实互相帮。</strong> Uni-NaVid 用 3.6M 样本同时训 VLN、ObjectNav、EQA、跟人四个任务（<code>uni-navid-2412.06224.txt</code> L246–L251），并对比"只训一个任务"和"四个任务一起训"：一起训在所有任务上都更好，VLN、ObjectNav、EQA 涨得多，跟人涨得少一些（L823–L829，图 8a）。</p>
+<h4 id="_11">数据量的变化</h4>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>年份</th>
+<th>导航样本</th>
+<th>覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NaVid</td>
+<td>2024</td>
+<td>约 0.5M</td>
+<td>只做 VLN（第 4 章）</td>
+</tr>
+<tr>
+<td>Uni-NaVid</td>
+<td>2025</td>
+<td>3.6M</td>
+<td>4 个任务</td>
+</tr>
+<tr>
+<td>NavFoM</td>
+<td>2025–2026</td>
+<td>8.02M（另有 4.76M 问答样本，共 12.7M）</td>
+<td>5 类任务 × 4 种本体（第 8 章）</td>
+</tr>
+</tbody>
+</table>
+<p>NavFoM 还把通用图文问答数据混进来一起训（L529–L533）。这和 VLA 里 π0.5 的做法同一个思路：机器人数据之外掺通用视觉-语言数据，防止模型忘掉原来会的东西。</p>
+<p><strong>一句话</strong>：任务看似不同，底层本事相同；合起来训，数据多了，任务之间还互相帮，所以 2025–2026 的导航模型都往"一个模型、多任务、多本体"走。</p>
+<h2 id="_12">练习与作答记录</h2>
+<p><strong>题 1</strong>：下面四句话，各是哪种任务（PointNav / ObjectNav / ImageNav / VLN）？</p>
+<ul>
+<li>(a) "去找一把椅子。"</li>
+<li>(b) "目标在你前方 6 米、右边 1 米。"</li>
+<li>(c) 给机器人一张冰箱门的照片："去拍这张照片的位置。"</li>
+<li>(d) "从卧室出来左转，沿着走廊走到头，在厨房门口停下。"</li>
+</ul>
+<p><strong>题 2</strong>：PointNav 的目标是 <span class="arithmatex">\(g = (5, 3)\)</span>（前方 5 米、左边 3 米）。机器人直着往前走了 2 米，没有转弯。</p>
+<ul>
+<li>现在 <span class="arithmatex">\(g\)</span> 变成多少？</li>
+<li>如果换成 ObjectNav，目标是 "椅子"，走了 2 米之后 <span class="arithmatex">\(g\)</span> 变不变？为什么？</li>
+</ul>
+<p><strong>题 3</strong>（第 1b 步）：NaVid 输出 "move forward 1 m"（前进 1 米）。在 VLN-CE 的四个动作里，这等于几次什么动作？如果它接着输出 "turn left 45 degrees"（左转 45°）呢？</p>
+<p><strong>题 4</strong>（第 1b 步）：为什么 VLN 模型几乎都要输入<strong>历史画面</strong>，而 PointNav 主要看当前画面加坐标 <span class="arithmatex">\(g\)</span> 就够了？用一两句话说（提示：回想第 1 步里"目标会不会自己更新"）。</p>
+<p><strong>题 5</strong>（第 2 步）：下面三个需求，各写出目标 <span class="arithmatex">\(g\)</span> 是什么、模型最后要交出什么（动作 / 答案 / 轨迹）：
+- (a) "跟着那个拿红色雨伞的人，别跟丢。"
+- (b) "去厨房看看，水壶里还有没有水？"
+- (c) 一架无人机："飞到前面那栋楼的楼顶上方。"它的航点和轮式机器人的航点差在哪？</p>
+<p><strong>题 6</strong>（第 3 步）：用自己的话说，为什么"VLN 数据 + 跟人数据一起训"可能让 VLN 也变好？再想一个一起训可能带来的<strong>坏处</strong>。</p>
+<p><strong>作答</strong>：（待作答）</p>
+<h2 id="_13">口诀</h2>
+<blockquote>
+<p>司机都一样，问路分四样：报坐标、说类别、给照片、讲路线。</p>
+<p>VLN：指令听一遍，边走边对照，到没到自己喊。</p>
+</blockquote>
+<h2 id="_14">本章复习卡片</h2>
+<p>N01 VLN 的一个回合怎么跑、N02 为什么一个模型通吃多任务（见 <a href="../review.html">review.md</a>）；练习作答后再按答题情况补卡。</p>
+<h2 id="_15">附录 · 延伸阅读</h2>
+<p><strong>论文</strong>（本地文本行号已核对）</p>
+<ul>
+<li>★ R2R：<code>materials/text/papers/r2r-1711.07280.txt</code> §4.1 Task（第 223 行起），VLN 任务的原始形式化定义；§4.2 数据采集里写了标注员拿到的说明："写一段方向说明，让一个聪明的机器人从同一个起点出发能找到目标位置"。</li>
+<li>★ NavFoM：<code>navfom-2509.12129.txt</code> §3.2 Data（第 527 行起），一页里定义了 VLN、ObjectNav、主动跟踪（跟人）、自动驾驶、网络视频导航五类数据，第 2 步会用到。</li>
+<li>VLN-CE：<code>vln-ce-2004.02857.txt</code> 第 444–445 行，PointNav 的一句话定义；第 259–262 行，四个低层动作。</li>
+<li>★ NaVid：<code>navid-2402.15852.txt</code> §IV-B（第 268–301 行），VLM 版 VLN 的输入格式、文字形式的动作输出和图 3 的训练样例。</li>
+<li>Uni-NaVid：<code>uni-navid-2412.06224.txt</code> 第 246–247 行，把 VLN、ObjectNav、EQA、跟人四类任务统一进一个模型，第 3 步会用到。</li>
+<li>全景：00-survey-2026.md 第 1 节"问题地图"。</li>
+</ul>
+<p><strong>本章用到的数学</strong></p>
+<ul>
+<li>相对坐标：以机器人自己为原点，"前"和"左"两个方向。直走 <span class="arithmatex">\(d\)</span> 米后，前方距离减 <span class="arithmatex">\(d\)</span>，左右距离不变。转弯后坐标要旋转，这部分第 2 章再讲。</li>
+</ul>
+<p><strong>公式清单</strong></p>
+<ul>
+<li><span class="arithmatex">\(a_t = \pi(o_t, g)\)</span>：导航策略，四种任务只差在 <span class="arithmatex">\(g\)</span></li>
+<li>VLN 指令：<span class="arithmatex">\(\bar{x} = \langle x_1, \ldots, x_L \rangle\)</span></li>
+<li>位姿：<span class="arithmatex">\(s_t = \langle v_t, \psi_t, \theta_t \rangle\)</span>（位置、朝向、仰角）；目标位置 <span class="arithmatex">\(v^*\)</span></li>
+<li>VLN-CE 动作：FORWARD 0.25 m / TURN-LEFT 15° / TURN-RIGHT 15° / STOP</li>
+</ul>
+<h3 id="_16">代码对照：把本章的数字用代码算一遍</h3>
+<blockquote>
+<p>用 Python 把讲义里讲过的数算一遍，不算练习题。代码在仓库本地 <code>embodied-navigation-vln/solutions/chapter-code/ch01_task_spectrum.py</code>，配套测试 <code>tests/test_ch01_04.py</code>，notebook 在 <code>notebooks/ch01_task_spectrum.ipynb</code>。Mac 上直接能跑，不需要 GPU：</p>
+<p><code>bash  
+cd embodied-navigation-vln/solutions/chapter-code  
+uv run python ch01_task_spectrum.py  
+uv run pytest tests/test_ch01_04.py</code></p>
+</blockquote>
+<p><strong>讲义 ↔ 代码</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>讲义</th>
+<th>公式</th>
+<th>写法</th>
+<th>跑出来</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 步 PointNav 更新</td>
+<td><span class="arithmatex">\((前 - d, 左)\)</span></td>
+<td><code>pointnav_update((4, 2), 1)</code></td>
+<td>(3, 2)</td>
+</tr>
+<tr>
+<td>第 1b 步 低层动作</td>
+<td><span class="arithmatex">\(d / 0.25\)</span>、<span class="arithmatex">\(\theta / 15°\)</span></td>
+<td><code>low_level_count(2)</code>、<code>low_level_count(turn_deg=90)</code></td>
+<td>8 次 FORWARD、6 次 TURN-LEFT</td>
+</tr>
+<tr>
+<td>第 1b 步 文字动作</td>
+<td>正则抠"类型 + 数值"</td>
+<td><code>parse_language_action("…move forward 75 cm.")</code></td>
+<td>("move forward", 75)</td>
+</tr>
+<tr>
+<td>第 2 步 NavFoM 数据</td>
+<td>五类相加</td>
+<td><code>sum(NAVFOM_NAV.values())</code></td>
+<td>8.00（原文 8.02）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键几行</strong>：</p>
+<pre><code class="language-python">return (g[0] - forward_m, g[1])                       # 直走只改&quot;前&quot;，&quot;左&quot;不变
+return round(forward_m / FORWARD_M), round(turn_deg / TURN_DEG)   # 0.25 米一步、15° 一步
+m = re.search(r&quot;(move forward|turn left|turn right|stop)\s*(\d+)?&quot;, text, re.I)
+</code></pre>
+<p><strong>代码里才看得到的 2 件事</strong>：</p>
+<ul>
+<li>PointNav 的坐标是"相对机器人自己"的；转弯以后要做旋转，本章只算了直走。</li>
+<li>NavFoM 五类导航样本加起来是 8.00M，原文写 8.02M：分项本身是四舍五入后的数，合计对不上一点很正常。</li>
+</ul>
+<p><strong>自己改一改</strong>（不影响练习答案）：</p>
+<ul>
+<li>把 FORWARD 步长改成 0.5 米，看前进 2 米要几步。</li>
+<li>给 <code>parse_language_action</code> 喂一句不按格式的话（比如 "go ahead"），看它返回什么。</li>
+</ul><nav class="pager"><span></span><a href="02-discrete-continuous.html">第 2 章 · 离散 vs 连续：选节点 vs 真走 →</a></nav>
+</main></div>
+<footer>来自个人学习仓库的对话讲义，含练习作答记录。源码：<a href="https://github.com/wikieden/embodied-navigation-vln">github.com/wikieden/embodied-navigation-vln</a>。更多讲义书：<a href="https://wikieden.github.io/ai-books/">Physical AI 0-1-♾️（合集）</a><br>联系与合作：<a href="mailto:wikieden@gmail.com">wikieden@gmail.com</a>（讲义勘误与建议、课程 / 企业内训、内容合作与转载授权）· 赞助请发邮件联系</footer>
+<script>(function(){var d=document.documentElement,K=["s","m","l","xl"];
+function save(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
+var s=document.getElementById("ab-theme");if(s){s.value=d.dataset.theme||"";s.onchange=function(){if(s.value)d.dataset.theme=s.value;else delete d.dataset.theme;save("ab-theme",s.value)}}
+document.querySelectorAll("[data-fs-step]").forEach(function(b){b.onclick=function(){var i=K.indexOf(d.dataset.fs||"m")+(+b.dataset.fsStep);i=Math.max(0,Math.min(K.length-1,i));d.dataset.fs=K[i];save("ab-fs",K[i])}});
+var nb=document.getElementById("nav-toggle"),side=document.querySelector("nav.side");if(nb&&side){nb.onclick=function(){side.classList.toggle("open")}}
+var cur=side&&side.querySelector(".cur");if(cur)cur.scrollIntoView({block:"center"});
+})();</script>
+</body></html>
