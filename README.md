@@ -2,6 +2,7 @@
 
 **在线阅读：<https://wikieden.github.io/embodied-navigation-vln/>** · [讲义目录](https://wikieden.github.io/embodied-navigation-vln/lessons/index.html) · [全部动画](https://wikieden.github.io/embodied-navigation-vln/animations/index.html) · [复习卡片](https://wikieden.github.io/embodied-navigation-vln/review.html) · [全部讲义书](https://wikieden.github.io/ai-books/)
 
+> 在线阅读：<https://wikieden.github.io/embodied-navigation-vln/>
 > 12 章 · 13 个动画（GIF + 可交互页面）· 24 张复习卡片 · 覆盖 R2R / VLN-CE 到 NaVid、Uni-NaVid、NavFoM、NaVILA、DualVLN、NWM、LingBot-Map / LingBot-Navi，以及 2026 年的真机评测综述
 
 ## 这本书讲什么
