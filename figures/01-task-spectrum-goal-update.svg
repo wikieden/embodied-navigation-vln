@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">走 1 米之后：坐标目标自己更新，类别词一直不变</text>
+<text x="16.0" y="360.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">正文的例子：目标在前方 4 米、左边 2 米。机器人直走 1 米，不转弯。每格 1 米。</text>
+<text x="150.0" y="62.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="bold">出发时：g = (4, 2)</text>
+<line x1="60.0" y1="84.0" x2="60.0" y2="300.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="96.0" y1="84.0" x2="96.0" y2="300.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="132.0" y1="84.0" x2="132.0" y2="300.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="168.0" y1="84.0" x2="168.0" y2="300.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="204.0" y1="84.0" x2="204.0" y2="300.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="240.0" y1="84.0" x2="240.0" y2="300.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="60.0" y1="84.0" x2="240.0" y2="84.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="60.0" y1="120.0" x2="240.0" y2="120.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="60.0" y1="156.0" x2="240.0" y2="156.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="60.0" y1="192.0" x2="240.0" y2="192.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="60.0" y1="228.0" x2="240.0" y2="228.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="60.0" y1="264.0" x2="240.0" y2="264.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="60.0" y1="300.0" x2="240.0" y2="300.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="204.0" y1="264.0" x2="204.0" y2="120.0" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="6 4"/>
+<line x1="204.0" y1="120.0" x2="144.0" y2="120.0" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="6 4"/>
+<polygon points="144.0,120.0 151.9,115.8 151.9,124.2" fill="#16a34a" stroke="#16a34a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="206.0" y="181.0" width="52.9" height="17.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="210.0" y="193.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal">前 4 米</text>
+<rect x="145.6" y="100.0" width="52.9" height="17.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="172.0" y="112.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="middle" font-weight="normal">左 2 米</text>
+<circle cx="132.0" cy="120.0" r="9" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+<polygon points="204.0,251.0 194.0,273.0 214.0,273.0" fill="#1f2937" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="420.0" y="62.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="bold">直走 1 米后：g = (3, 2)</text>
+<line x1="330.0" y1="84.0" x2="330.0" y2="300.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="366.0" y1="84.0" x2="366.0" y2="300.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="402.0" y1="84.0" x2="402.0" y2="300.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="438.0" y1="84.0" x2="438.0" y2="300.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="474.0" y1="84.0" x2="474.0" y2="300.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="510.0" y1="84.0" x2="510.0" y2="300.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="330.0" y1="84.0" x2="510.0" y2="84.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="330.0" y1="120.0" x2="510.0" y2="120.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="330.0" y1="156.0" x2="510.0" y2="156.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="330.0" y1="192.0" x2="510.0" y2="192.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="330.0" y1="228.0" x2="510.0" y2="228.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="330.0" y1="264.0" x2="510.0" y2="264.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="330.0" y1="300.0" x2="510.0" y2="300.0" stroke="#e5e7eb" stroke-width="1.4"/>
+<line x1="474.0" y1="228.0" x2="474.0" y2="120.0" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="6 4"/>
+<line x1="474.0" y1="120.0" x2="414.0" y2="120.0" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="6 4"/>
+<polygon points="414.0,120.0 421.9,115.8 421.9,124.2" fill="#16a34a" stroke="#16a34a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="476.0" y="163.0" width="52.9" height="17.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="480.0" y="175.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal">前 3 米</text>
+<rect x="415.6" y="100.0" width="52.9" height="17.0" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="442.0" y="112.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#16a34a" text-anchor="middle" font-weight="normal">左 2 米</text>
+<circle cx="402.0" cy="120.0" r="9" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+<polygon points="474.0,215.0 464.0,237.0 484.0,237.0" fill="#1f2937" stroke="#1f2937" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="474.0" cy="264.0" r="4" fill="#d1d5db" stroke="#d1d5db" stroke-width="1.4"/>
+<text x="735.0" y="62.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#16a34a" text-anchor="middle" font-weight="bold">换成 ObjectNav</text>
+<rect x="640.0" y="92.0" width="190.0" height="60.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="735.0" y="118.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">g = “床”</text>
+<text x="735.0" y="138.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">出发时</text>
+<rect x="640.0" y="196.0" width="190.0" height="60.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="735.0" y="222.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#1f2937" text-anchor="middle" font-weight="bold">g = “床”</text>
+<text x="735.0" y="242.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">走了 1 米后</text>
+<line x1="735.0" y1="154.0" x2="735.0" y2="194.0" stroke="#4b5563" stroke-width="2"/>
+<polygon points="735.0,194.0 730.8,186.1 739.2,186.1" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="735.0" y="284.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal">这个词从来不告诉你床在哪，</text>
+<text x="735.0" y="303.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal">只能一间间去找</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="380" viewBox="0 0 940 380">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">四种任务，同一个策略：只换了目标 g</text>
+<text x="16.0" y="370.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">目标给得越模糊，机器人要自己补的就越多。例子和正文的表一致。</text>
+<rect x="330.0" y="262.0" width="280.0" height="58.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="470.0" y="287.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14.5" fill="#1f2937" text-anchor="middle" font-weight="bold">同一个策略 π(oₜ, g)</text>
+<text x="470.0" y="306.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">看一眼 → 选动作 → 走一小段 → 再看</text>
+<text x="123.0" y="62.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="bold">PointNav</text>
+<rect x="16.0" y="74.0" width="214.0" height="66.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="123.0" y="102.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">g = (4, 2)</text>
+<text x="123.0" y="121.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#4b5563" text-anchor="middle" font-weight="normal">前 4 米、左 2 米</text>
+<text x="123.0" y="164.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal">难在：别撞墙</text>
+<line x1="123.0" y1="176.0" x2="370.0" y2="260.0" stroke="#2563eb" stroke-width="2"/>
+<polygon points="370.0,260.0 361.1,261.4 363.8,253.4" fill="#2563eb" stroke="#2563eb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="354.0" y="62.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#16a34a" text-anchor="middle" font-weight="bold">ObjectNav</text>
+<rect x="247.0" y="74.0" width="214.0" height="66.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="354.0" y="102.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">g = “床”</text>
+<text x="354.0" y="121.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#4b5563" text-anchor="middle" font-weight="normal">一个类别词</text>
+<text x="354.0" y="164.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal">难在：靠常识去探索</text>
+<line x1="354.0" y1="176.0" x2="436.0" y2="260.0" stroke="#16a34a" stroke-width="2"/>
+<polygon points="436.0,260.0 427.4,257.3 433.5,251.4" fill="#16a34a" stroke="#16a34a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="585.0" y="62.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="bold">ImageNav</text>
+<rect x="478.0" y="74.0" width="214.0" height="66.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="585.0" y="102.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">g = 一张卧室照片</text>
+<text x="585.0" y="121.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#4b5563" text-anchor="middle" font-weight="normal">拍照的地方</text>
+<text x="585.0" y="164.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal">难在：换个角度也要认出来</text>
+<line x1="585.0" y1="176.0" x2="502.0" y2="260.0" stroke="#7c3aed" stroke-width="2"/>
+<polygon points="502.0,260.0 504.6,251.4 510.6,257.3" fill="#7c3aed" stroke="#7c3aed" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="816.0" y="62.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="15" fill="#ea580c" text-anchor="middle" font-weight="bold">VLN</text>
+<rect x="709.0" y="74.0" width="214.0" height="66.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="816.0" y="102.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">g = 一段路线描述</text>
+<text x="816.0" y="121.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#4b5563" text-anchor="middle" font-weight="normal">“出门右转，经过沙发……”</text>
+<text x="816.0" y="164.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal">难在：对上词、记进度、判断停</text>
+<line x1="816.0" y1="176.0" x2="568.0" y2="260.0" stroke="#ea580c" stroke-width="2"/>
+<polygon points="568.0,260.0 574.2,253.4 576.9,261.5" fill="#ea580c" stroke="#ea580c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="180.0" y1="291.0" x2="328.0" y2="291.0" stroke="#4b5563" stroke-width="2"/>
+<polygon points="328.0,291.0 320.1,295.2 320.1,286.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="228.5" y="274.5" width="51.0" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="254.0" y="286.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">画面 oₜ</text>
+<line x1="612.0" y1="291.0" x2="760.0" y2="291.0" stroke="#4b5563" stroke-width="2"/>
+<polygon points="760.0,291.0 752.1,295.2 752.1,286.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="660.5" y="274.5" width="51.0" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="686.0" y="286.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">动作 aₜ</text>
+</svg>

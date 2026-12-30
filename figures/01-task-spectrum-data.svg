@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="350" viewBox="0 0 940 350">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">一个模型通吃：NavFoM 五类任务的数据，加起来约 8M 条</text>
+<text x="16.0" y="340.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">单位 M = 百万条样本。左：NavFoM §3.2 的五类任务；右：三个模型的导航样本数（NaVid 约 0.5M，只做 VLN）。</text>
+<text x="168.0" y="92.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">VLN（室内 + 无人机）</text>
+<rect x="176.0" y="74.0" width="276.3" height="26.0" rx="4" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="460.3" y="92.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="bold">3.37M</text>
+<text x="168.0" y="134.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">网络视频导航</text>
+<rect x="176.0" y="116.0" width="166.5" height="26.0" rx="4" fill="#7c3aed" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="350.5" y="134.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="bold">2.03M</text>
+<text x="168.0" y="176.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">ObjectNav</text>
+<rect x="176.0" y="158.0" width="83.6" height="26.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="267.6" y="176.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="bold">1.02M</text>
+<text x="168.0" y="218.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">主动跟踪（跟人）</text>
+<rect x="176.0" y="200.0" width="73.6" height="26.0" rx="4" fill="#ea580c" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="257.6" y="218.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="bold">0.897M</text>
+<text x="168.0" y="260.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="end" font-weight="normal">自动驾驶</text>
+<rect x="176.0" y="242.0" width="55.8" height="26.0" rx="4" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="239.8" y="260.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="start" font-weight="bold">0.681M</text>
+<line x1="600.0" y1="270.0" x2="910.0" y2="270.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="594.0" y="274.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">0</text>
+<line x1="600.0" y1="225.6" x2="910.0" y2="225.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="594.0" y="229.6" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">2</text>
+<line x1="600.0" y1="181.1" x2="910.0" y2="181.1" stroke="#e5e7eb" stroke-width="1"/>
+<text x="594.0" y="185.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">4</text>
+<line x1="600.0" y1="136.7" x2="910.0" y2="136.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="594.0" y="140.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">6</text>
+<line x1="600.0" y1="92.2" x2="910.0" y2="92.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="594.0" y="96.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">8</text>
+<line x1="600.0" y1="270.0" x2="910.0" y2="270.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="600.0" y1="70.0" x2="600.0" y2="270.0" stroke="#1f2937" stroke-width="1.3"/>
+<text transform="translate(560.0,170.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">导航样本（M）</text>
+<rect x="622.7" y="258.9" width="57.9" height="11.1" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="651.7" y="251.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">0.5M</text>
+<text x="651.7" y="288.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">NaVid</text>
+<text x="651.7" y="306.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">1 个任务</text>
+<rect x="726.1" y="190.0" width="57.9" height="80.0" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="755.0" y="183.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">3.6M</text>
+<text x="755.0" y="288.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">Uni-NaVid</text>
+<text x="755.0" y="306.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">4 个任务</text>
+<rect x="829.4" y="91.8" width="57.9" height="178.2" rx="3" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="858.3" y="84.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">8.02M</text>
+<text x="858.3" y="288.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="normal">NavFoM</text>
+<text x="858.3" y="306.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">5 类任务</text>
+</svg>

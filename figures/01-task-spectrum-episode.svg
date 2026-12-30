@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="350" viewBox="0 0 940 350">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">VLN 的一个回合：指令只听一遍，循环到自己喊停</text>
+<text x="16.0" y="340.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">对照 R2R §4.1 的四个阶段。目标位置 v* 只在最后打分时用，机器人看不到。</text>
+<rect x="20.0" y="120.0" width="170.0" height="84.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="105.0" y="150.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="bold">① 开局</text>
+<text x="105.0" y="168.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">一句指令 （只给一次）</text>
+<text x="105.0" y="184.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">第一眼画面 o₀</text>
+<rect x="270.0" y="70.0" width="190.0" height="62.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="365.0" y="97.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">看画面，估计进度</text>
+<text x="365.0" y="114.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">“现在说到第几句了？”</text>
+<rect x="540.0" y="70.0" width="170.0" height="62.0" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" opacity="1"/>
+<text x="625.0" y="97.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">选一个动作 aₜ</text>
+<text x="625.0" y="114.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">前进 / 左转 / 右转 / 停</text>
+<rect x="400.0" y="216.0" width="200.0" height="62.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4" opacity="1"/>
+<text x="500.0" y="243.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">② 动一下</text>
+<text x="500.0" y="260.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">到新位姿，看到新画面</text>
+<line x1="190.0" y1="142.1" x2="270.0" y2="123.3" stroke="#4b5563" stroke-width="2"/>
+<polygon points="270.0,123.3 263.2,129.2 261.3,121.0" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="460.0" y1="101.0" x2="540.0" y2="101.0" stroke="#4b5563" stroke-width="2"/>
+<polygon points="540.0,101.0 532.1,105.2 532.1,96.8" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<line x1="610.0" y1="134.0" x2="548.0" y2="214.0" stroke="#4b5563" stroke-width="2"/>
+<polygon points="548.0,214.0 549.5,205.1 556.2,210.3" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="585.8" y="169.5" width="42.5" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="607.0" y="181.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">不是停</text>
+<line x1="446.0" y1="214.0" x2="384.0" y2="134.0" stroke="#4b5563" stroke-width="2"/>
+<polygon points="384.0,134.0 392.2,137.7 385.5,142.9" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="364.8" y="169.5" width="44.3" height="16.5" rx="3" fill="#ffffff" stroke="none" stroke-width="1.4" opacity="0.9"/>
+<text x="387.0" y="181.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">③ 重复</text>
+<rect x="770.0" y="70.0" width="150.0" height="62.0" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" opacity="1"/>
+<text x="845.0" y="97.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">④ 结束</text>
+<text x="845.0" y="114.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal">选了 STOP</text>
+<line x1="710.0" y1="101.0" x2="770.0" y2="101.0" stroke="#dc2626" stroke-width="2"/>
+<polygon points="770.0,101.0 762.1,105.2 762.1,96.8" fill="#dc2626" stroke="#dc2626" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="770.0" y="216.0" width="150.0" height="62.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="845.0" y="242.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#1f2937" text-anchor="middle" font-weight="bold">打分</text>
+<text x="845.0" y="260.5" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal">离目标够近算成功</text>
+<line x1="845.0" y1="132.0" x2="845.0" y2="216.0" stroke="#4b5563" stroke-width="2"/>
+<polygon points="845.0,216.0 840.8,208.1 849.2,208.1" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="500.0" y="312.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal">进度没有人告诉它，只能从看过的画面里推：所以要输入历史帧</text>
+</svg>

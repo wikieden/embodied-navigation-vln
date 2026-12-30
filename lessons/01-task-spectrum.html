@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://wikieden.github.io/embodied-navigation-vln/og.png">
 <meta name="twitter:title" content="第 1 章 · 导航任务谱系：目标怎么给，任务就叫什么 · 具身导航 · VLN">
 <meta name="twitter:description" content="PointNav、ObjectNav、ImageNav、VLN 这些名字到底差在哪？为什么说它们是&quot;同一个问题&quot;？（《具身导航 · VLN》第 1 章）">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/embodied-navigation-vln/lessons/01-task-spectrum.html#article","headline":"第 1 章 · 导航任务谱系：目标怎么给，任务就叫什么","url":"https://wikieden.github.io/embodied-navigation-vln/lessons/01-task-spectrum.html","description":"PointNav、ObjectNav、ImageNav、VLN 这些名字到底差在哪？为什么说它们是\"同一个问题\"？（《具身导航 · VLN》第 1 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/embodied-navigation-vln/og.png","dateModified":"2026-12-01","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/embodied-navigation-vln/#book"},"mainEntityOfPage":"https://wikieden.github.io/embodied-navigation-vln/lessons/01-task-spectrum.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"具身导航 · VLN","item":"https://wikieden.github.io/embodied-navigation-vln/"},{"@type":"ListItem","position":3,"name":"第 1 章 · 导航任务谱系：目标怎么给，任务就叫什么"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://wikieden.github.io/embodied-navigation-vln/lessons/01-task-spectrum.html#article","headline":"第 1 章 · 导航任务谱系：目标怎么给，任务就叫什么","url":"https://wikieden.github.io/embodied-navigation-vln/lessons/01-task-spectrum.html","description":"PointNav、ObjectNav、ImageNav、VLN 这些名字到底差在哪？为什么说它们是\"同一个问题\"？（《具身导航 · VLN》第 1 章）","inLanguage":"zh-CN","image":"https://wikieden.github.io/embodied-navigation-vln/og.png","dateModified":"2026-12-29","author":{"@id":"https://wikieden.github.io/#person"},"publisher":{"@id":"https://wikieden.github.io/#person"},"isPartOf":{"@id":"https://wikieden.github.io/embodied-navigation-vln/#book"},"mainEntityOfPage":"https://wikieden.github.io/embodied-navigation-vln/lessons/01-task-spectrum.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"具身导航 · VLN","item":"https://wikieden.github.io/embodied-navigation-vln/"},{"@type":"ListItem","position":3,"name":"第 1 章 · 导航任务谱系：目标怎么给，任务就叫什么"}]}]}</script>
 <script>(function(){try{var d=document.documentElement,t=localStorage.getItem("ab-theme"),f=localStorage.getItem("ab-fs");if(t)d.dataset.theme=t;if(f)d.dataset.fs=f}catch(e){}})();</script>
 <style>:root{--sans:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;--mono:"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
 :root{--bg:#f7f5ef;--fg:#1c1b19;--mute:#6b665c;--line:#e2dccf;--card:#fffdf8;--acc:#a8432a;--acc2:#2b5f8a;--code:#efebe1;--quote:#f1ece0;--fs:16px}
@@ -252,9 +252,13 @@ jupyter lab ch01_task_spectrum.ipynb</code></pre><p>也可以下载后直接用 
 </tbody>
 </table>
 <p>VLN 那行的符号读法：<span class="arithmatex">\(\bar{x}\)</span> 读作"x bar"，表示整句指令；尖括号 <span class="arithmatex">\(\langle \ldots \rangle\)</span> 表示"按顺序排好的一串"；<span class="arithmatex">\(x_i\)</span> 是第 <span class="arithmatex">\(i\)</span> 个词；<span class="arithmatex">\(L\)</span> 是句子长度（多少个词）。这是 R2R 论文的原始写法（<code>materials/text/papers/r2r-1711.07280.txt</code> §4.1，第 223 行起：agent 拿到指令 <span class="arithmatex">\(\bar{x}\)</span>，看到初始画面 <span class="arithmatex">\(o_0\)</span>，要从起点走到目标位置）。</p>
+<p><img alt="四种任务共用一个策略" src="../figures/01-task-spectrum-goals.png" />
+<em>图 1-1 · 四种任务的目标 g 长得不一样，策略和“看 → 选动作 → 走”的循环都一样</em></p>
 <h4 id="_3">用数字看清"难在哪"：目标会不会随着走动更新</h4>
 <p><strong>PointNav：目标自己会更新。</strong> 设 <span class="arithmatex">\(g = (4, 2)\)</span>：目标在前方 4 米、左边 2 米。机器人直着往前走 1 米后，目标变成 <span class="arithmatex">\((4-1, 2) = (3, 2)\)</span>。机器人每走一步都能自己算出"还差多少、在哪个方向"，所以它主要的难点只是<strong>别撞墙</strong>。VLN-CE 论文把它定义为"走到一个用相对坐标给出的位置"（<code>vln-ce-2004.02857.txt</code> 第 444–445 行）。这个任务在仿真里已经几乎解决了，现在通常只当作底层能力。</p>
 <p><strong>ObjectNav：目标不给方向。</strong> $g = $ "床"，走多远这个词都不会变，它从来不告诉你床在哪。机器人得靠<strong>常识</strong>（床一般在卧室）去<strong>探索</strong>，看到床才停。NavFoM 论文的原话是：机器人要"探索一个没见过的环境，找出描述的目标"，HM3D ObjectNav 的目标是固定的一组类别，比如沙发、椅子、床（<code>navfom-2509.12129.txt</code> 第 567–572 行）。</p>
+<p><img alt="目标会不会随着走动更新" src="../figures/01-task-spectrum-goal-update.png" />
+<em>图 1-2 · 直走 1 米后，PointNav 的坐标从 (4, 2) 变成 (3, 2)；ObjectNav 的“床”一直不变</em></p>
 <p><strong>ImageNav：要做"看图找地方"。</strong> 机器人得把眼前的画面和目标照片对上，而且照片往往是从别的角度拍的。</p>
 <p><strong>VLN：既要找对，还要跟对路。</strong> 指令描述的是<strong>一路上会看到什么</strong>（"经过沙发"）。所以机器人要做三件事：</p>
 <ol>
@@ -321,6 +325,8 @@ jupyter lab ch01_task_spectrum.ipynb</code></pre><p>也可以下载后直接用 
 </tbody>
 </table>
 <p>位姿符号的读法：<span class="arithmatex">\(s\)</span> = state（状态），<span class="arithmatex">\(v\)</span> = 三维位置（viewpoint，站在哪），<span class="arithmatex">\(\psi\)</span> 读作"普西"= 朝向（脸朝哪个方向），<span class="arithmatex">\(\theta\)</span> 读作"西塔"= 仰角（抬头还是低头）。<span class="arithmatex">\(v^*\)</span> 读作"v star"，是<strong>真正的目标位置</strong>，机器人自己看不到它，只用来打分。</p>
+<p><img alt="VLN 一个回合的流程" src="../figures/01-task-spectrum-episode.png" />
+<em>图 1-3 · 四个阶段：开局听一遍指令，然后循环“看 → 选动作 → 动”，直到自己选 STOP，再按距离打分</em></p>
 <p><strong>关键点</strong>：</p>
 <ol>
 <li><strong>指令只给一次，整个回合不变</strong>。变的只有画面 <span class="arithmatex">\(o_t\)</span> 和位姿 <span class="arithmatex">\(s_t\)</span>。</li>
@@ -364,6 +370,8 @@ jupyter lab ch01_task_spectrum.ipynb</code></pre><p>也可以下载后直接用 
 <li><code>&lt;HIS&gt;</code>：history，历史画面开始；<code>&lt;OBS&gt;</code>：observation，当前画面开始；<code>&lt;NAV&gt;</code>：navigation，提示模型"该出导航动作了"；带 <code>/</code> 的是结束标记。</li>
 </ul>
 <p>模型直接<strong>用文字回答</strong>下一步动作，比如原文图 3 的例子："The next action is move forward 75 cm."（下一步是前进 75 厘米）。程序再用正则表达式把"动作类型 + 数值"抠出来交给机器人执行（第 293–301 行）。动作类型就是上面那四个，只是 FORWARD 可以带距离、转弯可以带角度：75 厘米 = 3 次 0.25 米。</p>
+<p><img alt="NaVid 的一步" src="../figures/01-task-spectrum-navid.png" />
+<em>图 1-4 · 历史帧、当前帧、指令拼成一段输入；模型回答一句话，程序抠出“前进 75 厘米”，等于 3 次 FORWARD</em></p>
 <p>所以一个回合在 NaVid 里就是：<strong>每一步问一次大模型"看了这些画面，按这条指令，下一步怎么走？"，直到它回答 STOP。</strong></p>
 <h4 id="_6">有多难：一组数字</h4>
 <p>R2R 测试集上（<code>r2r-1711.07280.txt</code> 第 420–425 行）：随机乱走的 agent 成功率 13.2%，人类标注员 86.4%。人也不是 100%：原文提到人偶尔会把左右搞混。</p>
@@ -475,6 +483,8 @@ jupyter lab ch01_task_spectrum.ipynb</code></pre><p>也可以下载后直接用 
 </tr>
 </tbody>
 </table>
+<p><img alt="NavFoM 的五类数据与三代模型的数据量" src="../figures/01-task-spectrum-data.png" />
+<em>图 1-5 · 左：NavFoM 五类任务各有多少样本；右：从只做 VLN 的 NaVid 到五类任务的 NavFoM，导航样本从约 0.5M 涨到 8.02M</em></p>
 <p>NavFoM 还把通用图文问答数据混进来一起训（L529–L533）。这和 VLA 里 π0.5 的做法同一个思路：机器人数据之外掺通用视觉-语言数据，防止模型忘掉原来会的东西。</p>
 <p><strong>一句话</strong>：任务看似不同，底层本事相同；合起来训，数据多了，任务之间还互相帮，所以 2025–2026 的导航模型都往"一个模型、多任务、多本体"走。</p>
 <h2 id="_12">练习与作答记录</h2>
